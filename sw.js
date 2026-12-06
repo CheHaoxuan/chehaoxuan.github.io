@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-v2";
+const CACHE_NAME = "che-terminal-pwa-v3";
 const PRECACHE_URLS = [
     "/",
     "/software/",

@@ -59,6 +59,9 @@
 
 <link rel="stylesheet" href="/css/main.css?v=20261123" />
 
+<link rel="stylesheet" href="/css/appstore.css?v=20261206" />
+
+
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
     <div id="layout">
@@ -166,192 +169,289 @@
 
         <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
             
-<div id="software-store" v-pre>
-    <header class="store-hero">
-        <div class="store-hero-text">
-            <div class="store-eyebrow">APP STORE · 精选专栏</div>
-            <h1 class="store-title">软件分享</h1>
-            <p class="store-subtitle">
-                收录我自己开发的原创工具与老款 Mac 实用软件，持续更新
-                <span class="store-total-badge">共 2 款</span>
-            </p>
+<div id="app-store-shell" class="as-shell" data-theme="dark" v-pre>
+    <aside class="as-sidebar" aria-label="App Store 导航">
+        <div class="as-sidebar-top">
+            <div class="as-brand-row">
+                <div class="as-brand">
+                    <span class="as-brand-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M12 3.5L5.2 15.5M12 3.5L18.8 15.5M4 15.5h11.5M17.2 15.5l1.6 2.8M7.8 19.5l1.3-2.2"/>
+                        </svg>
+                    </span>
+                    <span class="as-brand-name">Che&#39;s App Store</span>
+                </div>
+                <button id="as-theme-toggle" class="as-icon-btn" type="button" title="切换深色 / 浅色外观" aria-label="切换外观">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+
+            <div class="as-platform-pill">
+                <i class="fa-brands fa-apple"></i>
+                <span>Mac</span>
+                <span class="as-platform-sep">·</span>
+                <span class="as-platform-ver">macOS 10.12+</span>
+            </div>
+
+            <div class="as-search-box">
+                <i class="fa-solid fa-magnifying-glass as-search-ico"></i>
+                <input id="as-search-input" type="text" placeholder="搜索应用、功能或平台" autocomplete="off" />
+                <button id="as-search-clear" type="button" aria-label="清空搜索" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
         </div>
-        <div class="store-search-wrap">
-            <i class="fa-solid fa-magnifying-glass store-search-icon"></i>
-            <input
-                id="store-search-input"
-                type="text"
-                placeholder="搜索软件名、简介或平台…"
-                autocomplete="off"
-            />
-            <button id="store-search-clear" type="button" aria-label="清空搜索" hidden>
-                <i class="fa-solid fa-circle-xmark"></i>
+
+        <nav class="as-nav-list">
+            <button class="as-nav-item active" type="button" data-nav="today">
+                <i class="fa-solid fa-star as-nav-ico"></i>
+                <span>Today</span>
             </button>
-        </div>
-    </header>
+            <button class="as-nav-item" type="button" data-nav="all">
+                <i class="fa-solid fa-layer-group as-nav-ico"></i>
+                <span>全部应用</span>
+                <span class="as-nav-count">2</span>
+            </button>
+            <div class="as-nav-divider"></div>
+            <div class="as-nav-heading">分类</div>
+            
+            <button class="as-nav-item" type="button" data-nav="cat:老 Mac / Sierra">
+                <i class="fa-solid fa-laptop as-nav-ico"></i>
+                <span>老 Mac / Sierra</span>
+                <span class="as-nav-count">2</span>
+            </button>
+            
+        </nav>
 
-    <nav class="store-tabs" aria-label="软件分类筛选">
-        <button class="store-tab active" type="button" data-category="all">
-            <i class="fa-solid fa-border-all"></i>
-            <span>探索全部</span>
-        </button>
-        
-        <button class="store-tab" type="button" data-category="老 Mac / Sierra">
-            
-            <i class="fa-solid fa-laptop"></i>
-            
-            <span>老 Mac / Sierra</span>
-        </button>
-        
-    </nav>
-
-    
-    <section class="store-featured-section" id="store-featured">
-        <div class="store-section-head">
-            <h2>编辑精选</h2>
-            <span class="store-section-hint">TODAY</span>
-        </div>
-        <div class="store-featured-grid">
-            
-            <article class="featured-card" style="background: linear-gradient(135deg, rgba(41, 151, 255, 0.22) 0%, rgba(24, 28, 38, 0.96) 65%);">
-                <div class="featured-body">
-                    <span class="featured-tag">老 Mac 必备</span>
-                    <h3 class="featured-name">SierraClash</h3>
-                    <p class="featured-desc">零第三方依赖、纯原生 Cocoa 编写；支持 Shadowsocks / Trojan、完整策略组与内置 2995 条中国 IPv4 分流、12 线程并发真延迟测速与纯菜单栏静默运行。</p>
-                </div>
-                <div class="featured-footer">
-                    <div class="app-squircle app-squircle-sm" style="background: linear-gradient(145deg, #1b2a44 0%, #0e1726 100%);">
-                        
-                        <img src="/icons/sierraclash.png" alt="SierraClash" />
-                        
-                    </div>
-                    <div class="featured-app-meta">
-                        <div class="featured-app-title">SierraClash</div>
-                        <div class="featured-app-sub">macOS 10.12+ · macOS 10.12+ 原生轻量 Clash 代理客户端</div>
-                    </div>
-                    <div class="app-action">
-                        <a class="app-get-btn" href="/downloads/SierraClash-1.2.0-macOS-10.12.zip" target="_blank" rel="noopener noreferrer">获取</a>
-                        <span class="app-price-note">原创免费</span>
-                    </div>
-                </div>
-            </article>
-            
-            <article class="featured-card" style="background: linear-gradient(135deg, rgba(255, 158, 109, 0.20) 0%, rgba(26, 28, 36, 0.96) 65%);">
-                <div class="featured-body">
-                    <span class="featured-tag">屏幕减负</span>
-                    <h3 class="featured-name">RetinaSwitch</h3>
-                    <p class="featured-desc">专为老款 Intel Retina Mac 打造的极简菜单栏工具，一键切回 2:1 经典 1x 非 Retina 显示或按单个应用关闭 Retina，有效降低核显负载与发热。</p>
-                </div>
-                <div class="featured-footer">
-                    <div class="app-squircle app-squircle-sm" style="background: linear-gradient(145deg, #252b38 0%, #141821 100%);">
-                        
-                        <img src="/icons/retinaswitch.png" alt="RetinaSwitch" />
-                        
-                    </div>
-                    <div class="featured-app-meta">
-                        <div class="featured-app-title">RetinaSwitch</div>
-                        <div class="featured-app-sub">macOS 10.12+ · Retina MacBook 1x / 2x 分辨率与 HiDPI 切换器</div>
-                    </div>
-                    <div class="app-action">
-                        <a class="app-get-btn" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" target="_blank" rel="noopener noreferrer">获取</a>
-                        <span class="app-price-note">原创免费</span>
-                    </div>
-                </div>
-            </article>
-            
-        </div>
-    </section>
-    
-
-    <div id="store-shelves">
-        
-        <section class="store-shelf" data-shelf="老 Mac / Sierra">
-            <div class="store-section-head">
-                <h2>
-                    
-                    <i class="fa-solid fa-laptop shelf-icon"></i>
-                    
-                    老 Mac / Sierra
-                </h2>
-                <span class="store-section-count">2 款</span>
+        <div class="as-sidebar-foot">
+            <div class="as-foot-note">
+                <i class="fa-solid fa-microchip"></i>
+                <span>原生 Intel x86_64 · 面向老 Mac 精简编译</span>
             </div>
-            <div class="store-app-grid">
+        </div>
+    </aside>
+
+    <main class="as-main">
+        <div class="as-container">
+            <header class="as-page-header">
+                <div class="as-page-heading">
+                    <div class="as-date-eyebrow" id="as-date-eyebrow">TODAY · 原创精选</div>
+                    <h1 class="as-page-title" id="as-page-title">Today</h1>
+                </div>
+                <div class="as-header-meta">
+                    <span class="as-meta-pill">原创作品 · 共 2 款</span>
+                </div>
+            </header>
+
+            
+            <section class="as-shelf as-today-section" id="as-today-section">
+                <div class="as-today-grid">
+                    
+                    <article
+                        class="as-today-card"
+                        style="background: radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%); --card-accent: #0a84ff;"
+                        data-app-id="sierraclash"
+                        data-search="sierraclash macos 10.12+ 原生轻量 clash 客户端 零第三方依赖、纯原生 cocoa 打造。内置 2995 条中国 ipv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。 macos 10.12+"
+                    >
+                        <div class="as-card-artwork" data-open-detail="sierraclash">
+                            <div class="as-artwork-halo"></div>
+                            <img class="as-artwork-icon" src="/icons/sierraclash.png" alt="SierraClash" />
+                            <div class="as-artwork-chips">
+                                <span>macOS 10.12+</span>
+                                <span>v1.2.0</span>
+                                <span>985 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="as-card-info" data-open-detail="sierraclash">
+                            <div class="as-protection-layer" aria-hidden="true"></div>
+                            <div class="as-title-container">
+                                <p class="as-card-badge">老 Mac 必备</p>
+                                <h2 class="as-card-title">SierraClash</h2>
+                                <p class="as-card-desc">零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。</p>
+                            </div>
+                        </div>
+
+                        <div class="as-card-overlay">
+                            <div class="as-lockup as-lockup-on-card">
+                                <div class="as-lockup-main" data-open-detail="sierraclash">
+                                    <div class="as-app-icon as-app-icon-sm">
+                                        <img src="/icons/sierraclash.png" alt="SierraClash" />
+                                    </div>
+                                    <div class="as-lockup-meta">
+                                        <h3 class="as-lockup-title">SierraClash</h3>
+                                        <p class="as-lockup-sub">macOS 10.12+ 原生轻量 Clash 客户端</p>
+                                    </div>
+                                </div>
+                                <div class="as-lockup-action">
+                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/SierraClash-1.2.0-macOS-10.12.zip" download>获取</a>
+                                    <span class="as-btn-caption">免费</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article
+                        class="as-today-card"
+                        style="background: radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%); --card-accent: #ff9f5a;"
+                        data-app-id="retinaswitch"
+                        data-search="retinaswitch 老款 retina mac 1x / 2x 分辨率切换器 专为老款 intel retina macbook pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 retina 效果或按单个 app 关闭 hidpi，显著降低发热与掉帧。 macos 10.12+"
+                    >
+                        <div class="as-card-artwork" data-open-detail="retinaswitch">
+                            <div class="as-artwork-halo"></div>
+                            <img class="as-artwork-icon" src="/icons/retinaswitch.png" alt="RetinaSwitch" />
+                            <div class="as-artwork-chips">
+                                <span>macOS 10.12+</span>
+                                <span>v1.0.0</span>
+                                <span>756 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="as-card-info" data-open-detail="retinaswitch">
+                            <div class="as-protection-layer" aria-hidden="true"></div>
+                            <div class="as-title-container">
+                                <p class="as-card-badge">屏幕减负</p>
+                                <h2 class="as-card-title">RetinaSwitch</h2>
+                                <p class="as-card-desc">专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。</p>
+                            </div>
+                        </div>
+
+                        <div class="as-card-overlay">
+                            <div class="as-lockup as-lockup-on-card">
+                                <div class="as-lockup-main" data-open-detail="retinaswitch">
+                                    <div class="as-app-icon as-app-icon-sm">
+                                        <img src="/icons/retinaswitch.png" alt="RetinaSwitch" />
+                                    </div>
+                                    <div class="as-lockup-meta">
+                                        <h3 class="as-lockup-title">RetinaSwitch</h3>
+                                        <p class="as-lockup-sub">老款 Retina Mac 1x / 2x 分辨率切换器</p>
+                                    </div>
+                                </div>
+                                <div class="as-lockup-action">
+                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" download>获取</a>
+                                    <span class="as-btn-caption">免费</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+
+            <div id="as-shelves">
                 
-                <article
-                    class="app-row"
-                    data-search="sierraclash macos 10.12+ 原生 clash 代理客户端（ss/trojan/策略组/内置中国 ip 库/并发测速） macos 10.12+ 原创免费 老 mac / sierra"
-                >
-                    <div class="app-squircle" style="background: linear-gradient(145deg, #1b2a44 0%, #0e1726 100%);">
+                <section class="as-shelf as-cat-shelf" data-shelf="老 Mac / Sierra">
+                    <div class="as-shelf-header">
+                        <h2 class="as-shelf-title">老 Mac / Sierra</h2>
+                        <span class="as-shelf-sub">共 2 款原生应用 · 点击查看详情</span>
+                    </div>
+                    <div class="as-lockup-grid">
                         
-                        <img src="/icons/sierraclash.png" alt="SierraClash" />
+                        <article
+                            class="as-lockup as-lockup-row"
+                            data-search="sierraclash macos 10.12+ 原生轻量 clash 代理客户端 macos 10.12+ 老 mac / sierra"
+                        >
+                            <div class="as-lockup-main" data-open-detail="sierraclash">
+                                <div class="as-app-icon">
+                                    <img src="/icons/sierraclash.png" alt="SierraClash" />
+                                </div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">SierraClash</h3>
+                                    <p class="as-lockup-sub">macOS 10.12+ 原生轻量 Clash 代理客户端</p>
+                                    <p class="as-lockup-foot">
+                                        <span>macOS 10.12+</span> · <span>v1.2.0</span> · <span>985 KB</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/SierraClash-1.2.0-macOS-10.12.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
+                        <article
+                            class="as-lockup as-lockup-row"
+                            data-search="retinaswitch retina mac 1x/2x 分辨率与 hidpi 切换器 macos 10.12+ 老 mac / sierra"
+                        >
+                            <div class="as-lockup-main" data-open-detail="retinaswitch">
+                                <div class="as-app-icon">
+                                    <img src="/icons/retinaswitch.png" alt="RetinaSwitch" />
+                                </div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">RetinaSwitch</h3>
+                                    <p class="as-lockup-sub">Retina Mac 1x/2x 分辨率与 HiDPI 切换器</p>
+                                    <p class="as-lockup-foot">
+                                        <span>macOS 10.12+</span> · <span>v1.0.0</span> · <span>756 KB</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
                         
                     </div>
-                    <div class="app-info">
-                        <h3 class="app-name">SierraClash</h3>
-                        <p class="app-subtitle">macOS 10.12+ 原生 Clash 代理客户端（SS/Trojan/策略组/内置中国 IP 库/并发测速）</p>
-                        <div class="app-badges">
-                            
-                            <span class="app-badge">macOS 10.12+</span>
-                            
-                            
-                            <span class="app-badge app-badge-accent">原创免费</span>
-                            
+                </section>
+                
+            </div>
+
+            <div id="as-empty" class="as-empty" hidden>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <p>没有找到匹配的原创应用，换个关键词试试吧</p>
+            </div>
+
+            
+            <section class="as-shelf as-comments-shelf">
+                <div class="as-shelf-header">
+                    <h2 class="as-shelf-title">评分与反馈</h2>
+                    <span class="as-shelf-sub">欢迎反馈使用体验或提出新功能建议</span>
+                </div>
+                <div id="comment"><div id="waline-container"></div></div>
+            </section>
+            
+        </div>
+    </main>
+
+    <div id="as-product-modal" class="as-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="as-modal-title">
+        <div class="as-modal-sheet">
+            <button id="as-modal-close" class="as-modal-close" type="button" aria-label="关闭">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="as-modal-hero" id="as-modal-hero">
+                <div class="as-modal-top-lockup">
+                    <div class="as-modal-icon-wrap"><img id="as-modal-icon" src="" alt="" /></div>
+                    <div class="as-modal-head-info">
+                        <span class="as-modal-tag" id="as-modal-tag"></span>
+                        <h2 id="as-modal-title"></h2>
+                        <p class="as-modal-subtitle" id="as-modal-subtitle"></p>
+                        <div class="as-modal-cta-row">
+                            <a id="as-modal-download" class="as-get-btn as-get-btn-blue" href="#" download>获取</a>
+                            <span class="as-modal-dev" id="as-modal-dev"></span>
                         </div>
                     </div>
-                    <div class="app-action">
-                        <a class="app-get-btn" href="/downloads/SierraClash-1.2.0-macOS-10.12.zip" target="_blank" rel="noopener noreferrer">获取</a>
-                        <span class="app-price-note">原创免费</span>
-                    </div>
-                </article>
-                
-                <article
-                    class="app-row"
-                    data-search="retinaswitch 老款 retina macbook 菜单栏分辨率切换器（一键 1x 经典模式/单应用开关 hidpi） macos 10.12+ 原创免费 老 mac / sierra"
-                >
-                    <div class="app-squircle" style="background: linear-gradient(145deg, #252b38 0%, #141821 100%);">
-                        
-                        <img src="/icons/retinaswitch.png" alt="RetinaSwitch" />
-                        
-                    </div>
-                    <div class="app-info">
-                        <h3 class="app-name">RetinaSwitch</h3>
-                        <p class="app-subtitle">老款 Retina MacBook 菜单栏分辨率切换器（一键 1x 经典模式/单应用开关 HiDPI）</p>
-                        <div class="app-badges">
-                            
-                            <span class="app-badge">macOS 10.12+</span>
-                            
-                            
-                            <span class="app-badge app-badge-accent">原创免费</span>
-                            
-                        </div>
-                    </div>
-                    <div class="app-action">
-                        <a class="app-get-btn" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" target="_blank" rel="noopener noreferrer">获取</a>
-                        <span class="app-price-note">原创免费</span>
-                    </div>
-                </article>
-                
+                </div>
             </div>
-        </section>
-        
+            <div class="as-modal-body">
+                <div class="as-info-strip" id="as-modal-strip"></div>
+                <div class="as-modal-block">
+                    <h3>简介</h3>
+                    <p id="as-modal-desc"></p>
+                </div>
+                <div class="as-modal-block">
+                    <h3>核心特性</h3>
+                    <ul id="as-modal-features"></ul>
+                </div>
+                <div class="as-modal-block as-modal-whatsnew">
+                    <h3>新功能</h3>
+                    <p id="as-modal-whatsnew"></p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="store-empty" class="store-empty" hidden>
-        <i class="fa-solid fa-box-open"></i>
-        <p>没有找到匹配的软件，换个关键词试试，或在下方评论区推荐给我吧～</p>
-    </div>
-
-    
-    <section class="store-comments-card">
-        <div class="store-section-head">
-            <h2>留言与软件推荐</h2>
-            <span class="store-section-hint">COMMENTS</span>
-        </div>
-        <div id="comment">
-            <div id="waline-container"></div>
-        </div>
-    </section>
-    
+    <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]}}</div>
 </div>
 
             <footer id="footer">
@@ -383,74 +483,7 @@
     </div>
     <script src="/js/main.js"></script>
     
-    <script>
-    (function () {
-        let activeCategory = "all";
-
-        function applyFilter() {
-            const searchInput = document.getElementById("store-search-input");
-            const clearBtn = document.getElementById("store-search-clear");
-            const featured = document.getElementById("store-featured");
-            const shelves = document.querySelectorAll("#software-store .store-shelf");
-            const emptyBox = document.getElementById("store-empty");
-            const keyword = (searchInput ? searchInput.value : "").trim().toLowerCase();
-
-            if (clearBtn) clearBtn.hidden = !keyword;
-            if (featured) {
-                featured.style.display = activeCategory === "all" && !keyword ? "" : "none";
-            }
-
-            let visibleTotal = 0;
-            shelves.forEach((shelf) => {
-                const shelfName = shelf.getAttribute("data-shelf");
-                const categoryMatch = activeCategory === "all" || shelfName === activeCategory;
-                if (!categoryMatch) {
-                    shelf.style.display = "none";
-                    return;
-                }
-                const rows = shelf.querySelectorAll(".app-row");
-                let shelfVisible = 0;
-                rows.forEach((row) => {
-                    const hay = row.getAttribute("data-search") || "";
-                    const match = !keyword || hay.indexOf(keyword) !== -1;
-                    row.style.display = match ? "" : "none";
-                    if (match) shelfVisible++;
-                });
-                shelf.style.display = shelfVisible > 0 ? "" : "none";
-                visibleTotal += shelfVisible;
-            });
-
-            if (emptyBox) emptyBox.hidden = visibleTotal > 0;
-        }
-
-        document.addEventListener("click", function (e) {
-            const tab = e.target.closest("#software-store .store-tab");
-            if (tab) {
-                document.querySelectorAll("#software-store .store-tab").forEach((t) => {
-                    t.classList.remove("active");
-                });
-                tab.classList.add("active");
-                activeCategory = tab.getAttribute("data-category") || "all";
-                applyFilter();
-                return;
-            }
-            if (e.target.closest("#store-search-clear")) {
-                const searchInput = document.getElementById("store-search-input");
-                if (searchInput) {
-                    searchInput.value = "";
-                    applyFilter();
-                    searchInput.focus();
-                }
-            }
-        });
-
-        document.addEventListener("input", function (e) {
-            if (e.target && e.target.id === "store-search-input") {
-                applyFilter();
-            }
-        });
-    })();
-    </script>
+    <script src="/js/appstore.js?v=20261206"></script>
     
     
     
