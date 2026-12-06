@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-v1";
+const CACHE_NAME = "che-terminal-pwa-v2";
 const PRECACHE_URLS = [
     "/",
     "/software/",
@@ -36,8 +36,9 @@ self.addEventListener("fetch", (event) => {
     if (req.method !== "GET") return;
 
     const url = new URL(req.url);
-    // 仅处理同源请求，放行 Waline 后端与外部 CDN
+    // 仅处理同源请求，放行 Waline 后端、外部 CDN 与下载直链
     if (url.origin !== self.location.origin) return;
+    if (url.pathname.startsWith("/downloads/")) return;
 
     // 页面文档：网络优先，离线回退缓存（确保发布新文章随时看到最新内容）
     if (req.mode === "navigate" || req.destination === "document") {
