@@ -21,8 +21,8 @@
     color: var(--as-primary);
     display: flex;
     font-family: var(--as-font);
-    margin-top: 50px;
-    min-height: calc(100vh - 50px);
+    margin-top: 0;
+    min-height: calc(100vh - var(--ap-nav-h, 44px));
     width: 100%;
     -webkit-font-smoothing: antialiased;
 }
@@ -50,11 +50,11 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    height: calc(100vh - 50px);
+    height: calc(100vh - var(--ap-nav-h, 44px));
     justify-content: space-between;
     padding: 18px 14px 16px;
     position: sticky;
-    top: 50px;
+    top: var(--ap-nav-h, 44px);
     width: 260px;
 }
 .as-brand-row {
@@ -162,18 +162,23 @@
     padding: 5px 12px;
 }
 
-/* Today Cards (TodayCard.svelte fidelity) */
-.as-today-section { margin-bottom: 40px; }
-.as-today-grid {
-    display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Today Spotlight Horizontal Carousel */
+.as-today-section { margin-bottom: 36px; }
+.as-today-track {
+    -webkit-overflow-scrolling: touch;
+    display: flex; gap: 22px; overflow-x: auto; padding: 4px 2px 16px;
+    scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
+.as-today-track::-webkit-scrollbar { display: none; }
 .as-today-card {
-    border-radius: var(--as-radius-lg); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
-    color: #fff; display: flex; flex-direction: column; min-height: 390px;
-    overflow: hidden; position: relative;
+    border-radius: var(--as-radius-lg); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    color: #fff; display: flex; flex: 0 0 440px; flex-direction: column; min-height: 390px;
+    overflow: hidden; position: relative; scroll-snap-align: start;
+    transition: transform 0.28s cubic-bezier(0.28, 0.11, 0.32, 1), box-shadow 0.28s ease;
 }
 .as-today-card:hover {
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    transform: translate3d(0, -4px, 0);
 }
 .as-card-artwork {
     align-items: center; cursor: pointer; display: flex; flex: 1; flex-direction: column;
@@ -181,8 +186,10 @@
 }
 .as-artwork-halo { display: none; }
 .as-artwork-icon {
-    height: 118px; object-fit: contain; position: relative; width: 118px;
+    height: 118px; object-fit: contain; position: relative;
+    transition: transform 0.32s cubic-bezier(0.28, 0.11, 0.32, 1); width: 118px;
 }
+.as-today-card:hover .as-artwork-icon { transform: scale(1.05); }
 .as-artwork-chips {
     display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px;
 }
@@ -292,16 +299,21 @@
 /* Product Detail Modal (ProductTopLockup + ContentModal fidelity) */
 .as-modal-backdrop {
     align-items: center;
-    background: rgba(0, 0, 0, 0.68); bottom: 0; display: flex; justify-content: center;
-    left: 0; padding: 24px; position: fixed; right: 0; top: 50px; z-index: 1200;
+    background: rgba(0, 0, 0, 0.56); bottom: 0; display: flex; justify-content: center;
+    left: 0; opacity: 0; padding: 24px; pointer-events: none; position: fixed; right: 0;
+    top: var(--ap-nav-h, 44px); transition: opacity 0.18s ease; z-index: 1200;
 }
+.as-modal-backdrop.open { opacity: 1; pointer-events: auto; }
 .as-modal-backdrop[hidden] { display: none; }
 .as-modal-sheet {
     background: var(--as-page-bg); border: 1px solid var(--as-divider);
-    border-radius: 20px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+    border-radius: 20px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
     max-height: calc(100vh - 96px); max-width: 680px; overflow-y: auto;
-    position: relative; width: 100%;
+    position: relative; transform: scale(0.96) translate3d(0, 12px, 0);
+    transition: transform 0.26s cubic-bezier(0.28, 0.11, 0.32, 1); width: 100%;
 }
+#app-store-shell[data-theme="light"] .as-modal-sheet { background: #ffffff; }
+.as-modal-backdrop.open .as-modal-sheet { transform: scale(1) translate3d(0, 0, 0); }
 .as-modal-close {
     align-items: center; background: rgba(44, 44, 46, 0.88);
     border: none; border-radius: 999px; color: #fff; cursor: pointer; display: inline-flex;
@@ -360,7 +372,8 @@
     .as-nav-item { flex: 0 0 auto; padding: 7px 12px; width: auto; }
     .as-nav-divider, .as-nav-heading, .as-sidebar-foot { display: none; }
     .as-main { padding: 20px 18px 56px; }
-    .as-today-grid, .as-lockup-grid { grid-template-columns: 1fr; }
+    .as-lockup-grid { grid-template-columns: 1fr; }
+    .as-today-card { flex: 0 0 86%; min-height: 360px; }
     .as-modal-top-lockup { align-items: flex-start; flex-direction: column; gap: 14px; }
     .as-info-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .as-info-cell + .as-info-cell { border-left: none; }
@@ -378,3 +391,33 @@
 .as-visitor-bar strong { color: var(--as-primary); font-weight: 600; margin-left: 3px; }
 .as-visitor-sep { color: var(--as-tertiary); margin: 0 10px; }
 
+
+/* SHA-256 Integrity Verification Box in Product Modal */
+.as-sha-box {
+    align-items: center;
+    background: var(--as-surface);
+    border: 1px solid var(--as-divider);
+    border-radius: var(--as-radius-sm);
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 9px 12px;
+}
+.as-sha-box code {
+    color: var(--as-secondary);
+    font-family: "SFMono-Regular", Menlo, monospace;
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.as-sha-copy {
+    background: var(--as-key);
+    border: none;
+    border-radius: 980px;
+    color: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+}

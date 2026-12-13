@@ -1,158 +1,124 @@
 
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh" data-theme="light">
 <head>
     <meta charset="utf-8" />
     <title>软件分享 | Che&#39;s Terminal</title>
     <meta name="author" content="CheHaoxuan" />
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
-    <meta name="keywords" content="" />
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
-    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" href="/images/avatar.jpg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#121212" />
-    <meta name="mobile-web-app-capable" content="yes" />
+    <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
-    <link rel="preconnect" href="https://s4.zstatic.net" />
-<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+    <script>
+(function () {
+    try {
+        var t = localStorage.getItem("che-site-theme") || localStorage.getItem("as-store-theme") || "light";
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://s4.zstatic.net" />
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-<link rel="preconnect" href="https://fonts.googleapis.cn" />
-<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
-<link
-    rel="stylesheet"
-    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
-/>
-<script> const mixins = {}; </script>
 
-<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+<link rel="stylesheet" href="/css/apple.css?v=20261214c" />
 
-
-<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
-<link
-    rel="stylesheet"
-    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
-/>
-<script src="/js/lib/highlight.js"></script>
-
-
-
-<script src="/js/lib/preview.js"></script>
-
-
-
-
-
-<link rel="stylesheet" href="/css/main.css?v=20261214" />
-
-<link rel="stylesheet" href="/css/appstore.css?v=20261214" />
+<link rel="stylesheet" href="/css/appstore.css?v=20261214c" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
-    <div id="layout">
-        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
-    <nav id="desktop-menu">
-        <a class="title" href="/">
-            <span>CHE&#39;S TERMINAL</span>
+    
+<header class="ap-nav-wrap">
+    <div class="ap-nav-inner">
+        <a class="ap-brand" href="/">
+            <span>Che&#39;s Terminal</span>
         </a>
-        
-        <a href="/">
-            <i class="fa-solid fa-house fa-fw"></i>
-            <span>&ensp;主页</span>
-        </a>
-        
-        <a href="/archives">
-            <i class="fa-solid fa-box-archive fa-fw"></i>
-            <span>&ensp;所有文章</span>
-        </a>
-        
-        <a href="/categories">
-            <i class="fa-solid fa-bookmark fa-fw"></i>
-            <span>&ensp;书签页</span>
-        </a>
-        
-        <a href="/software">
-            <i class="fa-solid fa-toolbox fa-fw"></i>
-            <span>&ensp;软件分享</span>
-        </a>
-        
-        <a href="/about">
-            <i class="fa-solid fa-id-card fa-fw"></i>
-            <span>&ensp;关于本站</span>
-        </a>
-        
-    </nav>
-    <nav id="mobile-menu">
-        <div class="title" @click="showMenuItems = !showMenuItems">
-            <i class="fa-solid fa-bars fa-fw"></i>
-            <span>&emsp;CHE&#39;S TERMINAL</span>
-        </div>
-        <transition name="slide">
-            <div class="items" v-show="showMenuItems">
-                
-                <a href="/">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-house fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">主页</div>
-                    </div>
-                </a>
-                
-                <a href="/archives">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-box-archive fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">所有文章</div>
-                    </div>
-                </a>
-                
-                <a href="/categories">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-bookmark fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">书签页</div>
-                    </div>
-                </a>
-                
-                <a href="/software">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-toolbox fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">软件分享</div>
-                    </div>
-                </a>
-                
-                <a href="/about">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-id-card fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">关于本站</div>
-                    </div>
-                </a>
-                
-            </div>
-        </transition>
-    </nav>
-</div>
-<transition name="fade">
-    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
-</transition>
-
-        <div id="main">
+        <ul class="ap-nav-links" aria-label="主导航">
             
-<div id="app-store-shell" class="as-shell" data-theme="dark" v-pre>
+            <li><a href="/" class="">主页</a></li>
+            
+            <li><a href="/archives/" class="">所有文章</a></li>
+            
+            <li><a href="/categories/" class="">书签页</a></li>
+            
+            <li><a href="/software/" class="active">软件分享</a></li>
+            
+            <li><a href="/about/" class="">关于本站</a></li>
+            
+            <li>
+                <button id="ap-explore-btn" class="ap-nav-btn" type="button" aria-expanded="false" aria-controls="ap-flyout">
+                    <span>探索</span><i class="fa-solid fa-chevron-down ap-chev"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="ap-nav-actions">
+            <button id="ap-theme-toggle" class="ap-icon-btn" type="button" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="ap-burger" class="ap-burger" type="button" aria-expanded="false" aria-controls="ap-flyout" aria-label="展开导航菜单">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<div id="ap-flyout" class="ap-flyout" aria-hidden="true">
+    <div class="ap-flyout-inner">
+        <div class="ap-flyout-col">
+            <h4>浏览站点</h4>
+            <ul class="ap-flyout-list">
+                
+                <li><a href="/">主页</a></li>
+                
+                <li><a href="/archives/">所有文章</a></li>
+                
+                <li><a href="/categories/">书签页</a></li>
+                
+                <li><a href="/software/">软件分享</a></li>
+                
+                <li><a href="/about/">关于本站</a></li>
+                
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>原创 macOS 应用</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraClash <span style="color:var(--ap-ink-3);font-weight:400;">v1.2.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> RetinaSwitch <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraSend <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraTube <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>关注动态</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="https://space.bilibili.com/166542404" target="_blank" rel="noopener noreferrer">我的哔哩哔哩主页 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.youtube.com/@CheHaoxuan" target="_blank" rel="noopener noreferrer">我的YouTube频道 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.instagram.com/chehaoxuan0328" target="_blank" rel="noopener noreferrer">Instagram <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://v.douyin.com/QhON5Tm0ZVA/" target="_blank" rel="noopener noreferrer">抖音（国内） <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+<div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
+
+    <main id="ap-main">
+        
+<div id="app-store-shell" class="as-shell" data-theme="light">
     <aside class="as-sidebar" aria-label="App Store 导航">
         <div class="as-sidebar-top">
             <div class="as-brand-row">
@@ -163,7 +129,7 @@
                     <span class="as-brand-name">Che&#39;s App Store</span>
                 </div>
                 <button id="as-theme-toggle" class="as-icon-btn" type="button" title="切换深色 / 浅色外观" aria-label="切换外观">
-                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
                 </button>
             </div>
 
@@ -206,8 +172,8 @@
 
         <div class="as-sidebar-foot">
             <div class="as-foot-note">
-                <i class="fa-solid fa-microchip"></i>
-                <span>原生 Intel x86_64 · 面向老 Mac 精简编译</span>
+                <i class="fa-brands fa-apple"></i>
+                <span>Che&#39;s macOS Apps</span>
             </div>
         </div>
     </aside>
@@ -226,10 +192,12 @@
 
             
             <section class="as-shelf as-today-section" id="as-today-section">
-                <div class="as-today-grid">
+                <div class="ap-carousel-wrap" data-carousel="store-today" data-autoplay="5800">
+                <div class="as-today-track" data-carousel-track>
                     
                     <article
                         class="as-today-card"
+                        data-carousel-slide
                         style="background: radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%); --card-accent: #0a84ff;"
                         data-app-id="sierraclash"
                         data-search="sierraclash macos 10.12+ 原生轻量 clash 客户端 零第三方依赖、纯原生 cocoa 打造。内置 2995 条中国 ipv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。 macos 10.12+"
@@ -274,6 +242,7 @@
                     
                     <article
                         class="as-today-card"
+                        data-carousel-slide
                         style="background: radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%); --card-accent: #ff9f5a;"
                         data-app-id="retinaswitch"
                         data-search="retinaswitch 老款 retina mac 1x / 2x 分辨率切换器 专为老款 intel retina macbook pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 retina 效果或按单个 app 关闭 hidpi，显著降低发热与掉帧。 macos 10.12+"
@@ -318,6 +287,7 @@
                     
                     <article
                         class="as-today-card"
+                        data-carousel-slide
                         style="background: linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%); --card-accent: #10b981;"
                         data-app-id="sierrasend"
                         data-search="sierrasend 原生 localsend v2.2 互通快传客户端 专为 macos 10.13+ 打造的纯原生 cocoa 局域网快传工具。完整实现 localsend v2.2 协议与自签 tls 1.2 https 加密，无需 icloud 即可与 iphone、android、windows 和新版 mac 互传文件与剪贴板。 macos 10.13+"
@@ -362,6 +332,7 @@
                     
                     <article
                         class="as-today-card"
+                        data-carousel-slide
                         style="background: linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%); --card-accent: #0a84ff;"
                         data-app-id="sierratube"
                         data-search="sierratube 原生 appkit + videotoolbox 硬解 youtube 告别老 mac 浏览器看油管 90°c 烫机与高内存占用！采用纯原生 appkit + avplayerview，直接调用 intel 核显 videotoolbox h.264 硬件解码播放，无广告且支持本地订阅频道。 macos 10.13+"
@@ -404,6 +375,25 @@
                         </div>
                     </article>
                     
+                </div>
+                <div class="ap-carousel-controls">
+                    <div class="ap-carousel-dots" data-carousel-dots>
+                        
+                        <button class="ap-dot active" type="button" data-carousel-dot="0" aria-label="切换到 SierraClash"></button>
+                        
+                        <button class="ap-dot " type="button" data-carousel-dot="1" aria-label="切换到 RetinaSwitch"></button>
+                        
+                        <button class="ap-dot " type="button" data-carousel-dot="2" aria-label="切换到 SierraSend"></button>
+                        
+                        <button class="ap-dot " type="button" data-carousel-dot="3" aria-label="切换到 SierraTube"></button>
+                        
+                    </div>
+                    <div class="ap-carousel-arrows">
+                        <button class="ap-circle-btn" type="button" data-carousel-toggle title="暂停 / 播放自动轮播" aria-label="暂停或播放自动轮播"><i class="fa-solid fa-pause"></i></button>
+                        <button class="ap-circle-btn" type="button" data-carousel-prev aria-label="上一项推荐"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="ap-circle-btn" type="button" data-carousel-next aria-label="下一项推荐"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
                 </div>
             </section>
             
@@ -512,7 +502,7 @@
 
             <div id="as-empty" class="as-empty" hidden>
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <p>没有找到匹配的原创应用，换个关键词试试吧</p>
+                <p>未找到相关应用</p>
             </div>
 
             
@@ -564,44 +554,29 @@
                     <h3>新功能</h3>
                     <p id="as-modal-whatsnew"></p>
                 </div>
+                <div class="as-modal-block" id="as-modal-sha-block" hidden>
+                    <h3>安装包完整性校验 (SHA-256)</h3>
+                    <div class="as-sha-box">
+                        <code id="as-modal-sha"></code>
+                        <button id="as-sha-copy" class="as-sha-copy" type="button">复制</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]},&#34;sierrasend&#34;:{&#34;id&#34;:&#34;sierrasend&#34;,&#34;tag&#34;:&#34;局域网快传&#34;,&#34;name&#34;:&#34;SierraSend&#34;,&#34;subtitle&#34;:&#34;原生 LocalSend v2.2 互通快传客户端&#34;,&#34;description&#34;:&#34;专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;801 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierrasend.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraSend-1.0.0-macOS-10.13.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：完整互通官方 LocalSend v2.2（UDP 组播发现 + 自签 TLS 1.2 加密传输 + SHA-256 校验 + 拖拽文件夹发送 + 剪贴板文本秒传），配 Catalina 立体纸飞机图标。&#34;,&#34;features&#34;:[&#34;100% 互通 iPhone / Android / Windows / 新版 Mac 官方 LocalSend v2&#34;,&#34;支持自签 TLS 1.2 HTTPS 加密、SHA-256 逐字节校验与防路径穿越&#34;,&#34;支持拖拽文件/文件夹批量发送、一键发送剪贴板文本与快速保存模式&#34;,&#34;纯原生 Cocoa 编写，体积不足 1 MB，附带局域网手动 IP 与网段扫描&#34;]},&#34;sierratube&#34;:{&#34;id&#34;:&#34;sierratube&#34;,&#34;tag&#34;:&#34;硬解视频&#34;,&#34;name&#34;:&#34;SierraTube&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + VideoToolbox 硬解 YouTube&#34;,&#34;description&#34;:&#34;告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;992 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;影音与娱乐&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierratube.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraTube-1.0.0-macOS-10.13.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：原生 AppKit 毛玻璃侧边栏 + AVPlayerView 硬解播放器 + InnerTube/yt-dlp/Invidious 三层解析引擎 + 频道 RSS 本地订阅与 SierraClash 代理设置。&#34;,&#34;features&#34;:[&#34;原生 AVPlayerView + VideoToolbox H.264 硬解，看 1080P 低占用不烫机&#34;,&#34;支持搜索、直接粘贴油管链接播放、清晰度与 0.75x~2.0x 倍速切换&#34;,&#34;免登录本地频道 RSS 订阅、收藏夹与观看历史持久化&#34;,&#34;内置 HTTP 代理（适配 SierraClash 7890）、Cookie 与 yt-dlp/Invidious 三层解析&#34;]}}</div>
+    <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;575297bb54593c1fb8e870d3484724124fb5cd2c21ba7e90b23512be71e3a42b&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;755f8e5bb5c9f358e08a2a12d384fe6de56b7cb193f13dded98c87985946b465&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]},&#34;sierrasend&#34;:{&#34;id&#34;:&#34;sierrasend&#34;,&#34;tag&#34;:&#34;局域网快传&#34;,&#34;name&#34;:&#34;SierraSend&#34;,&#34;subtitle&#34;:&#34;原生 LocalSend v2.2 互通快传客户端&#34;,&#34;description&#34;:&#34;专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;801 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierrasend.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraSend-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;1d9349ffc08cc757cea8d94dd26c6c7f983c7d654ec5d064fc0dc1ba9a69ec7b&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：完整互通官方 LocalSend v2.2（UDP 组播发现 + 自签 TLS 1.2 加密传输 + SHA-256 校验 + 拖拽文件夹发送 + 剪贴板文本秒传），配 Catalina 立体纸飞机图标。&#34;,&#34;features&#34;:[&#34;100% 互通 iPhone / Android / Windows / 新版 Mac 官方 LocalSend v2&#34;,&#34;支持自签 TLS 1.2 HTTPS 加密、SHA-256 逐字节校验与防路径穿越&#34;,&#34;支持拖拽文件/文件夹批量发送、一键发送剪贴板文本与快速保存模式&#34;,&#34;纯原生 Cocoa 编写，体积不足 1 MB，附带局域网手动 IP 与网段扫描&#34;]},&#34;sierratube&#34;:{&#34;id&#34;:&#34;sierratube&#34;,&#34;tag&#34;:&#34;硬解视频&#34;,&#34;name&#34;:&#34;SierraTube&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + VideoToolbox 硬解 YouTube&#34;,&#34;description&#34;:&#34;告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;992 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;影音与娱乐&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierratube.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraTube-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;549cde247f365976f84988cd9f021579b332b2797ad8eee46a4f7b129082d9cd&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：原生 AppKit 毛玻璃侧边栏 + AVPlayerView 硬解播放器 + InnerTube/yt-dlp/Invidious 三层解析引擎 + 频道 RSS 本地订阅与 SierraClash 代理设置。&#34;,&#34;features&#34;:[&#34;原生 AVPlayerView + VideoToolbox H.264 硬解，看 1080P 低占用不烫机&#34;,&#34;支持搜索、直接粘贴油管链接播放、清晰度与 0.75x~2.0x 倍速切换&#34;,&#34;免登录本地频道 RSS 订阅、收藏夹与观看历史持久化&#34;,&#34;内置 HTTP 代理（适配 SierraClash 7890）、Cookie 与 yt-dlp/Invidious 三层解析&#34;]}}</div>
 </div>
 
-            
-            <footer id="footer">
-    <div id="footer-wrap">
-        <div>
-            &copy;
-            2022 - 2026 Che&#39;s Terminal
-            <span id="footer-icon">
-                <i class="fa-solid fa-font-awesome fa-fw"></i>
-            </span>
-            &commat;CheHaoxuan
-        </div>
-        <div>
-            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
-            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
-        </div>
-        
-    </div>
-</footer>
-
-        </div>
-        
-        <transition name="fade">
-            <div id="preview" ref="preview" v-show="previewShow">
-                <img id="preview-content" ref="previewContent" />
-            </div>
-        </transition>
-        
-    </div>
-    <script src="/js/main.js?v=20261214"></script>
+    </main>
     
-    <script src="/js/appstore.js?v=20261214"></script>
+
+    <div id="ap-preview" class="ap-preview" aria-hidden="true">
+        <img id="ap-preview-img" src="" alt="" />
+    </div>
+    <script src="/js/main.js?v=20261214c"></script>
+    
+    <script src="/js/appstore.js?v=20261214c"></script>
     
     
     
@@ -609,8 +584,8 @@
     
     <script>
         if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/sw.js").catch(() => {});
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("/sw.js").catch(function () {});
             });
         }
     </script>

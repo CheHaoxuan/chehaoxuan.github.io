@@ -1,11 +1,14 @@
-const CACHE_NAME = "che-terminal-pwa-v4";
+const CACHE_NAME = "che-terminal-pwa-v7";
 const PRECACHE_URLS = [
     "/",
+    "/archives/",
+    "/categories/",
     "/software/",
-    "/css/main.css?v=20261214",
-    "/js/main.js",
-    "/icons/icon-192.png",
-    "/icons/icon-512.png",
+    "/about/",
+    "/css/apple.css?v=20261214c",
+    "/css/appstore.css?v=20261214c",
+    "/js/main.js?v=20261214c",
+    "/js/appstore.js?v=20261214c",
 ];
 
 self.addEventListener("install", (event) => {
@@ -36,32 +39,31 @@ self.addEventListener("fetch", (event) => {
     if (req.method !== "GET") return;
 
     const url = new URL(req.url);
-    // 仅处理同源请求，放行 Waline 后端、外部 CDN 与下载直链
     if (url.origin !== self.location.origin) return;
     if (url.pathname.startsWith("/downloads/")) return;
 
-    // 页面文档：网络优先，离线回退缓存（确保发布新文章随时看到最新内容）
+    // 页面导航：直连网络，绝不拦截 301 重定向，也不会把其他路径错兜底成首页
     if (req.mode === "navigate" || req.destination === "document") {
         event.respondWith(
             fetch(req)
                 .then((res) => {
-                    if (res && res.status === 200) {
+                    if (res && res.status === 200 && !res.redirected && res.type === "basic") {
                         const copy = res.clone();
                         caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
                     }
                     return res;
                 })
-                .catch(() => caches.match(req).then((cached) => cached || caches.match("/")))
+                .catch(() => caches.match(req))
         );
         return;
     }
 
-    // 静态资源：缓存优先并后台更新（Stale-While-Revalidate）
+    // 静态资源：缓存优先并后台更新
     event.respondWith(
         caches.match(req).then((cached) => {
             const networkFetch = fetch(req)
                 .then((res) => {
-                    if (res && res.status === 200) {
+                    if (res && res.status === 200 && !res.redirected && res.type === "basic") {
                         const copy = res.clone();
                         caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
                     }

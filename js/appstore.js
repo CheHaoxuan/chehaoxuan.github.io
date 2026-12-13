@@ -14,21 +14,11 @@
         eyebrow.textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日 " + weeks[d.getDay()] + " · CHE'S APP STORE";
     }
 
-    /* Apple Dark / Light theme toggle */
+    /* Apple Dark / Light theme toggle synced with global nav */
     const themeBtn = document.getElementById("as-theme-toggle");
-    function setTheme(mode) {
-        shell.setAttribute("data-theme", mode);
-        try { localStorage.setItem("as-store-theme", mode); } catch (e) {}
-        if (themeBtn) themeBtn.innerHTML = mode === "light" ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
-    }
-    try {
-        const saved = localStorage.getItem("as-store-theme");
-        if (saved === "light" || saved === "dark") setTheme(saved);
-    } catch (e) {}
-    if (themeBtn) {
-        themeBtn.addEventListener("click", function () {
-            setTheme(shell.getAttribute("data-theme") === "light" ? "dark" : "light");
-        });
+    if (window.CheTheme) {
+        window.CheTheme.set(window.CheTheme.get());
+        if (themeBtn) themeBtn.addEventListener("click", function () { window.CheTheme.toggle(); });
     }
 
     /* Navigation & search filter */
@@ -83,6 +73,12 @@
         document.getElementById("as-modal-download").href = item.url || "#";
         document.getElementById("as-modal-desc").textContent = item.description || item.subtitle || "";
         document.getElementById("as-modal-whatsnew").textContent = item.whatsNew || ("当前版本 v" + (item.version || "1.0.0"));
+        const shaBlock = document.getElementById("as-modal-sha-block");
+        const shaCode = document.getElementById("as-modal-sha");
+        if (shaBlock && shaCode) {
+            if (item.sha256) { shaCode.textContent = item.sha256; shaBlock.hidden = false; }
+            else { shaBlock.hidden = true; }
+        }
 
         const strip = document.getElementById("as-modal-strip");
         strip.innerHTML = "";
@@ -98,9 +94,19 @@
             const li = document.createElement("li"); li.textContent = ft; ul.appendChild(li);
         });
         modal.hidden = false;
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () { modal.classList.add("open"); });
+        });
         document.body.style.overflow = "hidden";
     }
-    function closeDetail() { if (modal) { modal.hidden = true; document.body.style.overflow = ""; } }
+    function closeDetail() {
+        if (!modal || modal.hidden) return;
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        setTimeout(function () {
+            if (!modal.classList.contains("open")) modal.hidden = true;
+        }, 260);
+    }
 
     shell.addEventListener("click", function (e) {
         const nav = e.target.closest(".as-nav-item");
@@ -112,6 +118,17 @@
             return;
         }
         if (e.target.closest("#as-search-clear")) { if (searchInput) { searchInput.value = ""; applyFilter(); searchInput.focus(); } return; }
+        if (e.target.closest("#as-sha-copy")) {
+            const code = document.getElementById("as-modal-sha");
+            const btn = e.target.closest("#as-sha-copy");
+            if (code && navigator.clipboard) {
+                navigator.clipboard.writeText(code.textContent).then(function () {
+                    btn.textContent = "已复制";
+                    setTimeout(function () { btn.textContent = "复制"; }, 1500);
+                }).catch(function () {});
+            }
+            return;
+        }
         if (e.target.closest("#as-modal-close") || e.target === modal) { closeDetail(); return; }
         if (e.target.closest(".as-get-btn")) return;
         const trigger = e.target.closest("[data-open-detail]");
