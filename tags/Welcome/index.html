@@ -49,21 +49,12 @@
 
 
 
-<link rel="stylesheet" href="/css/main.css?v=20261123" />
+<link rel="stylesheet" href="/css/main.css?v=20261214" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
     <div id="layout">
-        <transition name="fade">
-            <div id="loading" v-show="loading">
-                <div id="loading-circle">
-                    <h2>LOADING</h2>
-                    <p>加载过慢请开启缓存 浏览器默认开启</p>
-                    <img src="/images/loading.gif" />
-                </div>
-            </div>
-        </transition>
         <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
     <nav id="desktop-menu">
         <a class="title" href="/">
@@ -157,7 +148,7 @@
     <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
 </transition>
 
-        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+        <div id="main">
             <div id="archives">
     
     <div class="categories-tags">
@@ -196,7 +187,7 @@
                     
                     <span class="tag">
                         
-                        <a href="/tags/Welcome/" style="color: #ff9800">
+                        <a href="/tags/Welcome/" style="color: #0071e3">
                             Welcome
                         </a>
                     </span>
@@ -236,7 +227,7 @@
         </transition>
         
     </div>
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=20261214"></script>
     
     
     <script>

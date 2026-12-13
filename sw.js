@@ -1,8 +1,8 @@
-const CACHE_NAME = "che-terminal-pwa-v3";
+const CACHE_NAME = "che-terminal-pwa-v4";
 const PRECACHE_URLS = [
     "/",
     "/software/",
-    "/css/main.css?v=20261123",
+    "/css/main.css?v=20261214",
     "/js/main.js",
     "/icons/icon-192.png",
     "/icons/icon-512.png",

@@ -115,7 +115,7 @@
     width: 100%;
 }
 #home-card #card-div .avatar:hover img {
-    transform: rotate(360deg);
+    opacity: 0.92;
 }
 #home-card #card-div .description {
     margin: 20px auto;
@@ -181,32 +181,16 @@
     text-align: center;
 }
 #home-head #home-info .loop:nth-child(1) {
-    animation: loop1 10s linear infinite;
-    background: #fff;
-    border-radius: 38% 62% 63% 37%/41% 44% 56% 59%;
-    opacity: 0.3;
-    transform: rotate(30deg);
+    animation: none;
+    background: rgba(20, 20, 24, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    opacity: 1;
 }
-#home-head #home-info .loop:nth-child(2) {
-    animation: loop2 15s linear infinite;
-    background: #fff;
-    border-radius: 38% 62% 63% 37%/41% 44% 56% 59%;
-    opacity: 0.45;
-    transform: rotate(60deg);
-}
-#home-head #home-info .loop:nth-child(3) {
-    animation: loop3 10s linear infinite;
-    background: #fff;
-    border-radius: 38% 62% 63% 37%/41% 44% 56% 59%;
-    opacity: 0.3;
-    transform: rotate(90deg);
-}
+#home-head #home-info .loop:nth-child(2),
+#home-head #home-info .loop:nth-child(3),
 #home-head #home-info .loop:nth-child(4) {
-    animation: loop4 15s linear infinite;
-    background: #fff;
-    border-radius: 38% 62% 63% 37%/41% 44% 56% 59%;
-    opacity: 0.45;
-    transform: rotate(120deg);
+    display: none;
 }
 #home-head #home-info,
 #home-posts {
@@ -223,7 +207,7 @@
 }
 #home-posts .page-current .current {
     border-radius: 5px;
-    color: #da0a51;
+    color: #0a84ff;
     display: inline-block;
     height: 35px;
     line-height: 35px;
@@ -248,7 +232,7 @@
     background: #212121;
     border-radius: 20px;
     box-shadow: 0 0 20px #00000080;
-    transition: box-shadow 0.25s, transform 0.25s;
+    transition: box-shadow 0.2s;
 }
 #home-posts .post .category-and-date {
     color: #5c6b72;
@@ -278,22 +262,21 @@
     margin-left: 25px;
 }
 #home-posts .post .go-post {
-    background: linear-gradient(120deg, #8b0000 0%, #ff5252 100%);
+    background: linear-gradient(120deg, #0071e3 0%, #0a84ff 100%);
     border: 0;
     border-radius: 20px 0;
     bottom: -5px;
-    box-shadow: 2px 2px 10px 0 #ff52527a;
+    box-shadow: 0 2px 8px rgba(10, 132, 255, 0.3);
     color: #fff;
     font-size: 14px;
     font-weight: bold;
     padding: 10px 24px;
     position: absolute;
     right: -5px;
-    transition: box-shadow 0.25s ease-out, right 0.25s ease-out;
+    transition: opacity 0.15s ease;
 }
 #home-posts .post .go-post:hover {
-    box-shadow: -2px -2px 10px 0 #9abbf77a;
-    right: -7px;
+    opacity: 0.88;
 }
 #home-posts .post .post-tags .tag {
     display: inline-block;
@@ -309,12 +292,11 @@
     line-height: 1.7;
 }
 #home-posts .post-title {
-    color: #ff5252;
+    color: #5ea8ff;
     text-align: center;
 }
 #home-posts .post:hover {
-    box-shadow: 0 0 5px #d9d9d9;
-    transform: translate(-5px, -5px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 #home-posts-wrap {
     background: transparent;
@@ -368,13 +350,14 @@
     margin-right: calc(100% - 100vw);
 }
 #menu {
-    background: #c62828;
-    box-shadow: 0 -1px 10px 0 #9e9e9e4d;
+    background: #1c1c1e;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.24);
     font-weight: bold;
     line-height: 50px;
     position: fixed;
     top: 0;
-    transition: background 0.25s ease-out, top 0.25s ease-out;
+    transition: top 0.2s ease-out;
     width: 100vw;
     z-index: 1004;
 }
@@ -632,7 +615,7 @@ body::-webkit-scrollbar-track {
 }
 .timeline-tail {
     background: #212121;       /* 原来是 #fff，改为深灰 */
-    border: 2px solid #ff5252; /* 原来是 #a5c2f5(浅蓝)，改为亮红 */
+    border: 2px solid #0a84ff;
     border-radius: 50%;
     height: 7px;
     position: absolute;
@@ -666,7 +649,7 @@ body::-webkit-scrollbar-track {
     color: unset;
 }
 a {
-    color: #ff5252; /* 原来是 #66afef，改为红色 */
+    color: #5ea8ff;
     text-decoration: none;
 }
 a:hover,
@@ -977,19 +960,20 @@ ol li {
         padding-left: 20px;
     }
 }
-/* 专属覆盖：将首页中央圆圈内的文字改为亮红色 */
+/* 专属覆盖：首页中央圆圈内采用清爽浅色高对比文字 */
 #home-head #home-info .info .wrap h1,
 #home-head #home-info .info .wrap h3,
 #home-head #home-info .info .wrap h5 {
-    color: #ff5252 !important; 
+    color: #f5f5f7 !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 /* ================= Waline v2.15.8 深色主题完整适配 ================= */
 :root {
     --waline-white: #ffffff;
     --waline-light-grey: #8e8e93;
     --waline-dark-grey: #b0b0b5;
-    --waline-theme-color: #ff5252;
-    --waline-active-color: #ff6e6e;
+    --waline-theme-color: #0a84ff;
+    --waline-active-color: #38bdf8;
     --waline-color: #e5e5ea;
     --waline-bgcolor: #1a1a1d;
     --waline-bgcolor-light: #242428;

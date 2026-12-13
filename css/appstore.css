@@ -67,14 +67,14 @@
 .as-brand { align-items: center; display: flex; gap: 9px; }
 .as-brand-badge {
     align-items: center;
-    background: linear-gradient(180deg, #33a3ff 0%, #007aff 100%);
+    background: linear-gradient(180deg, #33a3ff 0%, #0071e3 100%);
     border-radius: 7px;
-    box-shadow: 0 2px 6px rgba(0, 122, 255, 0.35);
     color: #fff;
     display: inline-flex;
-    height: 26px;
+    font-size: 16px;
+    height: 28px;
     justify-content: center;
-    width: 26px;
+    width: 28px;
 }
 .as-brand-name { color: var(--as-primary); font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
 .as-icon-btn {
@@ -168,47 +168,34 @@
     display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .as-today-card {
-    border-radius: var(--as-radius-lg); box-shadow: var(--as-shadow-card);
-    color: #fff; display: flex; flex-direction: column; min-height: 410px;
+    border-radius: var(--as-radius-lg); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
+    color: #fff; display: flex; flex-direction: column; min-height: 390px;
     overflow: hidden; position: relative;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 .as-today-card:hover {
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-    transform: translateY(-3px) scale(1.006);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
 }
 .as-card-artwork {
     align-items: center; cursor: pointer; display: flex; flex: 1; flex-direction: column;
-    justify-content: center; padding: 34px 24px 12px; position: relative; z-index: 1;
+    justify-content: center; padding: 30px 24px 10px; position: relative; z-index: 1;
 }
-.as-artwork-halo {
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
-    filter: blur(22px); height: 150px; pointer-events: none; position: absolute; width: 150px;
-}
+.as-artwork-halo { display: none; }
 .as-artwork-icon {
-    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.46));
-    height: 122px; object-fit: contain; position: relative;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); width: 122px;
+    height: 118px; object-fit: contain; position: relative; width: 118px;
 }
-.as-today-card:hover .as-artwork-icon { transform: scale(1.05); }
 .as-artwork-chips {
-    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px;
 }
 .as-artwork-chips span {
-    background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
-    color: rgba(255, 255, 255, 0.9); font-size: 11px; font-weight: 600; padding: 3px 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+    color: rgba(255, 255, 255, 0.92); font-size: 11px; font-weight: 600; padding: 3px 10px;
 }
 
 .as-card-info { cursor: pointer; position: relative; }
 .as-protection-layer {
-    backdrop-filter: blur(34px) brightness(0.92) saturate(1.5) contrast(1.08);
-    -webkit-backdrop-filter: blur(34px) brightness(0.92) saturate(1.5) contrast(1.08);
-    background: rgba(0, 0, 0, 0.24);
-    bottom: -82px; height: calc(100% + 142px); left: 0;
-    mask-image: linear-gradient(to top, black 34%, rgba(0, 0, 0, 0.78) 72%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to top, black 34%, rgba(0, 0, 0, 0.78) 72%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
-    pointer-events: none; position: absolute; right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.24) 65%, transparent 100%);
+    bottom: 0; height: 100%; left: 0; pointer-events: none; position: absolute; right: 0;
 }
 .as-title-container { padding: 14px 20px 16px; position: relative; z-index: 1; }
 .as-card-badge {
@@ -224,8 +211,7 @@
 }
 
 .as-card-overlay {
-    backdrop-filter: blur(50px); -webkit-backdrop-filter: blur(50px);
-    background: rgba(0, 0, 0, 0.26); border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(16, 18, 24, 0.62); border-top: 1px solid rgba(255, 255, 255, 0.12);
     padding: 13px 18px; position: relative; z-index: 2;
 }
 
@@ -305,8 +291,8 @@
 
 /* Product Detail Modal (ProductTopLockup + ContentModal fidelity) */
 .as-modal-backdrop {
-    align-items: center; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    background: rgba(0, 0, 0, 0.56); bottom: 0; display: flex; justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.68); bottom: 0; display: flex; justify-content: center;
     left: 0; padding: 24px; position: fixed; right: 0; top: 50px; z-index: 1200;
 }
 .as-modal-backdrop[hidden] { display: none; }
@@ -317,7 +303,7 @@
     position: relative; width: 100%;
 }
 .as-modal-close {
-    align-items: center; backdrop-filter: blur(16px); background: rgba(128, 128, 128, 0.28);
+    align-items: center; background: rgba(44, 44, 46, 0.88);
     border: none; border-radius: 999px; color: #fff; cursor: pointer; display: inline-flex;
     font-size: 14px; height: 30px; justify-content: center; position: absolute; right: 16px;
     top: 16px; transition: background 0.15s; width: 30px; z-index: 5;

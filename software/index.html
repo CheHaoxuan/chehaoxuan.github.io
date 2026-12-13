@@ -49,31 +49,14 @@
 
 
 
+<link rel="stylesheet" href="/css/main.css?v=20261214" />
 
-<script src="https://s4.zstatic.net/ajax/libs/waline/2.15.8/waline.min.js"></script>
-<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/waline/2.15.8/waline.min.css" />
-<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/waline/2.15.8/waline-meta.min.css" />
-
-
-
-
-<link rel="stylesheet" href="/css/main.css?v=20261123" />
-
-<link rel="stylesheet" href="/css/appstore.css?v=20261206" />
+<link rel="stylesheet" href="/css/appstore.css?v=20261214" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
     <div id="layout">
-        <transition name="fade">
-            <div id="loading" v-show="loading">
-                <div id="loading-circle">
-                    <h2>LOADING</h2>
-                    <p>加载过慢请开启缓存 浏览器默认开启</p>
-                    <img src="/images/loading.gif" />
-                </div>
-            </div>
-        </transition>
         <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
     <nav id="desktop-menu">
         <a class="title" href="/">
@@ -167,7 +150,7 @@
     <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
 </transition>
 
-        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+        <div id="main">
             
 <div id="app-store-shell" class="as-shell" data-theme="dark" v-pre>
     <aside class="as-sidebar" aria-label="App Store 导航">
@@ -175,9 +158,7 @@
             <div class="as-brand-row">
                 <div class="as-brand">
                     <span class="as-brand-badge" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                            <path d="M12 3.5L5.2 15.5M12 3.5L18.8 15.5M4 15.5h11.5M17.2 15.5l1.6 2.8M7.8 19.5l1.3-2.2"/>
-                        </svg>
+                        <i class="fa-brands fa-app-store-ios"></i>
                     </span>
                     <span class="as-brand-name">Che&#39;s App Store</span>
                 </div>
@@ -210,7 +191,7 @@
             <button class="as-nav-item" type="button" data-nav="all">
                 <i class="fa-solid fa-layer-group as-nav-ico"></i>
                 <span>全部应用</span>
-                <span class="as-nav-count">2</span>
+                <span class="as-nav-count">4</span>
             </button>
             <div class="as-nav-divider"></div>
             <div class="as-nav-heading">分类</div>
@@ -218,7 +199,7 @@
             <button class="as-nav-item" type="button" data-nav="cat:老 Mac / Sierra">
                 <i class="fa-solid fa-laptop as-nav-ico"></i>
                 <span>老 Mac / Sierra</span>
-                <span class="as-nav-count">2</span>
+                <span class="as-nav-count">4</span>
             </button>
             
         </nav>
@@ -239,7 +220,7 @@
                     <h1 class="as-page-title" id="as-page-title">Today</h1>
                 </div>
                 <div class="as-header-meta">
-                    <span class="as-meta-pill">原创作品 · 共 2 款</span>
+                    <span class="as-meta-pill">原创作品 · 共 4 款</span>
                 </div>
             </header>
 
@@ -335,6 +316,94 @@
                         </div>
                     </article>
                     
+                    <article
+                        class="as-today-card"
+                        style="background: linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%); --card-accent: #10b981;"
+                        data-app-id="sierrasend"
+                        data-search="sierrasend 原生 localsend v2.2 互通快传客户端 专为 macos 10.13+ 打造的纯原生 cocoa 局域网快传工具。完整实现 localsend v2.2 协议与自签 tls 1.2 https 加密，无需 icloud 即可与 iphone、android、windows 和新版 mac 互传文件与剪贴板。 macos 10.13+"
+                    >
+                        <div class="as-card-artwork" data-open-detail="sierrasend">
+                            <div class="as-artwork-halo"></div>
+                            <img class="as-artwork-icon" src="/icons/sierrasend.png" alt="SierraSend" />
+                            <div class="as-artwork-chips">
+                                <span>macOS 10.13+</span>
+                                <span>v1.0.0</span>
+                                <span>801 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="as-card-info" data-open-detail="sierrasend">
+                            <div class="as-protection-layer" aria-hidden="true"></div>
+                            <div class="as-title-container">
+                                <p class="as-card-badge">局域网快传</p>
+                                <h2 class="as-card-title">SierraSend</h2>
+                                <p class="as-card-desc">专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。</p>
+                            </div>
+                        </div>
+
+                        <div class="as-card-overlay">
+                            <div class="as-lockup as-lockup-on-card">
+                                <div class="as-lockup-main" data-open-detail="sierrasend">
+                                    <div class="as-app-icon as-app-icon-sm">
+                                        <img src="/icons/sierrasend.png" alt="SierraSend" />
+                                    </div>
+                                    <div class="as-lockup-meta">
+                                        <h3 class="as-lockup-title">SierraSend</h3>
+                                        <p class="as-lockup-sub">原生 LocalSend v2.2 互通快传客户端</p>
+                                    </div>
+                                </div>
+                                <div class="as-lockup-action">
+                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/SierraSend-1.0.0-macOS-10.13.zip" download>获取</a>
+                                    <span class="as-btn-caption">免费</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article
+                        class="as-today-card"
+                        style="background: linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%); --card-accent: #0a84ff;"
+                        data-app-id="sierratube"
+                        data-search="sierratube 原生 appkit + videotoolbox 硬解 youtube 告别老 mac 浏览器看油管 90°c 烫机与高内存占用！采用纯原生 appkit + avplayerview，直接调用 intel 核显 videotoolbox h.264 硬件解码播放，无广告且支持本地订阅频道。 macos 10.13+"
+                    >
+                        <div class="as-card-artwork" data-open-detail="sierratube">
+                            <div class="as-artwork-halo"></div>
+                            <img class="as-artwork-icon" src="/icons/sierratube.png" alt="SierraTube" />
+                            <div class="as-artwork-chips">
+                                <span>macOS 10.13+</span>
+                                <span>v1.0.0</span>
+                                <span>992 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="as-card-info" data-open-detail="sierratube">
+                            <div class="as-protection-layer" aria-hidden="true"></div>
+                            <div class="as-title-container">
+                                <p class="as-card-badge">硬解视频</p>
+                                <h2 class="as-card-title">SierraTube</h2>
+                                <p class="as-card-desc">告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。</p>
+                            </div>
+                        </div>
+
+                        <div class="as-card-overlay">
+                            <div class="as-lockup as-lockup-on-card">
+                                <div class="as-lockup-main" data-open-detail="sierratube">
+                                    <div class="as-app-icon as-app-icon-sm">
+                                        <img src="/icons/sierratube.png" alt="SierraTube" />
+                                    </div>
+                                    <div class="as-lockup-meta">
+                                        <h3 class="as-lockup-title">SierraTube</h3>
+                                        <p class="as-lockup-sub">原生 AppKit + VideoToolbox 硬解 YouTube</p>
+                                    </div>
+                                </div>
+                                <div class="as-lockup-action">
+                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/SierraTube-1.0.0-macOS-10.13.zip" download>获取</a>
+                                    <span class="as-btn-caption">免费</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
                 </div>
             </section>
             
@@ -344,7 +413,7 @@
                 <section class="as-shelf as-cat-shelf" data-shelf="老 Mac / Sierra">
                     <div class="as-shelf-header">
                         <h2 class="as-shelf-title">老 Mac / Sierra</h2>
-                        <span class="as-shelf-sub">共 2 款原生应用 · 点击查看详情</span>
+                        <span class="as-shelf-sub">共 4 款原生应用 · 点击查看详情</span>
                     </div>
                     <div class="as-lockup-grid">
                         
@@ -392,6 +461,50 @@
                             </div>
                         </article>
                         
+                        <article
+                            class="as-lockup as-lockup-row"
+                            data-search="sierrasend 原生 localsend v2.2 局域网快传（互通官方） macos 10.13+ 老 mac / sierra"
+                        >
+                            <div class="as-lockup-main" data-open-detail="sierrasend">
+                                <div class="as-app-icon">
+                                    <img src="/icons/sierrasend.png" alt="SierraSend" />
+                                </div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">SierraSend</h3>
+                                    <p class="as-lockup-sub">原生 LocalSend v2.2 局域网快传（互通官方）</p>
+                                    <p class="as-lockup-foot">
+                                        <span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>801 KB</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/SierraSend-1.0.0-macOS-10.13.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
+                        <article
+                            class="as-lockup as-lockup-row"
+                            data-search="sierratube 原生 appkit + videotoolbox 硬解 youtube 播放器 macos 10.13+ 老 mac / sierra"
+                        >
+                            <div class="as-lockup-main" data-open-detail="sierratube">
+                                <div class="as-app-icon">
+                                    <img src="/icons/sierratube.png" alt="SierraTube" />
+                                </div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">SierraTube</h3>
+                                    <p class="as-lockup-sub">原生 AppKit + VideoToolbox 硬解 YouTube 播放器</p>
+                                    <p class="as-lockup-foot">
+                                        <span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>992 KB</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/SierraTube-1.0.0-macOS-10.13.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
                     </div>
                 </section>
                 
@@ -401,16 +514,6 @@
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <p>没有找到匹配的原创应用，换个关键词试试吧</p>
             </div>
-
-            
-            <section class="as-shelf as-comments-shelf">
-                <div class="as-shelf-header">
-                    <h2 class="as-shelf-title">评分与反馈</h2>
-                    <span class="as-shelf-sub">欢迎反馈使用体验或提出新功能建议</span>
-                </div>
-                <div id="comment"><div id="waline-container"></div></div>
-            </section>
-            
         </div>
     </main>
 
@@ -451,7 +554,7 @@
         </div>
     </div>
 
-    <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]}}</div>
+    <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]},&#34;sierrasend&#34;:{&#34;id&#34;:&#34;sierrasend&#34;,&#34;tag&#34;:&#34;局域网快传&#34;,&#34;name&#34;:&#34;SierraSend&#34;,&#34;subtitle&#34;:&#34;原生 LocalSend v2.2 互通快传客户端&#34;,&#34;description&#34;:&#34;专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;801 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierrasend.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraSend-1.0.0-macOS-10.13.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：完整互通官方 LocalSend v2.2（UDP 组播发现 + 自签 TLS 1.2 加密传输 + SHA-256 校验 + 拖拽文件夹发送 + 剪贴板文本秒传），配 Catalina 立体纸飞机图标。&#34;,&#34;features&#34;:[&#34;100% 互通 iPhone / Android / Windows / 新版 Mac 官方 LocalSend v2&#34;,&#34;支持自签 TLS 1.2 HTTPS 加密、SHA-256 逐字节校验与防路径穿越&#34;,&#34;支持拖拽文件/文件夹批量发送、一键发送剪贴板文本与快速保存模式&#34;,&#34;纯原生 Cocoa 编写，体积不足 1 MB，附带局域网手动 IP 与网段扫描&#34;]},&#34;sierratube&#34;:{&#34;id&#34;:&#34;sierratube&#34;,&#34;tag&#34;:&#34;硬解视频&#34;,&#34;name&#34;:&#34;SierraTube&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + VideoToolbox 硬解 YouTube&#34;,&#34;description&#34;:&#34;告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;992 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;影音与娱乐&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierratube.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraTube-1.0.0-macOS-10.13.zip&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：原生 AppKit 毛玻璃侧边栏 + AVPlayerView 硬解播放器 + InnerTube/yt-dlp/Invidious 三层解析引擎 + 频道 RSS 本地订阅与 SierraClash 代理设置。&#34;,&#34;features&#34;:[&#34;原生 AVPlayerView + VideoToolbox H.264 硬解，看 1080P 低占用不烫机&#34;,&#34;支持搜索、直接粘贴油管链接播放、清晰度与 0.75x~2.0x 倍速切换&#34;,&#34;免登录本地频道 RSS 订阅、收藏夹与观看历史持久化&#34;,&#34;内置 HTTP 代理（适配 SierraClash 7890）、Cookie 与 yt-dlp/Invidious 三层解析&#34;]}}</div>
 </div>
 
             <footer id="footer">
@@ -481,33 +584,10 @@
         </transition>
         
     </div>
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=20261214"></script>
     
-    <script src="/js/appstore.js?v=20261206"></script>
+    <script src="/js/appstore.js?v=20261214"></script>
     
-    
-    
-
-
-<script>
-    Waline.init({
-        el: "#waline-container",
-        serverURL: "https://che-waline.vercel.app",
-        commentCount: true,
-        pageview: false,
-        emoji: "https://unpkg.com/@waline/emojis@1.2.0/weibo,https://unpkg.com/@waline/emojis@1.2.0/alus,https://unpkg.com/@waline/emojis@1.2.0/bilibili,https://unpkg.com/@waline/emojis@1.2.0/qq,https://unpkg.com/@waline/emojis@1.2.0/tieba,https://unpkg.com/@waline/emojis@1.2.0/tw-emoji".split(","),
-        meta: "nick".split(","),
-        requiredMeta: "nick".split(","),
-        lang: "zh-CN",
-        wordLimit: 0,
-        pageSize: "10",
-        login: "disable",
-        
-    });
-</script>
-
-
-
     
     <script>
         if ("serviceWorker" in navigator) {

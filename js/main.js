@@ -2,7 +2,7 @@ const app = Vue.createApp({
     mixins: Object.values(mixins),
     data() {
         return {
-            loading: true,
+            loading: false,
             hiddenMenu: false,
             showMenuItems: false,
             menuColor: false,
@@ -10,13 +10,8 @@ const app = Vue.createApp({
             renderers: [],
         };
     },
-    created() {
-        window.addEventListener("load", () => {
-            this.loading = false;
-        });
-    },
     mounted() {
-        window.addEventListener("scroll", this.handleScroll, true);
+        window.addEventListener("scroll", this.handleScroll, { passive: true });
         this.render();
     },
     methods: {
@@ -26,16 +21,9 @@ const app = Vue.createApp({
         handleScroll() {
             let wrap = this.$refs.homePostsWrap;
             let newScrollTop = document.documentElement.scrollTop;
-            if (this.scrollTop < newScrollTop) {
-                this.hiddenMenu = true;
-                this.showMenuItems = false;
-            } else this.hiddenMenu = false;
-            if (wrap) {
-                if (newScrollTop <= window.innerHeight - 100) this.menuColor = true;
-                else this.menuColor = false;
-                if (newScrollTop <= 400) wrap.style.top = "-" + newScrollTop / 5 + "px";
-                else wrap.style.top = "-80px";
-            }
+            this.hiddenMenu = (newScrollTop > 80 && this.scrollTop < newScrollTop);
+            if (this.hiddenMenu) this.showMenuItems = false;
+            if (wrap) this.menuColor = (newScrollTop <= window.innerHeight - 100);
             this.scrollTop = newScrollTop;
         },
     },
