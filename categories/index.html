@@ -158,6 +158,19 @@
     
 </div>
 
+            
+            <div id="site-visitor-bar" aria-label="站点访问统计">
+                <div class="visitor-pill">
+                    <span id="vercount_container_site_uv" style="display: none">
+                        <i class="fa-solid fa-user fa-fw"></i> 访客人数 <strong id="vercount_value_site_uv">-</strong>
+                    </span>
+                    <span id="vercount_container_site_pv" style="display: none">
+                        <span class="visitor-sep">·</span>
+                        <i class="fa-solid fa-eye fa-fw"></i> 总访问量 <strong id="vercount_value_site_pv">-</strong>
+                    </span>
+                </div>
+            </div>
+            
             <footer id="footer">
     <div id="footer-wrap">
         <div>
@@ -187,6 +200,9 @@
     </div>
     <script src="/js/main.js?v=20261214"></script>
     
+    
+    
+    <script defer src="https://cn.vercount.one/js"></script>
     
     <script>
         if ("serviceWorker" in navigator) {

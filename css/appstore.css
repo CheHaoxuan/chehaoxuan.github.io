@@ -365,3 +365,16 @@
     .as-info-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .as-info-cell + .as-info-cell { border-left: none; }
 }
+
+/* Visitor counter bar inside App Store (auto Light/Dark adaptive) */
+.as-visitor-bar {
+    color: var(--as-secondary);
+    font-size: 12.5px;
+    margin-top: 32px;
+    text-align: center;
+}
+.as-visitor-pill { display: inline-block; }
+.as-visitor-bar i { color: var(--as-key); margin-right: 4px; }
+.as-visitor-bar strong { color: var(--as-primary); font-weight: 600; margin-left: 3px; }
+.as-visitor-sep { color: var(--as-tertiary); margin: 0 10px; }
+
