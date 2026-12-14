@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
 <script defer src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
-<link rel="stylesheet" href="/css/apple.css?v=20261214k" />
+<link rel="stylesheet" href="/css/apple.css?v=20261214m" />
 
 
 
@@ -95,20 +95,13 @@
             <h4>原创应用与客户端</h4>
             <ul class="ap-flyout-list small">
                 
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> Che&#39;s Terminal (macOS) <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                <li><a href="/software/?platform=macos"><i class="fa-brands fa-apple fa-fw"></i> macOS <span style="color:var(--ap-ink-3);font-weight:400;">5 款</span></a></li>
                 
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> Che&#39;s Terminal (Windows) <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                <li><a href="/software/?platform=windows"><i class="fa-brands fa-windows fa-fw"></i> Windows <span style="color:var(--ap-ink-3);font-weight:400;">1 款</span></a></li>
                 
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> Che&#39;s Terminal (Android) <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                <li><a href="/software/?platform=android"><i class="fa-brands fa-android fa-fw"></i> Android <span style="color:var(--ap-ink-3);font-weight:400;">1 款</span></a></li>
                 
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraClash <span style="color:var(--ap-ink-3);font-weight:400;">v1.2.0</span></a></li>
-                
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> RetinaSwitch <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
-                
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraSend <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
-                
-                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraTube <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
-                
+                <li><a href="/software/"><i class="fa-solid fa-table-cells-large fa-fw"></i> 全部应用 <span style="color:var(--ap-ink-3);font-weight:400;">共 7 款</span></a></li>
             </ul>
         </div>
         <div class="ap-flyout-col">
@@ -157,6 +150,10 @@
             <span><i class="fa-regular fa-clock fa-fw"></i> 约 1 分钟阅读</span>
             
             
+            <span class="ap-meta-sep">·</span>
+            <span class="ap-ver-chip"><i class="fa-solid fa-code-branch fa-fw"></i> V.26UD14.6</span>
+            
+            
             <span id="vercount_container_page_pv" style="display: none">
                 <span class="ap-meta-sep">·</span>
                 <i class="fa-regular fa-eye fa-fw"></i> <span id="vercount_value_page_pv">-</span> 次阅读
@@ -183,13 +180,40 @@
             <div class="ap-prose ap-reveal" data-delay="60">
                 <p>欢迎来到橙歌的小站！在这里你能够找到你需要的软件亦或是一系列的使用教程，同时我也会发布一些最近写的一些日记等等内容嘞！</p>
 <h2 id="这里有什么"><a href="#这里有什么" class="headerlink" title="这里有什么"></a>这里有什么</h2><ul>
-<li><strong>原创软件</strong>：在顶部的 <a href="/software/">软件分享</a> 页面，收录了我自己写的一些 macOS 原生小工具（像 <code>SierraClash</code>、<code>RetinaSwitch</code>、<code>SierraSend</code>、<code>SierraTube</code> 等），全都免费直接下载。</li>
-<li><strong>教程与折腾记录</strong>：陆续整理一些老款 Mac、系统调优、开发环境和实用工具的使用教程。</li>
-<li><strong>随笔与文章</strong>：平时写的日记、读书笔记、课程思考和生活碎碎念。</li>
+<li><strong>原创软件与客户端</strong>：在顶部的 <a href="/software/">软件分享</a> 页面，收录了我自己写的 macOS 原生工具（如 <code>SierraClash</code>、<code>RetinaSwitch</code>、<code>SierraSend</code>、<code>SierraTube</code>），以及支持 macOS、Windows 与 Android 三端的官方客户端，全都免费直接下载。</li>
+<li><strong>在线工具箱</strong>：顶部的 <a href="/tools/">工具箱</a> 聚合了本地图片转 PDF、格式压缩、文本排版与论文比对等小工具，以及常用的免费 AI 与效率导航。</li>
+<li><strong>教程与随笔</strong>：陆续整理老款 Mac 折腾记录、系统调优教程，以及平时写的日记、读书笔记和思考文章。</li>
 </ul>
 <h2 id="欢迎留言"><a href="#欢迎留言" class="headerlink" title="欢迎留言"></a>欢迎留言</h2><p>如果你在找某款工具、对教程有疑问，或者单纯路过打个招呼，都可以直接在下面的评论区聊聊天，无需登录，填个昵称就能发送～</p>
 
             </div>
+
+            
+            <section class="ap-version-card ap-reveal" data-delay="80" aria-label="站点版本信息">
+                <div class="ap-version-head">
+                    <span class="ap-version-title"><i class="fa-solid fa-circle-info fa-fw"></i> 站点版本信息</span>
+                    <span class="ap-ver-badge">V.26UD14.6</span>
+                </div>
+                <div class="ap-version-grid">
+                    <div class="ap-version-item">
+                        <span class="ap-version-k">当前版本</span>
+                        <span class="ap-version-v">V.26UD14.6</span>
+                    </div>
+                    <div class="ap-version-item">
+                        <span class="ap-version-k">最近更新</span>
+                        <span class="ap-version-v">Mon Dec 14 2026 08:00:00 GMT+0800 (China Standard Time)</span>
+                    </div>
+                    <div class="ap-version-item">
+                        <span class="ap-version-k">客户端覆盖</span>
+                        <span class="ap-version-v">Web · macOS · Windows · Android</span>
+                    </div>
+                    <div class="ap-version-item">
+                        <span class="ap-version-k">站点架构</span>
+                        <span class="ap-version-v">Hexo · Cloudflare Workers · D1</span>
+                    </div>
+                </div>
+            </section>
+            
 
             
 
@@ -210,7 +234,7 @@
                 <div class="ap-toc-nav" id="ap-desktop-toc"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="toc-text">这里有什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AC%A2%E8%BF%8E%E7%95%99%E8%A8%80"><span class="toc-text">欢迎留言</span></a></li></ol></div>
             </div>
             <div class="ap-aside-mini">
-                <div class="ap-aside-stat">全文约 <strong>291</strong> 字 · 预计阅读 <strong>1</strong> 分钟</div>
+                <div class="ap-aside-stat">全文约 <strong>360</strong> 字 · 预计阅读 <strong>1</strong> 分钟</div>
                 <a class="ap-btn ap-btn-subtle" href="/software/" style="width:100%;">前往软件商店</a>
             </div>
         </aside>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-v15";
+const CACHE_NAME = "che-terminal-pwa-v16";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
@@ -6,11 +6,11 @@ const PRECACHE_URLS = [
     "/software/",
     "/tools/",
     "/about/",
-    "/css/apple.css?v=20261214k",
-    "/css/appstore.css?v=20261214j",
+    "/css/apple.css?v=20261214m",
+    "/css/appstore.css?v=20261214m",
     "/css/tools.css?v=20261214j",
     "/js/main.js?v=20261214k",
-    "/js/appstore.js?v=20261214f",
+    "/js/appstore.js?v=20261214m",
     "/js/tools.js?v=20261214j",
 ];
 
