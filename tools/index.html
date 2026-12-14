@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <title>工具箱 | Che&#39;s Terminal</title>
+    <meta name="author" content="CheHaoxuan" />
+    <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="/images/avatar.jpg?v=20261214d" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+    <script>
+(function () {
+    try {
+        var t = localStorage.getItem("che-site-theme") || localStorage.getItem("as-store-theme") || "light";
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://s4.zstatic.net" />
+<link rel="preconnect" href="https://twikoo.chechehx.cn" crossorigin />
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+<link rel="stylesheet" href="/css/apple.css?v=20261214i" />
+
+<link rel="stylesheet" href="/css/appstore.css?v=20261214j" />
+
+
+<link rel="stylesheet" href="/css/tools.css?v=20261214j" />
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+    
+<header class="ap-nav-wrap">
+    <div class="ap-nav-inner">
+        <a class="ap-brand" href="/">
+            <span>Che&#39;s Terminal</span>
+        </a>
+        <ul class="ap-nav-links" aria-label="主导航">
+            
+            <li><a href="/" class="">主页</a></li>
+            
+            <li><a href="/archives/" class="">所有文章</a></li>
+            
+            <li><a href="/categories/" class="">书签页</a></li>
+            
+            <li><a href="/software/" class="">软件分享</a></li>
+            
+            <li><a href="/tools/" class="active">工具箱</a></li>
+            
+            <li><a href="/about/" class="">关于本站</a></li>
+            
+            <li>
+                <button id="ap-explore-btn" class="ap-nav-btn" type="button" aria-expanded="false" aria-controls="ap-flyout">
+                    <span>探索</span><i class="fa-solid fa-chevron-down ap-chev"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="ap-nav-actions">
+            <button id="ap-theme-toggle" class="ap-icon-btn" type="button" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="ap-burger" class="ap-burger" type="button" aria-expanded="false" aria-controls="ap-flyout" aria-label="展开导航菜单">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<div id="ap-flyout" class="ap-flyout" aria-hidden="true">
+    <div class="ap-flyout-inner">
+        <div class="ap-flyout-col">
+            <h4>浏览站点</h4>
+            <ul class="ap-flyout-list">
+                
+                <li><a href="/">主页</a></li>
+                
+                <li><a href="/archives/">所有文章</a></li>
+                
+                <li><a href="/categories/">书签页</a></li>
+                
+                <li><a href="/software/">软件分享</a></li>
+                
+                <li><a href="/tools/">工具箱</a></li>
+                
+                <li><a href="/about/">关于本站</a></li>
+                
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>原创 macOS 应用</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraClash <span style="color:var(--ap-ink-3);font-weight:400;">v1.2.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> RetinaSwitch <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraSend <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraTube <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>关注动态</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="https://space.bilibili.com/166542404" target="_blank" rel="noopener noreferrer">我的哔哩哔哩主页 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.youtube.com/@CheHaoxuan" target="_blank" rel="noopener noreferrer">我的YouTube频道 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.instagram.com/chehaoxuan0328" target="_blank" rel="noopener noreferrer">Instagram <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://v.douyin.com/QhON5Tm0ZVA/" target="_blank" rel="noopener noreferrer">抖音（国内） <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+<div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
+
+    <main id="ap-main">
+        
+<div id="tools-shell" class="as-shell" data-theme="light">
+    <aside class="as-sidebar tl-sidebar" aria-label="工具箱导航">
+        <div class="as-sidebar-top tl-sidebar-top">
+            <div class="as-search-box">
+                <i class="fa-solid fa-magnifying-glass as-search-ico"></i>
+                <input id="tl-search-input" type="text" placeholder="搜索工具或站点" autocomplete="off" />
+                <button id="tl-search-clear" class="tl-search-clear" type="button" aria-label="清空搜索" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+            <nav class="as-nav-list tl-nav-scroll">
+                <button class="as-nav-item active" type="button" data-tl-nav="discover">
+                    <i class="fa-regular fa-star as-nav-ico"></i>
+                    <span>探索</span>
+                    <span class="as-nav-count">53</span>
+                </button>
+                <div class="tl-nav-label">站内本地工具</div>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="tool:img2pdf">
+                    <i class="fa-solid fa-file-pdf as-nav-ico" style="color:#e11d48;"></i>
+                    <span>图片转 PDF</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="tool:imgconv">
+                    <i class="fa-solid fa-images as-nav-ico" style="color:#f97316;"></i>
+                    <span>图片格式转换</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="tool:md2pdf">
+                    <i class="fa-solid fa-file-lines as-nav-ico" style="color:#0071e3;"></i>
+                    <span>文档 / MD 转 PDF</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="tool:encode">
+                    <i class="fa-solid fa-code as-nav-ico" style="color:#6366f1;"></i>
+                    <span>格式与编码转换</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="tool:text">
+                    <i class="fa-solid fa-align-left as-nav-ico" style="color:#0d9488;"></i>
+                    <span>字数与排版清洗</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="tool:paper">
+                    <i class="fa-solid fa-file-shield as-nav-ico" style="color:#7c3aed;"></i>
+                    <span>论文比对 &amp; AI 味体检</span>
+                </button>
+                
+                <div class="tl-nav-label">精选站点导航</div>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:ai">
+                    <i class="fa-solid fa-wand-magic-sparkles as-nav-ico"></i>
+                    <span>免费 AI 入口</span>
+                    <span class="as-nav-count">8</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:image">
+                    <i class="fa-solid fa-image as-nav-ico"></i>
+                    <span>AI 图像与扩图</span>
+                    <span class="as-nav-count">6</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:toolbox">
+                    <i class="fa-solid fa-toolbox as-nav-ico"></i>
+                    <span>综合工具集合</span>
+                    <span class="as-nav-count">5</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:convert">
+                    <i class="fa-solid fa-file-export as-nav-ico"></i>
+                    <span>文档与格式转换</span>
+                    <span class="as-nav-count">5</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:study">
+                    <i class="fa-solid fa-graduation-cap as-nav-ico"></i>
+                    <span>学术与论文查重</span>
+                    <span class="as-nav-count">8</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:office">
+                    <i class="fa-solid fa-language as-nav-ico"></i>
+                    <span>翻译与免费 PPT</span>
+                    <span class="as-nav-count">9</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-tl-nav="cat:game">
+                    <i class="fa-solid fa-gamepad as-nav-ico"></i>
+                    <span>线上游戏与摸鱼</span>
+                    <span class="as-nav-count">6</span>
+                </button>
+                
+            </nav>
+        </div>
+
+        <div class="as-sidebar-foot">
+            <a class="as-account-row" href="/about/">
+                <img class="as-account-avatar" src="/images/avatar.jpg?v=20261214d" alt="CheHaoxuan" />
+                <span class="as-account-name">CheHaoxuan</span>
+            </a>
+            <button id="tl-theme-toggle" class="as-icon-btn" type="button" title="切换浅色 / 深色外观" aria-label="切换外观">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </aside>
+
+    <div class="as-main">
+        <div class="as-container" id="tl-stage">
+            <header class="as-page-header ap-reveal">
+                <div class="as-page-heading">
+                    <div class="as-date-eyebrow" id="tl-eyebrow">EXPLORE · CHE'S TOOLBOX</div>
+                    <h1 class="as-page-title" id="tl-title">探索</h1>
+                </div>
+                <span class="as-meta-pill" id="tl-pill">站内 6 款本地工具 · 收录 47 个站点</span>
+            </header>
+
+            <div id="tl-view-discover" class="ap-reveal" data-delay="60">
+                <section id="tl-local-shelf" class="tl-shelf">
+                    <div class="tl-shelf-head">
+                        <div>
+                            <h2>站内纯本地工具</h2>
+                            <p>在浏览器本地运行，文件不上传服务器，即开即用</p>
+                        </div>
+                        <span class="tl-privacy"><i class="fa-solid fa-shield-halved"></i> 100% 本地处理</span>
+                    </div>
+                    <div class="tl-lockup-grid">
+                        
+                        <button type="button" class="tl-lockup tl-local-card" data-open-tool="img2pdf" data-search="图片转 pdf 多图排序合并为标准 pdf 文档 纯本地">
+                            <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#e11d48;"><i class="fa-solid fa-file-pdf"></i></span>
+                            <div class="tl-lockup-info">
+                                <strong>图片转 PDF</strong>
+                                <span>多图排序合并为标准 PDF 文档</span>
+                            </div>
+                            <span class="tl-open-pill pri">使用</span>
+                        </button>
+                        
+                        <button type="button" class="tl-lockup tl-local-card" data-open-tool="imgconv" data-search="图片格式转换 png / jpg / webp 批量压缩互转 纯本地">
+                            <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#f97316;"><i class="fa-solid fa-images"></i></span>
+                            <div class="tl-lockup-info">
+                                <strong>图片格式转换</strong>
+                                <span>PNG / JPG / WebP 批量压缩互转</span>
+                            </div>
+                            <span class="tl-open-pill pri">使用</span>
+                        </button>
+                        
+                        <button type="button" class="tl-lockup tl-local-card" data-open-tool="md2pdf" data-search="文档 / md 转 pdf 实时预览并导出高清矢量 pdf 纯本地">
+                            <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#0071e3;"><i class="fa-solid fa-file-lines"></i></span>
+                            <div class="tl-lockup-info">
+                                <strong>文档 / MD 转 PDF</strong>
+                                <span>实时预览并导出高清矢量 PDF</span>
+                            </div>
+                            <span class="tl-open-pill pri">使用</span>
+                        </button>
+                        
+                        <button type="button" class="tl-lockup tl-local-card" data-open-tool="encode" data-search="格式与编码转换 json / csv / base64 / 时间戳 / sha-256 纯本地">
+                            <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#6366f1;"><i class="fa-solid fa-code"></i></span>
+                            <div class="tl-lockup-info">
+                                <strong>格式与编码转换</strong>
+                                <span>JSON / CSV / Base64 / 时间戳 / SHA-256</span>
+                            </div>
+                            <span class="tl-open-pill pri">使用</span>
+                        </button>
+                        
+                        <button type="button" class="tl-lockup tl-local-card" data-open-tool="text" data-search="字数与排版清洗 字数统计、空行清理与中英文空格规范 纯本地">
+                            <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#0d9488;"><i class="fa-solid fa-align-left"></i></span>
+                            <div class="tl-lockup-info">
+                                <strong>字数与排版清洗</strong>
+                                <span>字数统计、空行清理与中英文空格规范</span>
+                            </div>
+                            <span class="tl-open-pill pri">使用</span>
+                        </button>
+                        
+                        <button type="button" class="tl-lockup tl-local-card" data-open-tool="paper" data-search="论文比对 & ai 味体检 两篇文稿连续 13 字标红 + 中文 ai 特征自检 新上线">
+                            <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#7c3aed;"><i class="fa-solid fa-file-shield"></i></span>
+                            <div class="tl-lockup-info">
+                                <strong>论文比对 &amp; AI 味体检</strong>
+                                <span>两篇文稿连续 13 字标红 + 中文 AI 特征自检</span>
+                            </div>
+                            <span class="tl-open-pill pri">使用</span>
+                        </button>
+                        
+                    </div>
+                </section>
+
+                <div id="tl-site-groups">
+                    
+                    <section class="tl-shelf tl-group" data-group="ai">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #2563eb, #7c3aed);"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                                <div>
+                                    <h2>免费 AI 入口</h2>
+                                    <p>常用大模型对话、长文档研读与 AI 搜索入口</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 8 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" data-search="deepseek 深度思考、代码编写与中文长文推理，日常主力免费直连 国内直连 免费 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/deepseek.png" alt="DeepSeek" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>DeepSeek</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>深度思考、代码编写与中文长文推理，日常主力免费直连</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer" data-search="kimi 超长上下文文档解析、论文速读与联网资料整理 国内直连 免费 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/kimi.png" alt="Kimi" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Kimi</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>超长上下文文档解析、论文速读与联网资料整理</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer" data-search="豆包 日常问答、文案润色、免费 ai 生图与语音对话 国内直连 免费 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/doubao.png" alt="豆包" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>豆包</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>日常问答、文案润色、免费 AI 生图与语音对话</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://tongyi.aliyun.com/" target="_blank" rel="noopener noreferrer" data-search="通义千问 文档总结、音视频转文字与多场景办公辅助 国内直连 免费 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/tongyi.png" alt="通义千问" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>通义千问</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>文档总结、音视频转文字与多场景办公辅助</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-search="google gemini google 多模态大模型对话与长文本分析 需代理 免费额度 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/gemini.png" alt="Google Gemini" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Google Gemini</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>Google 多模态大模型对话与长文本分析</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" data-search="notebooklm 导入多篇论文或网页构建专属知识库，支持生成音频概览 需代理 免费 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/notebooklm.png" alt="NotebookLM" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>NotebookLM</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>导入多篇论文或网页构建专属知识库，支持生成音频概览</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-search="chatgpt openai 综合对话、联网检索与文件分析 需代理 免费额度 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/chatgpt.png" alt="ChatGPT" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>ChatGPT</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>OpenAI 综合对话、联网检索与文件分析</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" data-search="perplexity 自动聚合网页并附带原始引用出处的 ai 搜索引擎 需代理 免费额度 免费 ai 入口">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/perplexity.png" alt="Perplexity" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Perplexity</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>自动聚合网页并附带原始引用出处的 AI 搜索引擎</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                    <section class="tl-shelf tl-group" data-group="image">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #ec4899, #f97316);"><i class="fa-solid fa-image"></i></span>
+                                <div>
+                                    <h2>AI 图像与扩图</h2>
+                                    <p>AI 无损放大、智能抠图、在线 PS 与无损画质压缩</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 6 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://bigjpg.com/" target="_blank" rel="noopener noreferrer" data-search="bigjpg ai 扩图 深度卷积神经网络无损放大，二次元插画与照片去噪扩图神器 国内直连 免费额度 ai 图像与扩图">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/bigjpg.png" alt="Bigjpg AI 扩图" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Bigjpg AI 扩图</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>深度卷积神经网络无损放大，二次元插画与照片去噪扩图神器</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://squoosh.app/" target="_blank" rel="noopener noreferrer" data-search="squoosh google 开源纯本地图片压缩，支持 webp/avif 实时画质对比 纯本地 免费 ai 图像与扩图">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/squoosh.png" alt="Squoosh" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Squoosh</strong>
+                                        <em class="tl-mini-tag">纯本地</em>
+                                    </div>
+                                    <span>Google 开源纯本地图片压缩，支持 WebP/AVIF 实时画质对比</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer" data-search="photopea 浏览器里的免费在线 photoshop，原生打开 psd、ai 与 sketch 免费 免安装 ai 图像与扩图">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/photopea.png" alt="Photopea" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Photopea</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>浏览器里的免费在线 Photoshop，原生打开 PSD、AI 与 Sketch</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://tinypng.com/" target="_blank" rel="noopener noreferrer" data-search="tinypng 经典智能 png / jpeg / webp 压缩，肉眼无损大幅减体积 免费 ai 图像与扩图">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/tinypng.png" alt="TinyPNG" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>TinyPNG</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>经典智能 PNG / JPEG / WebP 压缩，肉眼无损大幅减体积</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.remove.bg/zh" target="_blank" rel="noopener noreferrer" data-search="remove.bg 一键 ai 人像、证件照与商品图自动抠图去背景 免费额度 ai 图像与扩图">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/removebg.png" alt="Remove.bg" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Remove.bg</strong>
+                                        <em class="tl-mini-tag">免费额度</em>
+                                    </div>
+                                    <span>一键 AI 人像、证件照与商品图自动抠图去背景</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer" data-search="excalidraw 手绘风架构图、流程图与思维白板，打开即画纯本地保存 纯本地 免费 ai 图像与扩图">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/excalidraw.png" alt="Excalidraw" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Excalidraw</strong>
+                                        <em class="tl-mini-tag">纯本地</em>
+                                    </div>
+                                    <span>手绘风架构图、流程图与思维白板，打开即画纯本地保存</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                    <section class="tl-shelf tl-group" data-group="toolbox">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #0071e3, #06b6d4);"><i class="fa-solid fa-toolbox"></i></span>
+                                <div>
+                                    <h2>综合工具集合</h2>
+                                    <p>涵盖开发、文本、网络、加密与跨端传输的一站式老牌工具站</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 5 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://tool.lu/tool/" target="_blank" rel="noopener noreferrer" data-search="tool.lu 在线工具 老牌全能程序员工具箱：代码格式化、加解密、正则、进制与转换 国内直连 免费 综合工具集合">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/toollu.png" alt="Tool.lu 在线工具" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Tool.lu 在线工具</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>老牌全能程序员工具箱：代码格式化、加解密、正则、进制与转换</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.lanren-tools.com/" target="_blank" rel="noopener noreferrer" data-search="懒人工具箱 即开即用的免费在线工具合集，涵盖文本处理、图片与日常转换 国内直连 免费 综合工具集合">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/lanren.png" alt="懒人工具箱" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>懒人工具箱</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>即开即用的免费在线工具合集，涵盖文本处理、图片与日常转换</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://it-tools.tech/" target="_blank" rel="noopener noreferrer" data-search="it-tools 界面清爽的开源极客工具集合，覆盖网络、加密、docker 与编解码 开源 免费 综合工具集合">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/ittools.png" alt="IT-Tools" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>IT-Tools</strong>
+                                        <em class="tl-mini-tag">开源</em>
+                                    </div>
+                                    <span>界面清爽的开源极客工具集合，覆盖网络、加密、Docker 与编解码</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer" data-search="cyberchef 万能数据编解码、加密解密与流水线转换“瑞士军刀” 纯本地 开源 综合工具集合">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/cyberchef.png" alt="CyberChef" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>CyberChef</strong>
+                                        <em class="tl-mini-tag">纯本地</em>
+                                    </div>
+                                    <span>万能数据编解码、加密解密与流水线转换“瑞士军刀”</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://pairdrop.net/" target="_blank" rel="noopener noreferrer" data-search="pairdrop 跨平台浏览器版隔空投送，无需装客户端即可局域网传文件 免费 免安装 综合工具集合">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/pairdrop.png" alt="PairDrop" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>PairDrop</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>跨平台浏览器版隔空投送，无需装客户端即可局域网传文件</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                    <section class="tl-shelf tl-group" data-group="convert">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #f59e0b, #ef4444);"><i class="fa-solid fa-file-export"></i></span>
+                                <div>
+                                    <h2>文档与格式转换</h2>
+                                    <p>复杂 PDF 处理、Office 互转、音视频与图表导出</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 5 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.ilovepdf.com/zh-cn" target="_blank" rel="noopener noreferrer" data-search="ilovepdf pdf 合并、拆分、压缩、加水印及与 word / ppt / excel 互转 国内直连 免费 文档与格式转换">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/ilovepdf.png" alt="iLovePDF" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>iLovePDF</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>PDF 合并、拆分、压缩、加水印及与 Word / PPT / Excel 互转</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://tools.pdf24.org/zh/" target="_blank" rel="noopener noreferrer" data-search="pdf24 tools 免费无水印的全套 pdf 工具，支持合并、重排、ocr 与压缩 国内直连 免费 文档与格式转换">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/pdf24.png" alt="PDF24 Tools" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>PDF24 Tools</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>免费无水印的全套 PDF 工具，支持合并、重排、OCR 与压缩</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://convertio.co/zh/" target="_blank" rel="noopener noreferrer" data-search="convertio 支持 300+ 种文档、音视频、图片、字体与电子书格式互转 免费额度 文档与格式转换">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/convertio.png" alt="Convertio" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Convertio</strong>
+                                        <em class="tl-mini-tag">免费额度</em>
+                                    </div>
+                                    <span>支持 300+ 种文档、音视频、图片、字体与电子书格式互转</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://cloudconvert.com/" target="_blank" rel="noopener noreferrer" data-search="cloudconvert 高质量万能格式转换，支持 200+ 格式及精细参数自定义 免费额度 文档与格式转换">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/cloudconvert.png" alt="CloudConvert" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>CloudConvert</strong>
+                                        <em class="tl-mini-tag">免费额度</em>
+                                    </div>
+                                    <span>高质量万能格式转换，支持 200+ 格式及精细参数自定义</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://mermaid.live/" target="_blank" rel="noopener noreferrer" data-search="mermaid live 用文本绘制流程图、时序图与思维导图，一键导出高清 svg/png 免费 开源 文档与格式转换">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/mermaid.png" alt="Mermaid Live" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Mermaid Live</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>用文本绘制流程图、时序图与思维导图，一键导出高清 SVG/PNG</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                    <section class="tl-shelf tl-group" data-group="study">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #10b981, #0ea5e9);"><i class="fa-solid fa-graduation-cap"></i></span>
+                                <div>
+                                    <h2>学术与论文查重</h2>
+                                    <p>社科文献、马哲经典原著、学术检索与官方查重入口</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 8 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.paperpass.com/" target="_blank" rel="noopener noreferrer" data-search="paperpass 查重 老牌高校常用论文查重与 aigc 疑似度检测，适合定稿前自检 国内直连 查重/ai率 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/paperpass.png" alt="PaperPass 查重" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>PaperPass 查重</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>老牌高校常用论文查重与 AIGC 疑似度检测，适合定稿前自检</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.paperyy.com/" target="_blank" rel="noopener noreferrer" data-search="paperyy 免费查重 每日提供免费初稿查重与 aigc 检测额度，学生党初筛常用 国内直连 每日免费 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/paperyy.png" alt="PaperYY 免费查重" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>PaperYY 免费查重</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>每日提供免费初稿查重与 AIGC 检测额度，学生党初筛常用</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://cx.cnki.net/" target="_blank" rel="noopener noreferrer" data-search="知网个人查重 中国知网官方个人论文查重与 aigc 检测服务入口 国内直连 官方 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/cnki.png" alt="知网个人查重" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>知网个人查重</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>中国知网官方个人论文查重与 AIGC 检测服务入口</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://vpcs.fanyu.com/" target="_blank" rel="noopener noreferrer" data-search="维普论文检测 维普官方论文查重与 aigc 风险评估平台，高校主流定稿标准之一 国内直连 官方 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/weipu.png" alt="维普论文检测" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>维普论文检测</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>维普官方论文查重与 AIGC 风险评估平台，高校主流定稿标准之一</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.ncpssd.cn/" target="_blank" rel="noopener noreferrer" data-search="国家哲学社会科学文献中心 社科、哲学、政治学等国内学术期刊全文免费检索与下载 国内直连 免费 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#0f766e;"><i class="fa-solid fa-landmark"></i></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>国家哲学社会科学文献中心</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>社科、哲学、政治学等国内学术期刊全文免费检索与下载</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.marxists.org/chinese/" target="_blank" rel="noopener noreferrer" data-search="中文马克思主义文库 经典马恩列毛著作、文献与历史资料全文本在线查阅 免费 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/marxists.png" alt="中文马克思主义文库" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>中文马克思主义文库</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>经典马恩列毛著作、文献与历史资料全文本在线查阅</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" data-search="google scholar 全球学术论文检索、被引用追踪与标准参考文献格式导出 需代理 免费 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/scholar.png" alt="Google Scholar" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Google Scholar</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>全球学术论文检索、被引用追踪与标准参考文献格式导出</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" data-search="arxiv 计算机、人工智能与数理学科前沿开放获取论文预印本库 免费 学术与论文查重">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/arxiv.png" alt="arXiv" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>arXiv</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>计算机、人工智能与数理学科前沿开放获取论文预印本库</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                    <section class="tl-shelf tl-group" data-group="office">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #0ea5e9, #6366f1);"><i class="fa-solid fa-language"></i></span>
+                                <div>
+                                    <h2>翻译与免费 PPT</h2>
+                                    <p>学术双语翻译、免费正版 PPT 模板与 AI 一键演示文稿生成</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 9 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.deepl.com/zh/translator" target="_blank" rel="noopener noreferrer" data-search="deepl 翻译 高准确度的英文学术文献阅读与论文段落润色翻译 免费额度 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/deepl.png" alt="DeepL 翻译" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>DeepL 翻译</strong>
+                                        <em class="tl-mini-tag">免费额度</em>
+                                    </div>
+                                    <span>高准确度的英文学术文献阅读与论文段落润色翻译</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://immersivetranslate.com/zh-Hans/" target="_blank" rel="noopener noreferrer" data-search="沉浸式翻译 免费双语对照网页、pdf 文档与双语视频字幕翻译工具 国内直连 免费 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/immersive.png" alt="沉浸式翻译" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>沉浸式翻译</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>免费双语对照网页、PDF 文档与双语视频字幕翻译工具</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://fanyi.caiyunapp.com/" target="_blank" rel="noopener noreferrer" data-search="彩云小译 支持网页、pdf 文档中英对照翻译，国内直连速度快 国内直连 免费额度 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/caiyun.png" alt="彩云小译" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>彩云小译</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>支持网页、PDF 文档中英对照翻译，国内直连速度快</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://fanyi.youdao.com/" target="_blank" rel="noopener noreferrer" data-search="有道翻译 经典中英词典、长句翻译与文档翻译，支持专业词汇释义 国内直连 免费 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/youdao.png" alt="有道翻译" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>有道翻译</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>经典中英词典、长句翻译与文档翻译，支持专业词汇释义</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" data-search="google 翻译 支持百余种语言的文本、图片与文档免费在线翻译 需代理 免费 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/gtranslate.png" alt="Google 翻译" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Google 翻译</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>支持百余种语言的文本、图片与文档免费在线翻译</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.officeplus.cn/" target="_blank" rel="noopener noreferrer" data-search="officeplus 微软官方免费 ppt / word / excel 高质量模板库，无套路直下 国内直连 免费 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/officeplus.png" alt="OfficePLUS" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>OfficePLUS</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>微软官方免费 PPT / Word / Excel 高质量模板库，无套路直下</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.canva.cn/" target="_blank" rel="noopener noreferrer" data-search="canva 可画 在线免费制作演示文稿、海报、简历与社媒封面的设计神器 国内直连 免费额度 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/canva.png" alt="Canva 可画" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Canva 可画</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>在线免费制作演示文稿、海报、简历与社媒封面的设计神器</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://gamma.app/" target="_blank" rel="noopener noreferrer" data-search="gamma ai ppt 输入主题或大纲即可 ai 生成现代排版 ppt，支持导出 pptx/pdf 需代理 免费额度 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/gamma.png" alt="Gamma AI PPT" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Gamma AI PPT</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>输入主题或大纲即可 AI 生成现代排版 PPT，支持导出 PPTX/PDF</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.mindshow.fun/" target="_blank" rel="noopener noreferrer" data-search="mindshow 粘贴 markdown 或提纲自动排版生成 ppt，国内直连即开即用 国内直连 免费额度 翻译与免费 ppt">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/mindshow.png" alt="MindShow" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>MindShow</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>粘贴 Markdown 或提纲自动排版生成 PPT，国内直连即开即用</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                    <section class="tl-shelf tl-group" data-group="game">
+                        <div class="tl-shelf-head">
+                            <div class="tl-group-head" style="margin:0;">
+                                <span class="tl-group-badge" style="background:linear-gradient(135deg, #22c55e, #10b981);"><i class="fa-solid fa-gamepad"></i></span>
+                                <div>
+                                    <h2>线上游戏与摸鱼</h2>
+                                    <p>免安装浏览器即开即玩，学习写码之余放松一下</p>
+                                </div>
+                            </div>
+                            <span class="tl-shelf-cnt">共 6 个站点</span>
+                        </div>
+                        <div class="tl-lockup-grid">
+                            
+                            <a class="tl-lockup tl-site-card" href="https://mc.js.cool/" target="_blank" rel="noopener noreferrer" data-search="mc.js 网页版我的世界 基于 eaglercraft 的网页版 minecraft，无需安装 java 打开即玩 国内直连 免安装 线上游戏与摸鱼">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/mcjs.png" alt="MC.JS 网页版我的世界" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>MC.JS 网页版我的世界</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>基于 Eaglercraft 的网页版 Minecraft，无需安装 Java 打开即玩</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://www.yikm.net/" target="_blank" rel="noopener noreferrer" data-search="小霸王其乐无穷 经典 fc 红白机、gba 与街机在线模拟器，支持按键映射与存档 国内直连 免费 线上游戏与摸鱼">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/yikm.png" alt="小霸王其乐无穷" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>小霸王其乐无穷</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>经典 FC 红白机、GBA 与街机在线模拟器，支持按键映射与存档</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://poki.com/zh" target="_blank" rel="noopener noreferrer" data-search="poki 在线小游戏 全球精品 html5 网页小游戏合集，地铁跑酷、神庙逃亡等点开即玩 免费 免安装 线上游戏与摸鱼">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/poki.png" alt="Poki 在线小游戏" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Poki 在线小游戏</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>全球精品 HTML5 网页小游戏合集，地铁跑酷、神庙逃亡等点开即玩</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://slowroads.io/" target="_blank" rel="noopener noreferrer" data-search="slow roads 浏览器 3d 无限公路驾驶模拟器，画风清新的解压摸鱼神器 免费 3d 网页 线上游戏与摸鱼">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/slowroads.png" alt="Slow Roads" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Slow Roads</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>浏览器 3D 无限公路驾驶模拟器，画风清新的解压摸鱼神器</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://tetr.io/" target="_blank" rel="noopener noreferrer" data-search="tetr.io 手感极佳的现代网页版竞技俄罗斯方块，支持单人冲分与联机对战 免费 联机 线上游戏与摸鱼">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/tetrio.png" alt="TETR.IO" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>TETR.IO</strong>
+                                        <em class="tl-mini-tag">免费</em>
+                                    </div>
+                                    <span>手感极佳的现代网页版竞技俄罗斯方块，支持单人冲分与联机对战</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                            <a class="tl-lockup tl-site-card" href="https://minesweeper.online/cn/" target="_blank" rel="noopener noreferrer" data-search="在线扫雷 minesweeper 经典扫雷与无猜模式网页竞技站，课间随时来一局 国内直连 免费 线上游戏与摸鱼">
+                                
+                                <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/minesweeper.png" alt="在线扫雷 Minesweeper" loading="lazy" /></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>在线扫雷 Minesweeper</strong>
+                                        <em class="tl-mini-tag">国内直连</em>
+                                    </div>
+                                    <span>经典扫雷与无猜模式网页竞技站，课间随时来一局</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
+                        </div>
+                    </section>
+                    
+                </div>
+                <div id="tl-site-empty" class="tl-empty" hidden>没有找到匹配的工具或站点，换个关键词试试吧。</div>
+            </div>
+
+            <div id="tl-view-tools" class="tl-bench" hidden>
+                <div class="tl-bench-head">
+                    <button type="button" class="tl-back-btn" id="tl-back-discover"><i class="fa-solid fa-chevron-left"></i> 返回探索</button>
+                    <span class="tl-privacy"><i class="fa-solid fa-shield-halved"></i> 纯本地浏览器处理 · 文件绝不上传</span>
+                </div>
+                <div class="tl-panels">
+                    <!-- 1. Images to PDF -->
+                    <div class="tl-panel" id="tl-panel-img2pdf">
+                        <div class="tl-drop" id="tl-pdf-drop">
+                            <input type="file" id="tl-pdf-input" accept="image/*" multiple hidden />
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <strong>点击选择或拖拽多张图片到这里</strong>
+                            <span>支持 PNG / JPG / WebP / BMP，多图合并为一个标准 PDF 文档</span>
+                        </div>
+                        <div class="tl-controls">
+                            <label>页面尺寸
+                                <select id="tl-pdf-page">
+                                    <option value="a4p" selected>A4 纵向</option>
+                                    <option value="a4l">A4 横向</option>
+                                    <option value="fit">自适应原图尺寸</option>
+                                </select>
+                            </label>
+                            <label>页面边距
+                                <select id="tl-pdf-margin">
+                                    <option value="24" selected>标准留白</option>
+                                    <option value="0">无边距满铺</option>
+                                </select>
+                            </label>
+                            <label>画质
+                                <select id="tl-pdf-qual">
+                                    <option value="0.92" selected>高清 (92%)</option>
+                                    <option value="0.82">均衡 (82%)</option>
+                                    <option value="0.7">小体积 (70%)</option>
+                                </select>
+                            </label>
+                            <div class="tl-actions">
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-pdf-clear">清空</button>
+                                <button type="button" class="ap-btn ap-btn-primary" id="tl-pdf-export" disabled>生成并下载 PDF</button>
+                            </div>
+                        </div>
+                        <div id="tl-pdf-list" class="tl-file-grid"></div>
+                        <div id="tl-pdf-status" class="tl-status"></div>
+                    </div>
+
+                    <!-- 2. Image Format Converter & Compressor -->
+                    <div class="tl-panel" id="tl-panel-imgconv">
+                        <div class="tl-drop" id="tl-img-drop">
+                            <input type="file" id="tl-img-input" accept="image/*" multiple hidden />
+                            <i class="fa-solid fa-images"></i>
+                            <strong>点击选择或拖拽图片进行批量转格式 / 压缩</strong>
+                            <span>支持 PNG / JPG / WebP / BMP 互转与等比缩放，实时显示节省体积</span>
+                        </div>
+                        <div class="tl-controls">
+                            <label>目标格式
+                                <select id="tl-img-fmt">
+                                    <option value="image/webp" selected>WebP（推荐，体积最小）</option>
+                                    <option value="image/jpeg">JPEG（通用兼容）</option>
+                                    <option value="image/png">PNG（无损透明）</option>
+                                </select>
+                            </label>
+                            <label>画质 <strong id="tl-img-qval" style="color:var(--as-primary)">85%</strong>
+                                <input type="range" id="tl-img-qual" min="40" max="100" value="85" />
+                            </label>
+                            <label>最大宽度
+                                <select id="tl-img-maxw">
+                                    <option value="0" selected>保持原尺寸</option>
+                                    <option value="1920">1920 px</option>
+                                    <option value="1280">1280 px</option>
+                                    <option value="800">800 px</option>
+                                </select>
+                            </label>
+                            <div class="tl-actions">
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-img-clear">清空</button>
+                                <button type="button" class="ap-btn ap-btn-primary" id="tl-img-run" disabled>开始转换</button>
+                            </div>
+                        </div>
+                        <div id="tl-img-list" class="tl-file-grid"></div>
+                        <div id="tl-img-status" class="tl-status"></div>
+                    </div>
+
+                    <!-- 3. Markdown / Text to PDF & HTML -->
+                    <div class="tl-panel" id="tl-panel-md2pdf">
+                        <div class="tl-controls" style="margin-top:0;margin-bottom:12px;">
+                            <input type="file" id="tl-md-file" accept=".md,.markdown,.txt" hidden />
+                            <button type="button" class="ap-btn ap-btn-subtle" id="tl-md-open"><i class="fa-solid fa-folder-open"></i> 导入 .md / .txt</button>
+                            <button type="button" class="ap-btn ap-btn-subtle" id="tl-md-sample">填入示例</button>
+                            <div class="tl-actions">
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-md-html">下载 HTML</button>
+                                <button type="button" class="ap-btn ap-btn-primary" id="tl-md-pdf"><i class="fa-solid fa-file-pdf"></i> 导出为 PDF</button>
+                            </div>
+                        </div>
+                        <div class="tl-split">
+                            <textarea id="tl-md-input" class="tl-textarea" placeholder="# 在此输入或粘贴 Markdown / 纯文本&#10;&#10;支持标题、粗体、列表、引用、表格和代码块，点击右上角「导出为 PDF」即可输出高清矢量中文 PDF。"></textarea>
+                            <div id="tl-md-preview" class="tl-md-preview"></div>
+                        </div>
+                        <div id="tl-md-status" class="tl-status"></div>
+                    </div>
+
+                    <!-- 4. Format, Encoding, Timestamp & Hash -->
+                    <div class="tl-panel" id="tl-panel-encode">
+                        <div class="tl-subtabs">
+                            <button type="button" class="tl-mini-btn pri" data-enc="json">JSON / CSV</button>
+                            <button type="button" class="tl-mini-btn" data-enc="base64">Base64 / URL</button>
+                            <button type="button" class="tl-mini-btn" data-enc="time">时间戳 & SHA-256</button>
+                        </div>
+                        <div id="tl-enc-json" class="tl-enc-pane">
+                            <div class="tl-controls" style="margin:0 0 10px;">
+                                <button type="button" class="ap-btn ap-btn-primary" id="tl-json-fmt">JSON 美化</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-json-min">JSON 压缩</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-json-csv">JSON → CSV</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-csv-json">CSV → JSON</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-json-copy">复制结果</button>
+                            </div>
+                            <div class="tl-split">
+                                <textarea id="tl-json-in" class="tl-textarea" placeholder='粘贴 JSON 或 CSV，例如：&#10;[{"name":"Bigjpg","free":"yes"}]'></textarea>
+                                <textarea id="tl-json-out" class="tl-textarea" placeholder="转换结果将显示在这里..." readonly></textarea>
+                            </div>
+                        </div>
+                        <div id="tl-enc-base64" class="tl-enc-pane" hidden>
+                            <div class="tl-controls" style="margin:0 0 10px;">
+                                <button type="button" class="ap-btn ap-btn-primary" id="tl-b64-enc">Base64 编码</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-b64-dec">Base64 解码</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-url-enc">URL 编码</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-url-dec">URL 解码</button>
+                                <input type="file" id="tl-b64-file" hidden />
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-b64-pick">文件 → DataURI</button>
+                                <button type="button" class="ap-btn ap-btn-subtle" id="tl-b64-copy">复制结果</button>
+                            </div>
+                            <div class="tl-split">
+                                <textarea id="tl-b64-in" class="tl-textarea" placeholder="输入原文或待解码字符串（完美支持中文 UTF-8）..."></textarea>
+                                <textarea id="tl-b64-out" class="tl-textarea" placeholder="结果..." readonly></textarea>
+                            </div>
+                        </div>
+                        <div id="tl-enc-time" class="tl-enc-pane" hidden>
+                            <div class="tl-time-grid">
+                                <div class="tl-mini-card">
+                                    <strong>Unix 时间戳 ↔ 北京时间</strong>
+                                    <div class="tl-controls" style="margin-top:10px;">
+                                        <input id="tl-ts-in" class="tl-input" style="flex:1;min-width:160px" placeholder="秒/毫秒时间戳，或 2026-12-14 20:00:00" />
+                                        <button type="button" class="ap-btn ap-btn-primary" id="tl-ts-go">转换</button>
+                                        <button type="button" class="ap-btn ap-btn-subtle" id="tl-ts-now">当前时间</button>
+                                    </div>
+                                    <div id="tl-ts-out" class="tl-hash-out"></div>
+                                </div>
+                                <div class="tl-mini-card">
+                                    <strong>文本哈希校验（SHA-256 / SHA-1）</strong>
+                                    <textarea id="tl-hash-in" class="tl-textarea" style="min-height:96px;margin-top:10px;" placeholder="输入任意文本实时计算 SHA-256 与 SHA-1 摘要..."></textarea>
+                                    <div id="tl-hash-out" class="tl-hash-out"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tl-enc-status" class="tl-status"></div>
+                    </div>
+
+                    <!-- 5. Word Count & Academic Text Cleaner -->
+                    <div class="tl-panel" id="tl-panel-text">
+                        <div class="tl-metrics">
+                            <div><span>总字数</span><strong id="tl-wc-all">0</strong></div>
+                            <div><span>中文字符</span><strong id="tl-wc-zh">0</strong></div>
+                            <div><span>英文词数</span><strong id="tl-wc-en">0</strong></div>
+                            <div><span>段落数</span><strong id="tl-wc-para">0</strong></div>
+                            <div><span>预计阅读</span><strong id="tl-wc-min">0 分钟</strong></div>
+                        </div>
+                        <div class="tl-controls" style="margin:12px 0;">
+                            <button type="button" class="ap-btn ap-btn-subtle" id="tl-tx-blank">去除多余空行</button>
+                            <button type="button" class="ap-btn ap-btn-subtle" id="tl-tx-trim">去除行首尾空格</button>
+                            <button type="button" class="ap-btn ap-btn-subtle" id="tl-tx-pangu">中英文间加空格</button>
+                            <button type="button" class="ap-btn ap-btn-subtle" id="tl-tx-punct">标点转中文全角</button>
+                            <button type="button" class="ap-btn ap-btn-primary" id="tl-tx-copy">复制结果</button>
+                        </div>
+                        <textarea id="tl-tx-in" class="tl-textarea" style="font-family:var(--ap-font);" placeholder="粘贴论文、笔记或文章正文，实时统计中英文字数并一键整理排版..."></textarea>
+                        <div id="tl-tx-status" class="tl-status"></div>
+                    </div>
+
+                    <!-- 6. Local Paper Overlap Check & AI-Style Detector -->
+                    <div class="tl-panel" id="tl-panel-paper">
+                        <div class="tl-subtabs">
+                            <button type="button" class="tl-mini-btn pri" data-paper="dup">两篇文稿连续字查重比对</button>
+                            <button type="button" class="tl-mini-btn" data-paper="ai">论文 AI 味特征自检</button>
+                        </div>
+                        <div id="tl-paper-dup" class="tl-paper-pane">
+                            <div class="tl-controls" style="margin:0 0 12px;">
+                                <label>连续重复阈值
+                                    <select id="tl-dup-win">
+                                        <option value="13" selected>13 字（知网参考）</option>
+                                        <option value="10">10 字（较严格）</option>
+                                        <option value="8">8 字（超严格）</option>
+                                    </select>
+                                </label>
+                                <div class="tl-actions">
+                                    <button type="button" class="ap-btn ap-btn-subtle" id="tl-dup-sample">填入示例</button>
+                                    <button type="button" class="ap-btn ap-btn-primary" id="tl-dup-run">开始本地比对</button>
+                                </div>
+                            </div>
+                            <div class="tl-split">
+                                <textarea id="tl-dup-src" class="tl-textarea" style="font-family:var(--ap-font);min-height:190px;" placeholder="粘贴参考文献原文（或原始底稿）..."></textarea>
+                                <textarea id="tl-dup-dst" class="tl-textarea" style="font-family:var(--ap-font);min-height:190px;" placeholder="粘贴你的论文初稿 / 改写后段落..."></textarea>
+                            </div>
+                            <div id="tl-dup-res" class="tl-paper-res" hidden></div>
+                        </div>
+                        <div id="tl-paper-ai" class="tl-paper-pane" hidden>
+                            <div class="tl-controls" style="margin:0 0 12px;">
+                                <span style="font-size:12.5px;color:var(--as-secondary);">检测高频 AI 连接套话、句长均匀度（突发性）与模板排比密度</span>
+                                <div class="tl-actions">
+                                    <button type="button" class="ap-btn ap-btn-subtle" id="tl-ai-sample">填入示例</button>
+                                    <button type="button" class="ap-btn ap-btn-primary" id="tl-ai-run">开始 AI 味体检</button>
+                                </div>
+                            </div>
+                            <textarea id="tl-ai-in" class="tl-textarea" style="font-family:var(--ap-font);min-height:190px;" placeholder="粘贴中文论文正文，纯本地统计语言特征并标红常见 AI 高频套话（供提交知网/PaperPass前初筛参考）..."></textarea>
+                            <div id="tl-ai-res" class="tl-paper-res" hidden></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </main>
+    
+<footer class="ap-footer">
+    <div class="ap-footer-inner">
+        <div>
+            Copyright &copy; 2022 - 2026 Che&#39;s Terminal
+            <span class="ap-footer-sep">·</span>
+            &commat;CheHaoxuan
+        </div>
+        
+        <div aria-label="站点访问统计">
+            <span id="vercount_container_site_uv" style="display: none">
+                <i class="fa-solid fa-user fa-fw"></i> 访客人数 <strong id="vercount_value_site_uv">-</strong>
+            </span>
+            <span id="vercount_container_site_pv" style="display: none">
+                <span class="ap-footer-sep">·</span>
+                <i class="fa-solid fa-eye fa-fw"></i> 总访问量 <strong id="vercount_value_site_pv">-</strong>
+            </span>
+        </div>
+        
+    </div>
+</footer>
+
+
+    <div id="ap-preview" class="ap-preview" aria-hidden="true">
+        <img id="ap-preview-img" src="" alt="" />
+    </div>
+    <script src="/js/main.js?v=20261214j"></script>
+    
+    
+    <script src="/js/tools.js?v=20261214j"></script>
+    
+    
+    
+    <script defer src="https://cn.vercount.one/js"></script>
+    
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("/sw.js").catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>
