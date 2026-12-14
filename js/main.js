@@ -187,13 +187,39 @@
         wrap.addEventListener("mouseleave", function () { hovered = false; });
         wrap.addEventListener("touchstart", function () { hovered = true; }, { passive: true });
         setInterval(function () {
-            if (pausedByUser || hovered || document.hidden) return;
+            if (pausedByUser || hovered || document.hidden || wrap.offsetParent === null) return;
             if (wrap.querySelector('.ap-acc-body.open')) return;
             var modal = document.getElementById("as-product-modal");
             if (modal && modal.classList.contains("open")) return;
             goTo(current + 1);
         }, delay);
     });
+
+    /* Reading Progress Bar & Sticky TOC ScrollSpy */
+    var readBar = document.getElementById("ap-read-bar");
+    var tocBox = document.getElementById("ap-desktop-toc");
+    var tocLinks = tocBox ? Array.prototype.slice.call(tocBox.querySelectorAll("a[href^='#']")) : [];
+    var tocTargets = tocLinks.map(function (a) {
+        var id = decodeURIComponent(a.getAttribute("href").slice(1));
+        return { link: a, el: document.getElementById(id) };
+    }).filter(function (t) { return Boolean(t.el); });
+
+    if (readBar || tocTargets.length) {
+        var updateRead = function () {
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            if (readBar) readBar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0) + "%";
+            if (tocTargets.length) {
+                var active = tocTargets[0];
+                for (var i = 0; i < tocTargets.length; i++) {
+                    if (tocTargets[i].el.getBoundingClientRect().top <= 110) active = tocTargets[i];
+                }
+                tocTargets.forEach(function (t) { t.link.classList.toggle("active", t === active); });
+            }
+        };
+        window.addEventListener("scroll", updateRead, { passive: true });
+        updateRead();
+    }
 
     window.addEventListener("load", function () {
         if (window.hljs && typeof window.hljs.highlightAll === "function") window.hljs.highlightAll();

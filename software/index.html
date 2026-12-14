@@ -8,7 +8,7 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="icon" href="/images/avatar.jpg?v=20261214d" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://s4.zstatic.net" />
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
-<link rel="stylesheet" href="/css/apple.css?v=20261214c" />
+<link rel="stylesheet" href="/css/apple.css?v=20261214d" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=20261214c" />
+<link rel="stylesheet" href="/css/appstore.css?v=20261214d" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -121,306 +121,218 @@
 <div id="app-store-shell" class="as-shell" data-theme="light">
     <aside class="as-sidebar" aria-label="App Store 导航">
         <div class="as-sidebar-top">
-            <div class="as-brand-row">
-                <div class="as-brand">
-                    <span class="as-brand-badge" aria-hidden="true">
-                        <i class="fa-brands fa-app-store-ios"></i>
-                    </span>
-                    <span class="as-brand-name">Che&#39;s App Store</span>
-                </div>
-                <button id="as-theme-toggle" class="as-icon-btn" type="button" title="切换深色 / 浅色外观" aria-label="切换外观">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-
-            <div class="as-platform-pill">
-                <i class="fa-brands fa-apple"></i>
-                <span>Mac</span>
-                <span class="as-platform-sep">·</span>
-                <span class="as-platform-ver">macOS 10.12+</span>
-            </div>
-
             <div class="as-search-box">
                 <i class="fa-solid fa-magnifying-glass as-search-ico"></i>
-                <input id="as-search-input" type="text" placeholder="搜索应用、功能或平台" autocomplete="off" />
+                <input id="as-search-input" type="text" placeholder="搜索" autocomplete="off" />
                 <button id="as-search-clear" type="button" aria-label="清空搜索" hidden>
                     <i class="fa-solid fa-circle-xmark"></i>
                 </button>
             </div>
+            <nav class="as-nav-list">
+                <button class="as-nav-item active" type="button" data-nav="today">
+                    <i class="fa-regular fa-star as-nav-ico"></i>
+                    <span>探索</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-nav="cat:网络与传输">
+                    <i class="fa-solid fa-paper-plane as-nav-ico"></i>
+                    <span>网络与传输</span>
+                    <span class="as-nav-count">2</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-nav="cat:显示与工具">
+                    <i class="fa-solid fa-display as-nav-ico"></i>
+                    <span>显示与工具</span>
+                    <span class="as-nav-count">1</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-nav="cat:影音娱乐">
+                    <i class="fa-solid fa-circle-play as-nav-ico"></i>
+                    <span>影音娱乐</span>
+                    <span class="as-nav-count">1</span>
+                </button>
+                
+                <button class="as-nav-item" type="button" data-nav="all">
+                    <i class="fa-solid fa-table-cells-large as-nav-ico"></i>
+                    <span>全部应用</span>
+                    <span class="as-nav-count">4</span>
+                </button>
+            </nav>
         </div>
 
-        <nav class="as-nav-list">
-            <button class="as-nav-item active" type="button" data-nav="today">
-                <i class="fa-solid fa-star as-nav-ico"></i>
-                <span>Today</span>
-            </button>
-            <button class="as-nav-item" type="button" data-nav="all">
-                <i class="fa-solid fa-layer-group as-nav-ico"></i>
-                <span>全部应用</span>
-                <span class="as-nav-count">4</span>
-            </button>
-            <div class="as-nav-divider"></div>
-            <div class="as-nav-heading">分类</div>
-            
-            <button class="as-nav-item" type="button" data-nav="cat:老 Mac / Sierra">
-                <i class="fa-solid fa-laptop as-nav-ico"></i>
-                <span>老 Mac / Sierra</span>
-                <span class="as-nav-count">4</span>
-            </button>
-            
-        </nav>
-
         <div class="as-sidebar-foot">
-            <div class="as-foot-note">
-                <i class="fa-brands fa-apple"></i>
-                <span>Che&#39;s macOS Apps</span>
-            </div>
+            <a class="as-account-row" href="/about/">
+                <img class="as-account-avatar" src="/images/avatar.jpg?v=20261214d" alt="CheHaoxuan" />
+                <span class="as-account-name">CheHaoxuan</span>
+            </a>
+            <button id="as-theme-toggle" class="as-icon-btn" type="button" title="切换浅色 / 深色外观" aria-label="切换外观">
+                <i class="fa-solid fa-moon"></i>
+            </button>
         </div>
     </aside>
 
-    <main class="as-main">
-        <div class="as-container">
-            <header class="as-page-header">
+    <div class="as-main">
+        <div class="as-container" id="as-stage">
+            <header class="as-page-header ap-reveal">
                 <div class="as-page-heading">
-                    <div class="as-date-eyebrow" id="as-date-eyebrow">TODAY · 原创精选</div>
-                    <h1 class="as-page-title" id="as-page-title">Today</h1>
+                    <div class="as-date-eyebrow" id="as-date-eyebrow">EXPLORE · CHE'S APP STORE</div>
+                    <h1 class="as-page-title" id="as-page-title">探索</h1>
                 </div>
-                <div class="as-header-meta">
-                    <span class="as-meta-pill">原创作品 · 共 4 款</span>
-                </div>
+                <span class="as-meta-pill">macOS 原创 · 共 4 款</span>
             </header>
 
             
-            <section class="as-shelf as-today-section" id="as-today-section">
+            <section class="as-discover-block ap-reveal" data-delay="60" id="as-today-section">
                 <div class="ap-carousel-wrap" data-carousel="store-today" data-autoplay="5800">
-                <div class="as-today-track" data-carousel-track>
-                    
-                    <article
-                        class="as-today-card"
-                        data-carousel-slide
-                        style="background: radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%); --card-accent: #0a84ff;"
-                        data-app-id="sierraclash"
-                        data-search="sierraclash macos 10.12+ 原生轻量 clash 客户端 零第三方依赖、纯原生 cocoa 打造。内置 2995 条中国 ipv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。 macos 10.12+"
-                    >
-                        <div class="as-card-artwork" data-open-detail="sierraclash">
-                            <div class="as-artwork-halo"></div>
-                            <img class="as-artwork-icon" src="/icons/sierraclash.png" alt="SierraClash" />
-                            <div class="as-artwork-chips">
-                                <span>macOS 10.12+</span>
-                                <span>v1.2.0</span>
-                                <span>985 KB</span>
-                            </div>
-                        </div>
-
-                        <div class="as-card-info" data-open-detail="sierraclash">
-                            <div class="as-protection-layer" aria-hidden="true"></div>
-                            <div class="as-title-container">
-                                <p class="as-card-badge">老 Mac 必备</p>
-                                <h2 class="as-card-title">SierraClash</h2>
-                                <p class="as-card-desc">零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。</p>
-                            </div>
-                        </div>
-
-                        <div class="as-card-overlay">
-                            <div class="as-lockup as-lockup-on-card">
-                                <div class="as-lockup-main" data-open-detail="sierraclash">
-                                    <div class="as-app-icon as-app-icon-sm">
-                                        <img src="/icons/sierraclash.png" alt="SierraClash" />
-                                    </div>
-                                    <div class="as-lockup-meta">
-                                        <h3 class="as-lockup-title">SierraClash</h3>
-                                        <p class="as-lockup-sub">macOS 10.12+ 原生轻量 Clash 客户端</p>
-                                    </div>
-                                </div>
-                                <div class="as-lockup-action">
-                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/SierraClash-1.2.0-macOS-10.12.zip" download>获取</a>
-                                    <span class="as-btn-caption">免费</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <article
-                        class="as-today-card"
-                        data-carousel-slide
-                        style="background: radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%); --card-accent: #ff9f5a;"
-                        data-app-id="retinaswitch"
-                        data-search="retinaswitch 老款 retina mac 1x / 2x 分辨率切换器 专为老款 intel retina macbook pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 retina 效果或按单个 app 关闭 hidpi，显著降低发热与掉帧。 macos 10.12+"
-                    >
-                        <div class="as-card-artwork" data-open-detail="retinaswitch">
-                            <div class="as-artwork-halo"></div>
-                            <img class="as-artwork-icon" src="/icons/retinaswitch.png" alt="RetinaSwitch" />
-                            <div class="as-artwork-chips">
-                                <span>macOS 10.12+</span>
-                                <span>v1.0.0</span>
-                                <span>756 KB</span>
-                            </div>
-                        </div>
-
-                        <div class="as-card-info" data-open-detail="retinaswitch">
-                            <div class="as-protection-layer" aria-hidden="true"></div>
-                            <div class="as-title-container">
-                                <p class="as-card-badge">屏幕减负</p>
-                                <h2 class="as-card-title">RetinaSwitch</h2>
-                                <p class="as-card-desc">专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。</p>
-                            </div>
-                        </div>
-
-                        <div class="as-card-overlay">
-                            <div class="as-lockup as-lockup-on-card">
-                                <div class="as-lockup-main" data-open-detail="retinaswitch">
-                                    <div class="as-app-icon as-app-icon-sm">
-                                        <img src="/icons/retinaswitch.png" alt="RetinaSwitch" />
-                                    </div>
-                                    <div class="as-lockup-meta">
-                                        <h3 class="as-lockup-title">RetinaSwitch</h3>
-                                        <p class="as-lockup-sub">老款 Retina Mac 1x / 2x 分辨率切换器</p>
-                                    </div>
-                                </div>
-                                <div class="as-lockup-action">
-                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" download>获取</a>
-                                    <span class="as-btn-caption">免费</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <article
-                        class="as-today-card"
-                        data-carousel-slide
-                        style="background: linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%); --card-accent: #10b981;"
-                        data-app-id="sierrasend"
-                        data-search="sierrasend 原生 localsend v2.2 互通快传客户端 专为 macos 10.13+ 打造的纯原生 cocoa 局域网快传工具。完整实现 localsend v2.2 协议与自签 tls 1.2 https 加密，无需 icloud 即可与 iphone、android、windows 和新版 mac 互传文件与剪贴板。 macos 10.13+"
-                    >
-                        <div class="as-card-artwork" data-open-detail="sierrasend">
-                            <div class="as-artwork-halo"></div>
-                            <img class="as-artwork-icon" src="/icons/sierrasend.png" alt="SierraSend" />
-                            <div class="as-artwork-chips">
-                                <span>macOS 10.13+</span>
-                                <span>v1.0.0</span>
-                                <span>801 KB</span>
-                            </div>
-                        </div>
-
-                        <div class="as-card-info" data-open-detail="sierrasend">
-                            <div class="as-protection-layer" aria-hidden="true"></div>
-                            <div class="as-title-container">
-                                <p class="as-card-badge">局域网快传</p>
-                                <h2 class="as-card-title">SierraSend</h2>
-                                <p class="as-card-desc">专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。</p>
-                            </div>
-                        </div>
-
-                        <div class="as-card-overlay">
-                            <div class="as-lockup as-lockup-on-card">
-                                <div class="as-lockup-main" data-open-detail="sierrasend">
-                                    <div class="as-app-icon as-app-icon-sm">
-                                        <img src="/icons/sierrasend.png" alt="SierraSend" />
-                                    </div>
-                                    <div class="as-lockup-meta">
-                                        <h3 class="as-lockup-title">SierraSend</h3>
-                                        <p class="as-lockup-sub">原生 LocalSend v2.2 互通快传客户端</p>
-                                    </div>
-                                </div>
-                                <div class="as-lockup-action">
-                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/SierraSend-1.0.0-macOS-10.13.zip" download>获取</a>
-                                    <span class="as-btn-caption">免费</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <article
-                        class="as-today-card"
-                        data-carousel-slide
-                        style="background: linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%); --card-accent: #0a84ff;"
-                        data-app-id="sierratube"
-                        data-search="sierratube 原生 appkit + videotoolbox 硬解 youtube 告别老 mac 浏览器看油管 90°c 烫机与高内存占用！采用纯原生 appkit + avplayerview，直接调用 intel 核显 videotoolbox h.264 硬件解码播放，无广告且支持本地订阅频道。 macos 10.13+"
-                    >
-                        <div class="as-card-artwork" data-open-detail="sierratube">
-                            <div class="as-artwork-halo"></div>
-                            <img class="as-artwork-icon" src="/icons/sierratube.png" alt="SierraTube" />
-                            <div class="as-artwork-chips">
-                                <span>macOS 10.13+</span>
-                                <span>v1.0.0</span>
-                                <span>992 KB</span>
-                            </div>
-                        </div>
-
-                        <div class="as-card-info" data-open-detail="sierratube">
-                            <div class="as-protection-layer" aria-hidden="true"></div>
-                            <div class="as-title-container">
-                                <p class="as-card-badge">硬解视频</p>
-                                <h2 class="as-card-title">SierraTube</h2>
-                                <p class="as-card-desc">告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。</p>
-                            </div>
-                        </div>
-
-                        <div class="as-card-overlay">
-                            <div class="as-lockup as-lockup-on-card">
-                                <div class="as-lockup-main" data-open-detail="sierratube">
-                                    <div class="as-app-icon as-app-icon-sm">
-                                        <img src="/icons/sierratube.png" alt="SierraTube" />
-                                    </div>
-                                    <div class="as-lockup-meta">
-                                        <h3 class="as-lockup-title">SierraTube</h3>
-                                        <p class="as-lockup-sub">原生 AppKit + VideoToolbox 硬解 YouTube</p>
-                                    </div>
-                                </div>
-                                <div class="as-lockup-action">
-                                    <a class="as-get-btn as-get-btn-translucent" href="/downloads/SierraTube-1.0.0-macOS-10.13.zip" download>获取</a>
-                                    <span class="as-btn-caption">免费</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                    
-                </div>
-                <div class="ap-carousel-controls">
-                    <div class="ap-carousel-dots" data-carousel-dots>
+                    <div class="as-hero-track" data-carousel-track>
                         
-                        <button class="ap-dot active" type="button" data-carousel-dot="0" aria-label="切换到 SierraClash"></button>
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%);">
+                            <div class="as-hero-left" data-open-detail="sierraclash">
+                                <div>
+                                    <span class="as-hero-eyebrow">老 Mac 必备</span>
+                                    <h2 class="as-hero-title">SierraClash</h2>
+                                    <p class="as-hero-sub">macOS 10.12+ 原生轻量 Clash 客户端</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/SierraClash-1.2.0-macOS-10.12.zip" download>获取</a>
+                                        <span class="as-hero-spec">macOS 10.12+ · v1.2.0 · 985 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="sierraclash">
+                                <img class="as-hero-icon" src="/icons/sierraclash.png" alt="SierraClash" />
+                            </div>
+                        </article>
                         
-                        <button class="ap-dot " type="button" data-carousel-dot="1" aria-label="切换到 RetinaSwitch"></button>
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%);">
+                            <div class="as-hero-left" data-open-detail="retinaswitch">
+                                <div>
+                                    <span class="as-hero-eyebrow">屏幕减负</span>
+                                    <h2 class="as-hero-title">RetinaSwitch</h2>
+                                    <p class="as-hero-sub">老款 Retina Mac 1x / 2x 分辨率切换器</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" download>获取</a>
+                                        <span class="as-hero-spec">macOS 10.12+ · v1.0.0 · 756 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="retinaswitch">
+                                <img class="as-hero-icon" src="/icons/retinaswitch.png" alt="RetinaSwitch" />
+                            </div>
+                        </article>
                         
-                        <button class="ap-dot " type="button" data-carousel-dot="2" aria-label="切换到 SierraSend"></button>
+                        <article class="as-hero-banner" data-carousel-slide style="background: linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%);">
+                            <div class="as-hero-left" data-open-detail="sierrasend">
+                                <div>
+                                    <span class="as-hero-eyebrow">局域网快传</span>
+                                    <h2 class="as-hero-title">SierraSend</h2>
+                                    <p class="as-hero-sub">原生 LocalSend v2.2 互通快传客户端</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/SierraSend-1.0.0-macOS-10.13.zip" download>获取</a>
+                                        <span class="as-hero-spec">macOS 10.13+ · v1.0.0 · 801 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="sierrasend">
+                                <img class="as-hero-icon" src="/icons/sierrasend.png" alt="SierraSend" />
+                            </div>
+                        </article>
                         
-                        <button class="ap-dot " type="button" data-carousel-dot="3" aria-label="切换到 SierraTube"></button>
+                        <article class="as-hero-banner" data-carousel-slide style="background: linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%);">
+                            <div class="as-hero-left" data-open-detail="sierratube">
+                                <div>
+                                    <span class="as-hero-eyebrow">硬解视频</span>
+                                    <h2 class="as-hero-title">SierraTube</h2>
+                                    <p class="as-hero-sub">原生 AppKit + VideoToolbox 硬解 YouTube</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/SierraTube-1.0.0-macOS-10.13.zip" download>获取</a>
+                                        <span class="as-hero-spec">macOS 10.13+ · v1.0.0 · 992 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="sierratube">
+                                <img class="as-hero-icon" src="/icons/sierratube.png" alt="SierraTube" />
+                            </div>
+                        </article>
                         
                     </div>
-                    <div class="ap-carousel-arrows">
-                        <button class="ap-circle-btn" type="button" data-carousel-toggle title="暂停 / 播放自动轮播" aria-label="暂停或播放自动轮播"><i class="fa-solid fa-pause"></i></button>
-                        <button class="ap-circle-btn" type="button" data-carousel-prev aria-label="上一项推荐"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button class="ap-circle-btn" type="button" data-carousel-next aria-label="下一项推荐"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="ap-carousel-controls">
+                        <div class="ap-carousel-dots" data-carousel-dots>
+                            
+                            <button class="ap-dot active" type="button" data-carousel-dot="0" aria-label="切换到 SierraClash"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="1" aria-label="切换到 RetinaSwitch"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="2" aria-label="切换到 SierraSend"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="3" aria-label="切换到 SierraTube"></button>
+                            
+                        </div>
+                        <div class="ap-carousel-arrows">
+                            <button class="ap-circle-btn" type="button" data-carousel-toggle title="暂停 / 播放轮播" aria-label="暂停或播放轮播"><i class="fa-solid fa-pause"></i></button>
+                            <button class="ap-circle-btn" type="button" data-carousel-prev aria-label="上一个"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="ap-circle-btn" type="button" data-carousel-next aria-label="下一个"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
                     </div>
                 </div>
+
+                
+                <div class="as-editorial-grid">
+                    
+                    <article class="as-editorial-card" data-open-detail="sierrasend">
+                        <div class="as-editorial-copy">
+                            <span class="as-editorial-eyebrow">局域网快传</span>
+                            <h3 class="as-editorial-title">SierraSend</h3>
+                            <p class="as-editorial-desc">原生 LocalSend v2.2 互通快传客户端</p>
+                        </div>
+                        <div class="as-editorial-art" style="background: linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%);">
+                            <img src="/icons/sierrasend.png" alt="SierraSend" loading="lazy" />
+                        </div>
+                    </article>
+                    
+                    <article class="as-editorial-card" data-open-detail="sierratube">
+                        <div class="as-editorial-copy">
+                            <span class="as-editorial-eyebrow">硬解视频</span>
+                            <h3 class="as-editorial-title">SierraTube</h3>
+                            <p class="as-editorial-desc">原生 AppKit + VideoToolbox 硬解 YouTube</p>
+                        </div>
+                        <div class="as-editorial-art" style="background: linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%);">
+                            <img src="/icons/sierratube.png" alt="SierraTube" loading="lazy" />
+                        </div>
+                    </article>
+                    
                 </div>
+                
             </section>
             
 
-            <div id="as-shelves">
+            <div id="as-shelves" class="ap-reveal" data-delay="120">
                 
-                <section class="as-shelf as-cat-shelf" data-shelf="老 Mac / Sierra">
+                <section class="as-shelf as-cat-shelf" data-shelf="网络与传输">
                     <div class="as-shelf-header">
-                        <h2 class="as-shelf-title">老 Mac / Sierra</h2>
-                        <span class="as-shelf-sub">共 4 款原生应用 · 点击查看详情</span>
+                        <h2 class="as-shelf-title">网络与传输</h2>
+                        <button class="as-see-all" type="button" data-jump-nav="cat:网络与传输">查看全部 <i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                     <div class="as-lockup-grid">
                         
-                        <article
-                            class="as-lockup as-lockup-row"
-                            data-search="sierraclash macos 10.12+ 原生轻量 clash 代理客户端 macos 10.12+ 老 mac / sierra"
-                        >
+                        <article class="as-lockup as-lockup-row" data-search="sierraclash macos 10.12+ 原生轻量 clash 代理客户端 macos 10.12+ 网络与传输">
                             <div class="as-lockup-main" data-open-detail="sierraclash">
-                                <div class="as-app-icon">
-                                    <img src="/icons/sierraclash.png" alt="SierraClash" />
-                                </div>
+                                <div class="as-app-icon"><img src="/icons/sierraclash.png" alt="SierraClash" loading="lazy" /></div>
                                 <div class="as-lockup-meta">
                                     <h3 class="as-lockup-title">SierraClash</h3>
                                     <p class="as-lockup-sub">macOS 10.12+ 原生轻量 Clash 代理客户端</p>
-                                    <p class="as-lockup-foot">
-                                        <span>macOS 10.12+</span> · <span>v1.2.0</span> · <span>985 KB</span>
-                                    </p>
+                                    <p class="as-lockup-foot"><span>macOS 10.12+</span> · <span>v1.2.0</span> · <span>985 KB</span></p>
                                 </div>
                             </div>
                             <div class="as-lockup-action">
@@ -429,42 +341,13 @@
                             </div>
                         </article>
                         
-                        <article
-                            class="as-lockup as-lockup-row"
-                            data-search="retinaswitch retina mac 1x/2x 分辨率与 hidpi 切换器 macos 10.12+ 老 mac / sierra"
-                        >
-                            <div class="as-lockup-main" data-open-detail="retinaswitch">
-                                <div class="as-app-icon">
-                                    <img src="/icons/retinaswitch.png" alt="RetinaSwitch" />
-                                </div>
-                                <div class="as-lockup-meta">
-                                    <h3 class="as-lockup-title">RetinaSwitch</h3>
-                                    <p class="as-lockup-sub">Retina Mac 1x/2x 分辨率与 HiDPI 切换器</p>
-                                    <p class="as-lockup-foot">
-                                        <span>macOS 10.12+</span> · <span>v1.0.0</span> · <span>756 KB</span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="as-lockup-action">
-                                <a class="as-get-btn as-get-btn-gray" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" download>获取</a>
-                                <span class="as-btn-caption">免费</span>
-                            </div>
-                        </article>
-                        
-                        <article
-                            class="as-lockup as-lockup-row"
-                            data-search="sierrasend 原生 localsend v2.2 局域网快传（互通官方） macos 10.13+ 老 mac / sierra"
-                        >
+                        <article class="as-lockup as-lockup-row" data-search="sierrasend 原生 localsend v2.2 局域网快传（互通官方） macos 10.13+ 网络与传输">
                             <div class="as-lockup-main" data-open-detail="sierrasend">
-                                <div class="as-app-icon">
-                                    <img src="/icons/sierrasend.png" alt="SierraSend" />
-                                </div>
+                                <div class="as-app-icon"><img src="/icons/sierrasend.png" alt="SierraSend" loading="lazy" /></div>
                                 <div class="as-lockup-meta">
                                     <h3 class="as-lockup-title">SierraSend</h3>
                                     <p class="as-lockup-sub">原生 LocalSend v2.2 局域网快传（互通官方）</p>
-                                    <p class="as-lockup-foot">
-                                        <span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>801 KB</span>
-                                    </p>
+                                    <p class="as-lockup-foot"><span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>801 KB</span></p>
                                 </div>
                             </div>
                             <div class="as-lockup-action">
@@ -473,20 +356,48 @@
                             </div>
                         </article>
                         
-                        <article
-                            class="as-lockup as-lockup-row"
-                            data-search="sierratube 原生 appkit + videotoolbox 硬解 youtube 播放器 macos 10.13+ 老 mac / sierra"
-                        >
-                            <div class="as-lockup-main" data-open-detail="sierratube">
-                                <div class="as-app-icon">
-                                    <img src="/icons/sierratube.png" alt="SierraTube" />
+                    </div>
+                </section>
+                
+                <section class="as-shelf as-cat-shelf" data-shelf="显示与工具">
+                    <div class="as-shelf-header">
+                        <h2 class="as-shelf-title">显示与工具</h2>
+                        <button class="as-see-all" type="button" data-jump-nav="cat:显示与工具">查看全部 <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="as-lockup-grid">
+                        
+                        <article class="as-lockup as-lockup-row" data-search="retinaswitch retina mac 1x/2x 分辨率与 hidpi 切换器 macos 10.12+ 显示与工具">
+                            <div class="as-lockup-main" data-open-detail="retinaswitch">
+                                <div class="as-app-icon"><img src="/icons/retinaswitch.png" alt="RetinaSwitch" loading="lazy" /></div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">RetinaSwitch</h3>
+                                    <p class="as-lockup-sub">Retina Mac 1x/2x 分辨率与 HiDPI 切换器</p>
+                                    <p class="as-lockup-foot"><span>macOS 10.12+</span> · <span>v1.0.0</span> · <span>756 KB</span></p>
                                 </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
+                    </div>
+                </section>
+                
+                <section class="as-shelf as-cat-shelf" data-shelf="影音娱乐">
+                    <div class="as-shelf-header">
+                        <h2 class="as-shelf-title">影音娱乐</h2>
+                        <button class="as-see-all" type="button" data-jump-nav="cat:影音娱乐">查看全部 <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="as-lockup-grid">
+                        
+                        <article class="as-lockup as-lockup-row" data-search="sierratube 原生 appkit + videotoolbox 硬解 youtube 播放器 macos 10.13+ 影音娱乐">
+                            <div class="as-lockup-main" data-open-detail="sierratube">
+                                <div class="as-app-icon"><img src="/icons/sierratube.png" alt="SierraTube" loading="lazy" /></div>
                                 <div class="as-lockup-meta">
                                     <h3 class="as-lockup-title">SierraTube</h3>
                                     <p class="as-lockup-sub">原生 AppKit + VideoToolbox 硬解 YouTube 播放器</p>
-                                    <p class="as-lockup-foot">
-                                        <span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>992 KB</span>
-                                    </p>
+                                    <p class="as-lockup-foot"><span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>992 KB</span></p>
                                 </div>
                             </div>
                             <div class="as-lockup-action">
@@ -508,24 +419,17 @@
             
             <div class="as-visitor-bar" aria-label="站点访问统计">
                 <div class="as-visitor-pill">
-                    <span id="vercount_container_site_uv" style="display: none">
-                        <i class="fa-solid fa-user fa-fw"></i> 访客人数 <strong id="vercount_value_site_uv">-</strong>
-                    </span>
-                    <span id="vercount_container_site_pv" style="display: none">
-                        <span class="as-visitor-sep">·</span>
-                        <i class="fa-solid fa-eye fa-fw"></i> 总访问量 <strong id="vercount_value_site_pv">-</strong>
-                    </span>
+                    <span id="vercount_container_site_uv" style="display: none"><i class="fa-solid fa-user fa-fw"></i> 访客人数 <strong id="vercount_value_site_uv">-</strong></span>
+                    <span id="vercount_container_site_pv" style="display: none"><span class="as-visitor-sep">·</span><i class="fa-solid fa-eye fa-fw"></i> 总访问量 <strong id="vercount_value_site_pv">-</strong></span>
                 </div>
             </div>
             
         </div>
-    </main>
+    </div>
 
     <div id="as-product-modal" class="as-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="as-modal-title">
         <div class="as-modal-sheet">
-            <button id="as-modal-close" class="as-modal-close" type="button" aria-label="关闭">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <button id="as-modal-close" class="as-modal-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
             <div class="as-modal-hero" id="as-modal-hero">
                 <div class="as-modal-top-lockup">
                     <div class="as-modal-icon-wrap"><img id="as-modal-icon" src="" alt="" /></div>
@@ -542,29 +446,16 @@
             </div>
             <div class="as-modal-body">
                 <div class="as-info-strip" id="as-modal-strip"></div>
-                <div class="as-modal-block">
-                    <h3>简介</h3>
-                    <p id="as-modal-desc"></p>
-                </div>
-                <div class="as-modal-block">
-                    <h3>核心特性</h3>
-                    <ul id="as-modal-features"></ul>
-                </div>
-                <div class="as-modal-block as-modal-whatsnew">
-                    <h3>新功能</h3>
-                    <p id="as-modal-whatsnew"></p>
-                </div>
+                <div class="as-modal-block"><h3>简介</h3><p id="as-modal-desc"></p></div>
+                <div class="as-modal-block"><h3>核心特性</h3><ul id="as-modal-features"></ul></div>
+                <div class="as-modal-block as-modal-whatsnew"><h3>新功能</h3><p id="as-modal-whatsnew"></p></div>
                 <div class="as-modal-block" id="as-modal-sha-block" hidden>
                     <h3>安装包完整性校验 (SHA-256)</h3>
-                    <div class="as-sha-box">
-                        <code id="as-modal-sha"></code>
-                        <button id="as-sha-copy" class="as-sha-copy" type="button">复制</button>
-                    </div>
+                    <div class="as-sha-box"><code id="as-modal-sha"></code><button id="as-sha-copy" class="as-sha-copy" type="button">复制</button></div>
                 </div>
             </div>
         </div>
     </div>
-
     <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;575297bb54593c1fb8e870d3484724124fb5cd2c21ba7e90b23512be71e3a42b&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;755f8e5bb5c9f358e08a2a12d384fe6de56b7cb193f13dded98c87985946b465&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]},&#34;sierrasend&#34;:{&#34;id&#34;:&#34;sierrasend&#34;,&#34;tag&#34;:&#34;局域网快传&#34;,&#34;name&#34;:&#34;SierraSend&#34;,&#34;subtitle&#34;:&#34;原生 LocalSend v2.2 互通快传客户端&#34;,&#34;description&#34;:&#34;专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;801 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierrasend.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraSend-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;1d9349ffc08cc757cea8d94dd26c6c7f983c7d654ec5d064fc0dc1ba9a69ec7b&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：完整互通官方 LocalSend v2.2（UDP 组播发现 + 自签 TLS 1.2 加密传输 + SHA-256 校验 + 拖拽文件夹发送 + 剪贴板文本秒传），配 Catalina 立体纸飞机图标。&#34;,&#34;features&#34;:[&#34;100% 互通 iPhone / Android / Windows / 新版 Mac 官方 LocalSend v2&#34;,&#34;支持自签 TLS 1.2 HTTPS 加密、SHA-256 逐字节校验与防路径穿越&#34;,&#34;支持拖拽文件/文件夹批量发送、一键发送剪贴板文本与快速保存模式&#34;,&#34;纯原生 Cocoa 编写，体积不足 1 MB，附带局域网手动 IP 与网段扫描&#34;]},&#34;sierratube&#34;:{&#34;id&#34;:&#34;sierratube&#34;,&#34;tag&#34;:&#34;硬解视频&#34;,&#34;name&#34;:&#34;SierraTube&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + VideoToolbox 硬解 YouTube&#34;,&#34;description&#34;:&#34;告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;992 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;影音与娱乐&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierratube.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraTube-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;549cde247f365976f84988cd9f021579b332b2797ad8eee46a4f7b129082d9cd&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：原生 AppKit 毛玻璃侧边栏 + AVPlayerView 硬解播放器 + InnerTube/yt-dlp/Invidious 三层解析引擎 + 频道 RSS 本地订阅与 SierraClash 代理设置。&#34;,&#34;features&#34;:[&#34;原生 AVPlayerView + VideoToolbox H.264 硬解，看 1080P 低占用不烫机&#34;,&#34;支持搜索、直接粘贴油管链接播放、清晰度与 0.75x~2.0x 倍速切换&#34;,&#34;免登录本地频道 RSS 订阅、收藏夹与观看历史持久化&#34;,&#34;内置 HTTP 代理（适配 SierraClash 7890）、Cookie 与 yt-dlp/Invidious 三层解析&#34;]}}</div>
 </div>
 
@@ -574,9 +465,9 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=20261214c"></script>
+    <script src="/js/main.js?v=20261214d"></script>
     
-    <script src="/js/appstore.js?v=20261214c"></script>
+    <script src="/js/appstore.js?v=20261214d"></script>
     
     
     
