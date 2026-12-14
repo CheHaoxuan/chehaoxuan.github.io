@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-v21";
+const CACHE_NAME = "che-terminal-pwa-v23";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
@@ -10,11 +10,11 @@ const PRECACHE_URLS = [
     "/css/apple.css?v=20261214m",
     "/css/appstore.css?v=20261214r",
     "/css/tools.css?v=20261214r",
-    "/css/ai.css?v=20261214s",
+    "/css/ai.css?v=20261214t",
     "/js/main.js?v=20261214r",
     "/js/appstore.js?v=20261214p",
     "/js/tools.js?v=20261214j",
-    "/js/ai.js?v=20261214s",
+    "/js/ai.js?v=20261215a",
 ];
 
 self.addEventListener("install", (event) => {

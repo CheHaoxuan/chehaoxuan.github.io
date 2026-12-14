@@ -33,7 +33,7 @@
 
 
 
-<link rel="stylesheet" href="/css/ai.css?v=20261214s" />
+<link rel="stylesheet" href="/css/ai.css?v=20261214t" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -181,7 +181,7 @@
                 </button>
                 <div class="ai-model-wrap">
                     <select id="ai-model-select" class="ai-model-select" aria-label="选择 AI 模型">
-                        <option value="glm-4.7-flash">GLM-4.7-Flash · 推荐</option>
+                        <option value="llama-4-scout">Llama 4 Scout · 识图 · 极速</option>
                     </select>
                 </div>
                 <span id="ai-byok-badge" class="ai-byok-badge" hidden>自带 Key</span>
@@ -200,14 +200,23 @@
 
         <div id="ai-messages" class="ai-messages" role="log" aria-live="polite"></div>
         <div class="ai-composer-wrap">
-            <div class="ai-composer">
-                <textarea id="ai-input" class="ai-input" rows="1" placeholder="输入问题（Enter 发送，Shift+Enter 换行）..."></textarea>
+            <div class="ai-composer" id="ai-composer">
+                <input id="ai-img-input" type="file" accept="image/*" multiple hidden />
+                <div id="ai-attach-strip" class="ai-attach-strip" hidden></div>
+                <textarea id="ai-input" class="ai-input" rows="1" placeholder="输入问题，或粘贴截图 / 拖入图片识图（Enter 发送）..."></textarea>
                 <div class="ai-composer-actions">
-                    <span id="ai-status-hint" class="ai-status-hint">记录仅保存在本地浏览器</span>
-                    <button id="ai-stop-btn" class="ai-stop-btn" type="button" hidden>停止</button>
-                    <button id="ai-send-btn" class="ai-send-btn" type="button" aria-label="发送消息">
-                        <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.2V4.8M5.8 9L10 4.8 14.2 9"/></svg>
-                    </button>
+                    <div class="ai-composer-left">
+                        <button id="ai-img-btn" class="ai-img-btn" type="button" title="上传图片识图（最多 3 张，支持粘贴截图与拖入）" aria-label="上传图片">
+                            <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.4"/><circle cx="7.3" cy="8" r="1.1"/><path d="M3.6 13.8l3.5-3.2 2.8 2.6 2.1-1.9 4.4 3.6"/></svg>
+                        </button>
+                        <span id="ai-status-hint" class="ai-status-hint">支持传图 / 粘贴截图识图 · 记录仅存本地</span>
+                    </div>
+                    <div class="ai-composer-right">
+                        <button id="ai-stop-btn" class="ai-stop-btn" type="button" hidden>停止</button>
+                        <button id="ai-send-btn" class="ai-send-btn" type="button" aria-label="发送消息">
+                            <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.2V4.8M5.8 9L10 4.8 14.2 9"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -248,12 +257,14 @@
                         <div class="ai-set-field">
                             <label>快捷选择平台（自动填地址与模型）</label>
                             <div class="ai-prov-grid" id="ai-prov-grid">
+                                <button type="button" class="ai-prov-btn" data-prov="modelscope">魔搭社区</button>
+                                <button type="button" class="ai-prov-btn" data-prov="gemini">Gemini</button>
                                 <button type="button" class="ai-prov-btn" data-prov="zhipu">智谱免费</button>
+                                <button type="button" class="ai-prov-btn" data-prov="zhipuv">智谱识图</button>
+                                <button type="button" class="ai-prov-btn" data-prov="groq">Groq 极速</button>
+                                <button type="button" class="ai-prov-btn" data-prov="openrouter">OpenRouter</button>
                                 <button type="button" class="ai-prov-btn" data-prov="siliconflow">硅基流动</button>
                                 <button type="button" class="ai-prov-btn" data-prov="deepseek">DeepSeek</button>
-                                <button type="button" class="ai-prov-btn" data-prov="gemini">Gemini</button>
-                                <button type="button" class="ai-prov-btn" data-prov="groq">Groq</button>
-                                <button type="button" class="ai-prov-btn" data-prov="openrouter">OpenRouter</button>
                             </div>
                         </div>
                         <div class="ai-set-field">
@@ -352,7 +363,7 @@
     
     
     
-    <script src="/js/ai.js?v=20261214s"></script>
+    <script src="/js/ai.js?v=20261215a"></script>
     
     
     
