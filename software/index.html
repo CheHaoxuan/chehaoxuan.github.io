@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://twikoo.chechehx.cn" crossorigin />
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
-<link rel="stylesheet" href="/css/apple.css?v=20261214i" />
+<link rel="stylesheet" href="/css/apple.css?v=20261214k" />
 
 <link rel="stylesheet" href="/css/appstore.css?v=20261214j" />
 
@@ -91,8 +91,14 @@
             </ul>
         </div>
         <div class="ap-flyout-col">
-            <h4>原创 macOS 应用</h4>
+            <h4>原创应用与客户端</h4>
             <ul class="ap-flyout-list small">
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> Che&#39;s Terminal (macOS) <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> Che&#39;s Terminal (Windows) <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> Che&#39;s Terminal (Android) <span style="color:var(--ap-ink-3);font-weight:400;">v1.0.0</span></a></li>
                 
                 <li><a href="/software/"><i class="fa-solid fa-cube fa-fw"></i> SierraClash <span style="color:var(--ap-ink-3);font-weight:400;">v1.2.0</span></a></li>
                 
@@ -140,6 +146,12 @@
                     <span>探索</span>
                 </button>
                 
+                <button class="as-nav-item" type="button" data-nav="cat:官方客户端">
+                    <i class="fa-solid fa-laptop as-nav-ico"></i>
+                    <span>官方客户端</span>
+                    <span class="as-nav-count">3</span>
+                </button>
+                
                 <button class="as-nav-item" type="button" data-nav="cat:网络与传输">
                     <i class="fa-solid fa-paper-plane as-nav-ico"></i>
                     <span>网络与传输</span>
@@ -161,7 +173,7 @@
                 <button class="as-nav-item" type="button" data-nav="all">
                     <i class="fa-solid fa-table-cells-large as-nav-ico"></i>
                     <span>全部应用</span>
-                    <span class="as-nav-count">4</span>
+                    <span class="as-nav-count">7</span>
                 </button>
             </nav>
         </div>
@@ -184,13 +196,73 @@
                     <div class="as-date-eyebrow" id="as-date-eyebrow">EXPLORE · CHE'S APP STORE</div>
                     <h1 class="as-page-title" id="as-page-title">探索</h1>
                 </div>
-                <span class="as-meta-pill">macOS 原创 · 共 4 款</span>
+                <span class="as-meta-pill">原创应用与客户端 · 共 7 款</span>
             </header>
 
             
             <section class="as-discover-block ap-reveal" data-delay="60" id="as-today-section">
                 <div class="ap-carousel-wrap" data-carousel="store-today" data-autoplay="5800">
                     <div class="as-hero-track" data-carousel-track>
+                        
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.48), transparent 55%), linear-gradient(155deg, #162544 0%, #0b1326 55%, #060a14 100%);">
+                            <div class="as-hero-left" data-open-detail="cheterminal-mac">
+                                <div>
+                                    <span class="as-hero-eyebrow">官方客户端 · macOS</span>
+                                    <h2 class="as-hero-title">Che&#39;s Terminal (macOS)</h2>
+                                    <p class="as-hero-sub">原生 AppKit + WKWebView 通用版客户端</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">专为本站打造的纯原生 macOS 桌面客户端（Apple Silicon &amp; Intel 通用）。内置原生 HTTP 下载进度条、访达一键定位与工具箱本地 Blob/PDF 导出桥接，低内存零 Electron 冗余。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/CheTerminal-1.0.0-macOS-Universal.zip" download>获取</a>
+                                        <span class="as-hero-spec">macOS 10.13+ · v1.0.0 · 1.0 MB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="cheterminal-mac">
+                                <img class="as-hero-icon" src="/icons/cheterminal.png" alt="Che&#39;s Terminal (macOS)" />
+                            </div>
+                        </article>
+                        
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 74% 24%, rgba(96, 165, 250, 0.45), transparent 52%), linear-gradient(155deg, #172a4a 0%, #0d182d 55%, #070d19 100%);">
+                            <div class="as-hero-left" data-open-detail="cheterminal-win">
+                                <div>
+                                    <span class="as-hero-eyebrow">官方客户端 · Windows</span>
+                                    <h2 class="as-hero-title">Che&#39;s Terminal (Windows)</h2>
+                                    <p class="as-hero-sub">原生 Edge WebView2 轻量便携客户端</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">基于 Windows 10/11 原生 Microsoft Edge WebView2 内核的 64 位轻量客户端（无 Electron 臃肿体积）。解压即用，原生支持 Chromium 下载管理、软件下载与工具箱本地 PDF/图片导出。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/CheTerminal-1.0.0-Windows-x64.zip" download>获取</a>
+                                        <span class="as-hero-spec">Windows 10/11 · v1.0.0 · 246 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="cheterminal-win">
+                                <img class="as-hero-icon" src="/icons/cheterminal.png" alt="Che&#39;s Terminal (Windows)" />
+                            </div>
+                        </article>
+                        
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 74% 24%, rgba(52, 211, 153, 0.44), transparent 52%), linear-gradient(155deg, #0d3d35 0%, #092424 55%, #061316 100%);">
+                            <div class="as-hero-left" data-open-detail="cheterminal-android">
+                                <div>
+                                    <span class="as-hero-eyebrow">官方客户端 · Android</span>
+                                    <h2 class="as-hero-title">Che&#39;s Terminal (Android)</h2>
+                                    <p class="as-hero-sub">原生 Android WebView 客户端（支持软件下载）</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">仅 69 KB 的纯原生 Android 客户端，内置底部快捷导航与日夜深浅色主题，通过系统 DownloadManager 与 MediaStore 完整支持软件下载、进度通知栏与工具箱本地导出。</p>
+                                    <div class="as-hero-actions">
+                                        <a class="as-get-btn as-get-btn-blue" href="/downloads/CheTerminal-1.0.0-Android.apk" download>获取</a>
+                                        <span class="as-hero-spec">Android 7.0+ · v1.0.0 · 69 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right" data-open-detail="cheterminal-android">
+                                <img class="as-hero-icon" src="/icons/cheterminal.png" alt="Che&#39;s Terminal (Android)" />
+                            </div>
+                        </article>
                         
                         <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%);">
                             <div class="as-hero-left" data-open-detail="sierraclash">
@@ -276,13 +348,19 @@
                     <div class="ap-carousel-controls">
                         <div class="ap-carousel-dots" data-carousel-dots>
                             
-                            <button class="ap-dot active" type="button" data-carousel-dot="0" aria-label="切换到 SierraClash"></button>
+                            <button class="ap-dot active" type="button" data-carousel-dot="0" aria-label="切换到 Che&#39;s Terminal (macOS)"></button>
                             
-                            <button class="ap-dot " type="button" data-carousel-dot="1" aria-label="切换到 RetinaSwitch"></button>
+                            <button class="ap-dot " type="button" data-carousel-dot="1" aria-label="切换到 Che&#39;s Terminal (Windows)"></button>
                             
-                            <button class="ap-dot " type="button" data-carousel-dot="2" aria-label="切换到 SierraSend"></button>
+                            <button class="ap-dot " type="button" data-carousel-dot="2" aria-label="切换到 Che&#39;s Terminal (Android)"></button>
                             
-                            <button class="ap-dot " type="button" data-carousel-dot="3" aria-label="切换到 SierraTube"></button>
+                            <button class="ap-dot " type="button" data-carousel-dot="3" aria-label="切换到 SierraClash"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="4" aria-label="切换到 RetinaSwitch"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="5" aria-label="切换到 SierraSend"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="6" aria-label="切换到 SierraTube"></button>
                             
                         </div>
                         <div class="ap-carousel-arrows">
@@ -296,25 +374,25 @@
                 
                 <div class="as-editorial-grid">
                     
-                    <article class="as-editorial-card" data-open-detail="sierrasend">
+                    <article class="as-editorial-card" data-open-detail="cheterminal-android">
                         <div class="as-editorial-copy">
-                            <span class="as-editorial-eyebrow">局域网快传</span>
-                            <h3 class="as-editorial-title">SierraSend</h3>
-                            <p class="as-editorial-desc">原生 LocalSend v2.2 互通快传客户端</p>
+                            <span class="as-editorial-eyebrow">官方客户端 · Android</span>
+                            <h3 class="as-editorial-title">Che&#39;s Terminal (Android)</h3>
+                            <p class="as-editorial-desc">原生 Android WebView 客户端（支持软件下载）</p>
                         </div>
-                        <div class="as-editorial-art" style="background: linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%);">
-                            <img src="/icons/sierrasend.png" alt="SierraSend" loading="lazy" />
+                        <div class="as-editorial-art" style="background: radial-gradient(circle at 74% 24%, rgba(52, 211, 153, 0.44), transparent 52%), linear-gradient(155deg, #0d3d35 0%, #092424 55%, #061316 100%);">
+                            <img src="/icons/cheterminal.png" alt="Che&#39;s Terminal (Android)" loading="lazy" />
                         </div>
                     </article>
                     
-                    <article class="as-editorial-card" data-open-detail="sierratube">
+                    <article class="as-editorial-card" data-open-detail="sierraclash">
                         <div class="as-editorial-copy">
-                            <span class="as-editorial-eyebrow">硬解视频</span>
-                            <h3 class="as-editorial-title">SierraTube</h3>
-                            <p class="as-editorial-desc">原生 AppKit + VideoToolbox 硬解 YouTube</p>
+                            <span class="as-editorial-eyebrow">老 Mac 必备</span>
+                            <h3 class="as-editorial-title">SierraClash</h3>
+                            <p class="as-editorial-desc">macOS 10.12+ 原生轻量 Clash 客户端</p>
                         </div>
-                        <div class="as-editorial-art" style="background: linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%);">
-                            <img src="/icons/sierratube.png" alt="SierraTube" loading="lazy" />
+                        <div class="as-editorial-art" style="background: radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%);">
+                            <img src="/icons/sierraclash.png" alt="SierraClash" loading="lazy" />
                         </div>
                     </article>
                     
@@ -324,6 +402,61 @@
             
 
             <div id="as-shelves" class="ap-reveal" data-delay="120">
+                
+                <section class="as-shelf as-cat-shelf" data-shelf="官方客户端">
+                    <div class="as-shelf-header">
+                        <h2 class="as-shelf-title">官方客户端</h2>
+                        <button class="as-see-all" type="button" data-jump-nav="cat:官方客户端">查看全部 <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="as-lockup-grid">
+                        
+                        <article class="as-lockup as-lockup-row" data-search="che&#39;s terminal (macos) 原生 appkit + wkwebview 通用版客户端（支持下载） macos 10.13+ 官方客户端">
+                            <div class="as-lockup-main" data-open-detail="cheterminal-mac">
+                                <div class="as-app-icon"><img src="/icons/cheterminal.png" alt="Che&#39;s Terminal (macOS)" loading="lazy" /></div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">Che&#39;s Terminal (macOS)</h3>
+                                    <p class="as-lockup-sub">原生 AppKit + WKWebView 通用版客户端（支持下载）</p>
+                                    <p class="as-lockup-foot"><span>macOS 10.13+</span> · <span>v1.0.0</span> · <span>1.0 MB</span></p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/CheTerminal-1.0.0-macOS-Universal.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
+                        <article class="as-lockup as-lockup-row" data-search="che&#39;s terminal (windows) 原生 edge webview2 便携客户端（64 位） windows 10/11 官方客户端">
+                            <div class="as-lockup-main" data-open-detail="cheterminal-win">
+                                <div class="as-app-icon"><img src="/icons/cheterminal.png" alt="Che&#39;s Terminal (Windows)" loading="lazy" /></div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">Che&#39;s Terminal (Windows)</h3>
+                                    <p class="as-lockup-sub">原生 Edge WebView2 便携客户端（64 位）</p>
+                                    <p class="as-lockup-foot"><span>Windows 10/11</span> · <span>v1.0.0</span> · <span>246 KB</span></p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/CheTerminal-1.0.0-Windows-x64.zip" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
+                        <article class="as-lockup as-lockup-row" data-search="che&#39;s terminal (android) 原生 android 客户端（downloadmanager 下载） android 7.0+ 官方客户端">
+                            <div class="as-lockup-main" data-open-detail="cheterminal-android">
+                                <div class="as-app-icon"><img src="/icons/cheterminal.png" alt="Che&#39;s Terminal (Android)" loading="lazy" /></div>
+                                <div class="as-lockup-meta">
+                                    <h3 class="as-lockup-title">Che&#39;s Terminal (Android)</h3>
+                                    <p class="as-lockup-sub">原生 Android 客户端（DownloadManager 下载）</p>
+                                    <p class="as-lockup-foot"><span>Android 7.0+</span> · <span>v1.0.0</span> · <span>69 KB</span></p>
+                                </div>
+                            </div>
+                            <div class="as-lockup-action">
+                                <a class="as-get-btn as-get-btn-gray" href="/downloads/CheTerminal-1.0.0-Android.apk" download>获取</a>
+                                <span class="as-btn-caption">免费</span>
+                            </div>
+                        </article>
+                        
+                    </div>
+                </section>
                 
                 <section class="as-shelf as-cat-shelf" data-shelf="网络与传输">
                     <div class="as-shelf-header">
@@ -462,7 +595,7 @@
             </div>
         </div>
     </div>
-    <div id="as-catalog-data" hidden>{&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;575297bb54593c1fb8e870d3484724124fb5cd2c21ba7e90b23512be71e3a42b&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;755f8e5bb5c9f358e08a2a12d384fe6de56b7cb193f13dded98c87985946b465&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]},&#34;sierrasend&#34;:{&#34;id&#34;:&#34;sierrasend&#34;,&#34;tag&#34;:&#34;局域网快传&#34;,&#34;name&#34;:&#34;SierraSend&#34;,&#34;subtitle&#34;:&#34;原生 LocalSend v2.2 互通快传客户端&#34;,&#34;description&#34;:&#34;专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;801 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierrasend.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraSend-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;1d9349ffc08cc757cea8d94dd26c6c7f983c7d654ec5d064fc0dc1ba9a69ec7b&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：完整互通官方 LocalSend v2.2（UDP 组播发现 + 自签 TLS 1.2 加密传输 + SHA-256 校验 + 拖拽文件夹发送 + 剪贴板文本秒传），配 Catalina 立体纸飞机图标。&#34;,&#34;features&#34;:[&#34;100% 互通 iPhone / Android / Windows / 新版 Mac 官方 LocalSend v2&#34;,&#34;支持自签 TLS 1.2 HTTPS 加密、SHA-256 逐字节校验与防路径穿越&#34;,&#34;支持拖拽文件/文件夹批量发送、一键发送剪贴板文本与快速保存模式&#34;,&#34;纯原生 Cocoa 编写，体积不足 1 MB，附带局域网手动 IP 与网段扫描&#34;]},&#34;sierratube&#34;:{&#34;id&#34;:&#34;sierratube&#34;,&#34;tag&#34;:&#34;硬解视频&#34;,&#34;name&#34;:&#34;SierraTube&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + VideoToolbox 硬解 YouTube&#34;,&#34;description&#34;:&#34;告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;992 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;影音与娱乐&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierratube.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraTube-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;549cde247f365976f84988cd9f021579b332b2797ad8eee46a4f7b129082d9cd&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：原生 AppKit 毛玻璃侧边栏 + AVPlayerView 硬解播放器 + InnerTube/yt-dlp/Invidious 三层解析引擎 + 频道 RSS 本地订阅与 SierraClash 代理设置。&#34;,&#34;features&#34;:[&#34;原生 AVPlayerView + VideoToolbox H.264 硬解，看 1080P 低占用不烫机&#34;,&#34;支持搜索、直接粘贴油管链接播放、清晰度与 0.75x~2.0x 倍速切换&#34;,&#34;免登录本地频道 RSS 订阅、收藏夹与观看历史持久化&#34;,&#34;内置 HTTP 代理（适配 SierraClash 7890）、Cookie 与 yt-dlp/Invidious 三层解析&#34;]}}</div>
+    <div id="as-catalog-data" hidden>{&#34;cheterminal-mac&#34;:{&#34;id&#34;:&#34;cheterminal-mac&#34;,&#34;tag&#34;:&#34;官方客户端 · macOS&#34;,&#34;name&#34;:&#34;Che&#39;s Terminal (macOS)&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + WKWebView 通用版客户端&#34;,&#34;description&#34;:&#34;专为本站打造的纯原生 macOS 桌面客户端（Apple Silicon &amp; Intel 通用）。内置原生 HTTP 下载进度条、访达一键定位与工具箱本地 Blob/PDF 导出桥接，低内存零 Electron 冗余。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;1.0 MB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Universal (arm64 + x86_64)&#34;,&#34;category&#34;:&#34;官方客户端&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/cheterminal.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.48), transparent 55%), linear-gradient(155deg, #162544 0%, #0b1326 55%, #060a14 100%)&#34;,&#34;url&#34;:&#34;/downloads/CheTerminal-1.0.0-macOS-Universal.zip&#34;,&#34;sha256&#34;:&#34;efd0184ccf66c0c1dc0efe6d63dd08704a947656cf16f7fc36bc2edb1a10653d&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：Universal 通用二进制支持 M 系列与 10.13 老 Mac，支持软件直接下载至「下载」目录、进度显示与访达定位，完整支持工具箱本地 PDF/图片导出与多图上传。&#34;,&#34;features&#34;:[&#34;Universal 通用架构，原生支持 Apple Silicon (M1~M4) 与 Intel macOS 10.13+&#34;,&#34;内置原生下载引擎与底部进度条，软件下载完毕支持一键打开或在访达中显示&#34;,&#34;注入本地 Blob 导出桥接，站内工具箱的 PDF/WebP 导出与多图上传全部可用&#34;,&#34;顶部快捷栏一键直达首页、工具箱、软件商店，外链自动移交默认浏览器&#34;]},&#34;cheterminal-win&#34;:{&#34;id&#34;:&#34;cheterminal-win&#34;,&#34;tag&#34;:&#34;官方客户端 · Windows&#34;,&#34;name&#34;:&#34;Che&#39;s Terminal (Windows)&#34;,&#34;subtitle&#34;:&#34;原生 Edge WebView2 轻量便携客户端&#34;,&#34;description&#34;:&#34;基于 Windows 10/11 原生 Microsoft Edge WebView2 内核的 64 位轻量客户端（无 Electron 臃肿体积）。解压即用，原生支持 Chromium 下载管理、软件下载与工具箱本地 PDF/图片导出。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;246 KB&#34;,&#34;platform&#34;:&#34;Windows 10/11&#34;,&#34;arch&#34;:&#34;Windows x64&#34;,&#34;category&#34;:&#34;官方客户端&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/cheterminal.png&#34;,&#34;accent&#34;:&#34;#0078d4&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 74% 24%, rgba(96, 165, 250, 0.45), transparent 52%), linear-gradient(155deg, #172a4a 0%, #0d182d 55%, #070d19 100%)&#34;,&#34;url&#34;:&#34;/downloads/CheTerminal-1.0.0-Windows-x64.zip&#34;,&#34;sha256&#34;:&#34;f8467635d591001e47deac3b6b450a63acb71c5ba209f2678b652c8a21fbb367&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：纯原生 C++ Win32 + WebView2 客户端，体积仅 246 KB，自带高分屏 DPI 适配、深色标题栏联动与完整原生文件下载/上传能力。&#34;,&#34;features&#34;:[&#34;纯 Win32 C++ + 微软官方 WebView2Loader，便携解压即用，体积仅 246 KB&#34;,&#34;完整继承 Edge Chromium 原生下载栏，软件与工具箱 PDF/WebP 直接保存到「下载」&#34;,&#34;支持高分屏 Per-Monitor V2 DPI 清晰缩放与 Windows 深色标题栏自适应&#34;,&#34;外链站点（AI/小游戏等）自动调用系统默认浏览器打开，菜单一键直达下载目录&#34;]},&#34;cheterminal-android&#34;:{&#34;id&#34;:&#34;cheterminal-android&#34;,&#34;tag&#34;:&#34;官方客户端 · Android&#34;,&#34;name&#34;:&#34;Che&#39;s Terminal (Android)&#34;,&#34;subtitle&#34;:&#34;原生 Android WebView 客户端（支持软件下载）&#34;,&#34;description&#34;:&#34;仅 69 KB 的纯原生 Android 客户端，内置底部快捷导航与日夜深浅色主题，通过系统 DownloadManager 与 MediaStore 完整支持软件下载、进度通知栏与工具箱本地导出。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;69 KB&#34;,&#34;platform&#34;:&#34;Android 7.0+&#34;,&#34;arch&#34;:&#34;通用 APK (ARM/x86)&#34;,&#34;category&#34;:&#34;官方客户端&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/cheterminal.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 74% 24%, rgba(52, 211, 153, 0.44), transparent 52%), linear-gradient(155deg, #0d3d35 0%, #092424 55%, #061316 100%)&#34;,&#34;url&#34;:&#34;/downloads/CheTerminal-1.0.0-Android.apk&#34;,&#34;sha256&#34;:&#34;7ee065e72b472df0ae71702290f08ef494990870dd81a7dfce01c063b9d2ea50&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：v2/v3 正式签名 APK，支持 Android 7.0～15、底部快捷导航、系统 DownloadManager 通知栏下载、MediaStore 本地导出与多图上传。&#34;,&#34;features&#34;:[&#34;纯原生 Android Java 打造，安装包仅 69 KB，兼容 Android 7.0 至 Android 15&#34;,&#34;对接系统 DownloadManager，下载软件自动进入通知栏进度并保存至系统「下载」&#34;,&#34;内置 AndroidBridge，工具箱本地生成的 PDF/图片通过 MediaStore 直接存进手机&#34;,&#34;支持多图选择器上传、系统级日夜主题联动与物理返回键防误触双击退出&#34;]},&#34;sierraclash&#34;:{&#34;id&#34;:&#34;sierraclash&#34;,&#34;tag&#34;:&#34;老 Mac 必备&#34;,&#34;name&#34;:&#34;SierraClash&#34;,&#34;subtitle&#34;:&#34;macOS 10.12+ 原生轻量 Clash 客户端&#34;,&#34;description&#34;:&#34;零第三方依赖、纯原生 Cocoa 打造。内置 2995 条中国 IPv4 分流库与完整策略组解析，支持 12 线程并发真延迟测速与纯菜单栏静默运行。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.2.0&#34;,&#34;size&#34;:&#34;985 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierraclash.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 75% 22%, rgba(79, 195, 255, 0.55), transparent 55%), linear-gradient(155deg, #163b7a 0%, #0a1b3d 55%, #071022 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraClash-1.2.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;575297bb54593c1fb8e870d3484724124fb5cd2c21ba7e90b23512be71e3a42b&#34;,&#34;whatsNew&#34;:&#34;v1.2.0 新增完整 proxy-groups 策略组解析、2995 条内置中国 IPv4 GEOIP 库、12 线程并发 204 真延迟测速、6 标签页详细控制台与 Yosemite 风格图标。&#34;,&#34;features&#34;:[&#34;支持 Shadowsocks (AEAD 硬件加速) / Trojan / SOCKS5 / HTTP 协议&#34;,&#34;内置中国 IPv4 段表与常用国内域名表，规则模式国内直连零外部依赖&#34;,&#34;12 线程并发测速 + 按地区折叠的零卡顿菜单栏节点切换&#34;,&#34;纯菜单栏静默模式，内置 10.12 证书兼容选项与实时路由诊断&#34;]},&#34;retinaswitch&#34;:{&#34;id&#34;:&#34;retinaswitch&#34;,&#34;tag&#34;:&#34;屏幕减负&#34;,&#34;name&#34;:&#34;RetinaSwitch&#34;,&#34;subtitle&#34;:&#34;老款 Retina Mac 1x / 2x 分辨率切换器&#34;,&#34;description&#34;:&#34;专为老款 Intel Retina MacBook Pro 设计的轻量菜单栏工具，一键切回 2:1 经典 1x 非 Retina 效果或按单个 App 关闭 HiDPI，显著降低发热与掉帧。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;756 KB&#34;,&#34;platform&#34;:&#34;macOS 10.12+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;显示与系统&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/retinaswitch.png&#34;,&#34;accent&#34;:&#34;#ff9f5a&#34;,&#34;heroBg&#34;:&#34;radial-gradient(circle at 72% 24%, rgba(255, 168, 108, 0.52), transparent 52%), linear-gradient(155deg, #334e86 0%, #26254a 52%, #131624 100%)&#34;,&#34;url&#34;:&#34;/downloads/RetinaSwitch-1.0.0-macOS-10.12.zip&#34;,&#34;sha256&#34;:&#34;755f8e5bb5c9f358e08a2a12d384fe6de56b7cb193f13dded98c87985946b465&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发，支持一键切换 1280×800 精确 2:1 非 Retina 模式、单应用低分辨率开关、开机静默自启，并配备 Yosemite 原生显示器风格图标。&#34;,&#34;features&#34;:[&#34;一键切换 2012 MacBook Pro 经典 2:1 整数倍 1x 模式，清晰不糊&#34;,&#34;支持枚举系统隐藏 LoDPI 模式，并可一键恢复系统默认 HiDPI&#34;,&#34;支持为单个指定 App 写入低分辨率运行标记，互不干扰&#34;,&#34;原生 Objective-C 编写，体积仅数十 KB，常驻内存与 CPU 近乎为零&#34;]},&#34;sierrasend&#34;:{&#34;id&#34;:&#34;sierrasend&#34;,&#34;tag&#34;:&#34;局域网快传&#34;,&#34;name&#34;:&#34;SierraSend&#34;,&#34;subtitle&#34;:&#34;原生 LocalSend v2.2 互通快传客户端&#34;,&#34;description&#34;:&#34;专为 macOS 10.13+ 打造的纯原生 Cocoa 局域网快传工具。完整实现 LocalSend v2.2 协议与自签 TLS 1.2 HTTPS 加密，无需 iCloud 即可与 iPhone、Android、Windows 和新版 Mac 互传文件与剪贴板。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;801 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;网络与效率&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierrasend.png&#34;,&#34;accent&#34;:&#34;#10b981&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #0d5c4c 0%, #093232 55%, #07191d 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraSend-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;1d9349ffc08cc757cea8d94dd26c6c7f983c7d654ec5d064fc0dc1ba9a69ec7b&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：完整互通官方 LocalSend v2.2（UDP 组播发现 + 自签 TLS 1.2 加密传输 + SHA-256 校验 + 拖拽文件夹发送 + 剪贴板文本秒传），配 Catalina 立体纸飞机图标。&#34;,&#34;features&#34;:[&#34;100% 互通 iPhone / Android / Windows / 新版 Mac 官方 LocalSend v2&#34;,&#34;支持自签 TLS 1.2 HTTPS 加密、SHA-256 逐字节校验与防路径穿越&#34;,&#34;支持拖拽文件/文件夹批量发送、一键发送剪贴板文本与快速保存模式&#34;,&#34;纯原生 Cocoa 编写，体积不足 1 MB，附带局域网手动 IP 与网段扫描&#34;]},&#34;sierratube&#34;:{&#34;id&#34;:&#34;sierratube&#34;,&#34;tag&#34;:&#34;硬解视频&#34;,&#34;name&#34;:&#34;SierraTube&#34;,&#34;subtitle&#34;:&#34;原生 AppKit + VideoToolbox 硬解 YouTube&#34;,&#34;description&#34;:&#34;告别老 Mac 浏览器看油管 90°C 烫机与高内存占用！采用纯原生 AppKit + AVPlayerView，直接调用 Intel 核显 VideoToolbox H.264 硬件解码播放，无广告且支持本地订阅频道。&#34;,&#34;developer&#34;:&#34;CheHaoxuan&#34;,&#34;version&#34;:&#34;1.0.0&#34;,&#34;size&#34;:&#34;992 KB&#34;,&#34;platform&#34;:&#34;macOS 10.13+&#34;,&#34;arch&#34;:&#34;Intel x86_64&#34;,&#34;category&#34;:&#34;影音与娱乐&#34;,&#34;price&#34;:&#34;免费&#34;,&#34;image&#34;:&#34;/icons/sierratube.png&#34;,&#34;accent&#34;:&#34;#0a84ff&#34;,&#34;heroBg&#34;:&#34;linear-gradient(155deg, #2b3556 0%, #1b2238 55%, #111422 100%)&#34;,&#34;url&#34;:&#34;/downloads/SierraTube-1.0.0-macOS-10.13.zip&#34;,&#34;sha256&#34;:&#34;549cde247f365976f84988cd9f021579b332b2797ad8eee46a4f7b129082d9cd&#34;,&#34;whatsNew&#34;:&#34;v1.0.0 首发：原生 AppKit 毛玻璃侧边栏 + AVPlayerView 硬解播放器 + InnerTube/yt-dlp/Invidious 三层解析引擎 + 频道 RSS 本地订阅与 SierraClash 代理设置。&#34;,&#34;features&#34;:[&#34;原生 AVPlayerView + VideoToolbox H.264 硬解，看 1080P 低占用不烫机&#34;,&#34;支持搜索、直接粘贴油管链接播放、清晰度与 0.75x~2.0x 倍速切换&#34;,&#34;免登录本地频道 RSS 订阅、收藏夹与观看历史持久化&#34;,&#34;内置 HTTP 代理（适配 SierraClash 7890）、Cookie 与 yt-dlp/Invidious 三层解析&#34;]}}</div>
 </div>
 
     </main>
@@ -471,7 +604,7 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=20261214j"></script>
+    <script src="/js/main.js?v=20261214k"></script>
     
     <script src="/js/appstore.js?v=20261214f"></script>
     
