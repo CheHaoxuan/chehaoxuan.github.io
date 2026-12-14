@@ -23,12 +23,13 @@
 })();
 </script>
 <link rel="preconnect" href="https://s4.zstatic.net" />
+<link rel="preconnect" href="https://twikoo.chechehx.cn" crossorigin />
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
 <script defer src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
-<link rel="stylesheet" href="/css/apple.css?v=20261214f" />
+<link rel="stylesheet" href="/css/apple.css?v=20261214g" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -454,15 +455,21 @@
     
 <script defer src="/js/lib/twikoo.min.js?v=2.0.20"></script>
 <script>
-window.addEventListener("load", function () {
-    if (!window.twikoo || !document.getElementById("tcomment")) return;
-    window.twikoo.init({
-        envId: "https://twikoo.chechehx.cn",
-        el: "#tcomment",
-        path: location.pathname,
-        lang: "zh-CN",
-    });
-});
+(function () {
+    var mounted = false;
+    function initTwikoo() {
+        if (mounted || !window.twikoo || !document.getElementById("tcomment")) return;
+        mounted = true;
+        window.twikoo.init({
+            envId: "https://twikoo.chechehx.cn",
+            el: "#tcomment",
+            path: location.pathname,
+            lang: "zh-CN",
+        });
+    }
+    document.addEventListener("DOMContentLoaded", initTwikoo);
+    window.addEventListener("load", initTwikoo);
+})();
 </script>
 
 
