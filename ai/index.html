@@ -29,11 +29,11 @@
 
 <link rel="stylesheet" href="/css/apple.css?v=20261214m" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=20261214q" />
+<link rel="stylesheet" href="/css/appstore.css?v=20261214r" />
 
 
 
-<link rel="stylesheet" href="/css/ai.css?v=20261214q" />
+<link rel="stylesheet" href="/css/ai.css?v=20261214s" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -130,7 +130,7 @@
 <div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
 
     <main id="ap-main">
-        <div id="ai-shell" class="as-shell ai-shell" data-theme="light">
+        <div id="ai-shell" class="as-shell ai-shell">
     <aside class="as-sidebar ai-sidebar" id="ai-sidebar" aria-label="AI 会话导航">
         <div class="ai-side-top">
             <button id="ai-new-btn" class="ai-new-btn" type="button">
@@ -201,9 +201,9 @@
         <div id="ai-messages" class="ai-messages" role="log" aria-live="polite"></div>
         <div class="ai-composer-wrap">
             <div class="ai-composer">
-                <textarea id="ai-input" class="ai-input" rows="1" placeholder="向 Che AI 提问（Enter 发送，Shift+Enter 换行）..."></textarea>
+                <textarea id="ai-input" class="ai-input" rows="1" placeholder="输入问题（Enter 发送，Shift+Enter 换行）..."></textarea>
                 <div class="ai-composer-actions">
-                    <span id="ai-status-hint" class="ai-status-hint">免费通道由 Cloudflare Workers AI 驱动 · 对话仅存于本地浏览器</span>
+                    <span id="ai-status-hint" class="ai-status-hint">记录仅保存在本地浏览器</span>
                     <button id="ai-stop-btn" class="ai-stop-btn" type="button" hidden>停止</button>
                     <button id="ai-send-btn" class="ai-send-btn" type="button" aria-label="发送消息">
                         <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.2V4.8M5.8 9L10 4.8 14.2 9"/></svg>
@@ -215,51 +215,81 @@
 
     <div id="ai-side-backdrop" class="ai-side-backdrop" hidden></div>
 
+    <div id="ai-toast" class="ai-toast" role="status" aria-live="polite" hidden></div>
+
     <div id="ai-settings-modal" class="as-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ai-set-title">
         <div class="as-modal-sheet ai-set-sheet">
             <button id="ai-set-close" class="as-modal-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
             <div class="ai-set-body">
-                <h2 id="ai-set-title">模型与 API 设置</h2>
-                <p class="ai-set-sub">默认免费通道无需配置即可直接使用；也可以填写你自己的免费 API Key，仅保存在当前浏览器本地，不上传存储。</p>
-                <div class="ai-set-field">
-                    <label for="ai-sys-prompt">系统提示词（人设）</label>
-                    <textarea id="ai-sys-prompt" rows="3" placeholder="留空则跟随当前快捷角色"></textarea>
+                <h2 id="ai-set-title">设置</h2>
+                <div class="ai-seg" role="tablist">
+                    <button type="button" class="ai-seg-btn active" data-set-tab="api">连接与 API</button>
+                    <button type="button" class="ai-seg-btn" data-set-tab="pref">对话偏好</button>
                 </div>
-                <div class="ai-set-field">
-                    <label for="ai-temp">创造性 Temperature：<strong id="ai-temp-val">0.7</strong></label>
-                    <input id="ai-temp" type="range" min="0" max="1.2" step="0.1" value="0.7" />
+
+                <div id="ai-tab-api" class="ai-set-pane">
+                    <div class="ai-mode-grid">
+                        <button type="button" class="ai-mode-card active" id="ai-mode-free" data-conn-mode="free">
+                            <div class="ai-mode-top"><strong>站内免费通道</strong><span id="ai-mode-free-tag" class="ai-chip">需口令</span></div>
+                            <span id="ai-mode-free-sub">免填 Key，支持 5 款内置模型</span>
+                        </button>
+                        <button type="button" class="ai-mode-card" id="ai-mode-byok" data-conn-mode="byok">
+                            <div class="ai-mode-top"><strong>自带 API Key</strong><span class="ai-chip">不限次</span></div>
+                            <span>仅存本机，支持主流免费接口</span>
+                        </button>
+                    </div>
+                    <div id="ai-free-panel" class="ai-sub-panel">
+                        <div class="ai-free-row">
+                            <span id="ai-free-status-txt">当前需要口令解锁站内免费通道</span>
+                            <button type="button" class="ai-btn-ghost" id="ai-open-auth-from-set">管理口令</button>
+                        </div>
+                    </div>
+                    <div id="ai-byok-fields" class="ai-byok-fields" hidden>
+                        <div class="ai-set-field">
+                            <label>快捷选择平台（自动填地址与模型）</label>
+                            <div class="ai-prov-grid" id="ai-prov-grid">
+                                <button type="button" class="ai-prov-btn" data-prov="zhipu">智谱免费</button>
+                                <button type="button" class="ai-prov-btn" data-prov="siliconflow">硅基流动</button>
+                                <button type="button" class="ai-prov-btn" data-prov="deepseek">DeepSeek</button>
+                                <button type="button" class="ai-prov-btn" data-prov="gemini">Gemini</button>
+                                <button type="button" class="ai-prov-btn" data-prov="groq">Groq</button>
+                                <button type="button" class="ai-prov-btn" data-prov="openrouter">OpenRouter</button>
+                            </div>
+                        </div>
+                        <div class="ai-set-field">
+                            <label for="ai-byok-key">API Key</label>
+                            <div class="ai-pwd-wrap">
+                                <input id="ai-byok-key" type="password" autocomplete="off" placeholder="粘贴你的 sk-... 密钥" />
+                                <button type="button" class="ai-eye-btn" id="ai-key-eye" aria-label="显示或隐藏 Key"><i class="fa-regular fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <details class="ai-adv-box">
+                            <summary>接口地址与模型名（点上方平台已自动填好）</summary>
+                            <div class="ai-adv-inner">
+                                <div class="ai-set-field"><label for="ai-byok-base">API Base URL</label><input id="ai-byok-base" type="url" placeholder="https://open.bigmodel.cn/api/paas/v4" /></div>
+                                <div class="ai-set-field"><label for="ai-byok-model">模型名称</label><input id="ai-byok-model" type="text" placeholder="glm-4-flash" /></div>
+                            </div>
+                        </details>
+                    </div>
                 </div>
-                <div class="ai-set-divider"></div>
-                <label class="ai-switch-row">
-                    <input id="ai-byok-enable" type="checkbox" />
-                    <span><strong>启用自带 API Key（BYOK 模式）</strong> · 突破每日免费条数限制</span>
-                </label>
-                <div id="ai-byok-fields" class="ai-byok-fields" hidden>
+
+                <div id="ai-tab-pref" class="ai-set-pane" hidden>
                     <div class="ai-set-field">
-                        <label for="ai-byok-preset">快速填入官方接口</label>
-                        <select id="ai-byok-preset">
-                            <option value="">选择预设渠道...</option>
-                            <option value="zhipu">智谱 BigModel（GLM-4-Flash 永久免费）</option>
-                            <option value="siliconflow">硅基流动 SiliconFlow（免费开源模型）</option>
-                            <option value="deepseek">DeepSeek 官方（deepseek-chat）</option>
-                            <option value="gemini">Google Gemini（Free Tier 免梯中转）</option>
-                            <option value="groq">Groq（Llama 极速免费层）</option>
-                            <option value="openrouter">OpenRouter（:free 模型池）</option>
-                        </select>
+                        <label>回复风格（Temperature：<strong id="ai-temp-val">0.7</strong>）</label>
+                        <div class="ai-temp-pills">
+                            <button type="button" class="ai-temp-pill" data-temp="0.2">严谨 0.2</button>
+                            <button type="button" class="ai-temp-pill" data-temp="0.7">均衡 0.7</button>
+                            <button type="button" class="ai-temp-pill" data-temp="1.0">发散 1.0</button>
+                        </div>
+                        <input id="ai-temp" type="range" min="0" max="1.2" step="0.1" value="0.7" />
                     </div>
                     <div class="ai-set-field">
-                        <label for="ai-byok-base">API Base URL（OpenAI 兼容）</label>
-                        <input id="ai-byok-base" type="url" placeholder="https://open.bigmodel.cn/api/paas/v4" />
-                    </div>
-                    <div class="ai-set-field">
-                        <label for="ai-byok-model">模型名称</label>
-                        <input id="ai-byok-model" type="text" placeholder="glm-4-flash" />
-                    </div>
-                    <div class="ai-set-field">
-                        <label for="ai-byok-key">API Key（仅存于本机 localStorage）</label>
-                        <input id="ai-byok-key" type="password" autocomplete="off" placeholder="sk-..." />
+                        <label for="ai-sys-prompt">自定义系统提示词</label>
+                        <textarea id="ai-sys-prompt" rows="3" placeholder="留空则自动跟随左侧选中的快捷角色"></textarea>
                     </div>
                 </div>
+
+                <div id="ai-set-msg" class="ai-feedback" hidden></div>
                 <div class="ai-set-foot">
                     <button id="ai-set-reset" class="ai-btn-ghost" type="button">恢复默认</button>
                     <button id="ai-set-save" class="ai-btn-primary" type="button">保存设置</button>
@@ -272,8 +302,8 @@
         <div class="as-modal-sheet ai-set-sheet ai-auth-sheet">
             <button id="ai-auth-close" class="as-modal-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
             <div class="ai-set-body">
-                <h2 id="ai-auth-title">口令解锁免费通道</h2>
-                <p id="ai-auth-desc" class="ai-set-sub">站内免费 AI 通道开启了访问口令与安全审查保护，防止额度被脚本滥用。</p>
+                <h2 id="ai-auth-title">口令解锁</h2>
+                <p id="ai-auth-desc" class="ai-set-sub">输入口令即可使用站内免费模型，也可在设置里填自己的 Key。</p>
                 <div class="ai-quota-box" id="ai-quota-box">
                     <div class="ai-q-item">
                         <div class="ai-q-head"><span>个人今日剩余</span><strong id="ai-q-me">-- / 60</strong></div>
@@ -285,6 +315,13 @@
                     </div>
                     <div class="ai-q-note">每日北京时间 00:00 自动重置 · 触发全站上限将自动熔断保护</div>
                 </div>
+                <div id="ai-auth-status-view" hidden>
+                    <div class="ai-feedback ok" style="margin-bottom:14px;">✓ 当前设备已通过口令验证（30 天免登）</div>
+                    <div class="ai-set-foot">
+                        <button id="ai-auth-logout" class="ai-btn-ghost" type="button">退出当前设备</button>
+                        <button id="ai-auth-switch" class="ai-btn-primary" type="button">修改访问口令</button>
+                    </div>
+                </div>
                 <form id="ai-auth-form">
                     <div id="ai-auth-old-wrap" class="ai-set-field" hidden>
                         <label for="ai-auth-old">当前口令</label>
@@ -294,10 +331,9 @@
                         <label id="ai-auth-lbl" for="ai-auth-input">访问口令</label>
                         <input id="ai-auth-input" type="password" autocomplete="off" placeholder="请输入 4~64 位访问口令" required />
                     </div>
-                    <div id="ai-auth-err" class="ai-auth-err"></div>
+                    <div id="ai-auth-feedback" class="ai-feedback" hidden></div>
                     <div class="ai-set-foot">
-                        <button id="ai-auth-switch" class="ai-btn-ghost" type="button" hidden>修改口令</button>
-                        <button id="ai-auth-logout" class="ai-btn-ghost" type="button" hidden>退出解锁</button>
+                        <button id="ai-auth-back" class="ai-btn-ghost" type="button" hidden>返回</button>
                         <button id="ai-auth-submit" class="ai-btn-primary" type="submit">解锁使用</button>
                     </div>
                 </form>
@@ -312,11 +348,11 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=20261214p"></script>
+    <script src="/js/main.js?v=20261214r"></script>
     
     
     
-    <script src="/js/ai.js?v=20261214q"></script>
+    <script src="/js/ai.js?v=20261214s"></script>
     
     
     
