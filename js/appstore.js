@@ -78,9 +78,11 @@
     }
 
     var modal = document.getElementById("as-product-modal");
+    var closeTimer = null;
     function openDetail(id) {
         var item = catalog[id];
         if (!item || !modal) return;
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
         document.getElementById("as-modal-hero").style.background = item.heroBg || "linear-gradient(145deg, #1b2a44, #0e1726)";
         document.getElementById("as-modal-icon").src = item.image || "";
         document.getElementById("as-modal-icon").alt = item.name || "";
@@ -111,18 +113,19 @@
             var li = document.createElement("li"); li.textContent = ft; ul.appendChild(li);
         });
         modal.hidden = false;
-        requestAnimationFrame(function () {
-            requestAnimationFrame(function () { modal.classList.add("open"); });
-        });
+        modal.offsetHeight;
+        modal.classList.add("open");
         document.body.style.overflow = "hidden";
     }
     function closeDetail() {
         if (!modal || modal.hidden) return;
         modal.classList.remove("open");
         document.body.style.overflow = "";
-        setTimeout(function () {
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+            closeTimer = null;
             if (!modal.classList.contains("open")) modal.hidden = true;
-        }, 260);
+        }, 250);
     }
 
     shell.addEventListener("click", function (e) {

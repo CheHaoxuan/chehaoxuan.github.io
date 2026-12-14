@@ -1,14 +1,14 @@
-const CACHE_NAME = "che-terminal-pwa-v8";
+const CACHE_NAME = "che-terminal-pwa-v10";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
     "/categories/",
     "/software/",
     "/about/",
-    "/css/apple.css?v=20261214d",
-    "/css/appstore.css?v=20261214d",
-    "/js/main.js?v=20261214d",
-    "/js/appstore.js?v=20261214d",
+    "/css/apple.css?v=20261214f",
+    "/css/appstore.css?v=20261214f",
+    "/js/main.js?v=20261214f",
+    "/js/appstore.js?v=20261214f",
 ];
 
 self.addEventListener("install", (event) => {
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
-    if (url.pathname.startsWith("/downloads/")) return;
+    if (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/media/")) return;
 
     // 页面导航：直连网络，绝不拦截 301 重定向，也不会把其他路径错兜底成首页
     if (req.mode === "navigate" || req.destination === "document") {

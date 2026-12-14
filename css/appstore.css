@@ -272,18 +272,25 @@
 .as-modal-backdrop {
     align-items: center; background: rgba(0, 0, 0, 0); bottom: 0; display: flex;
     justify-content: center; left: 0; padding: 20px; pointer-events: none;
-    position: fixed; right: 0; top: var(--ap-nav-h, 44px); transition: background-color 0.2s ease; z-index: 1200;
+    position: fixed; right: 0; top: var(--ap-nav-h, 44px);
+    transition: background-color 0.24s ease; z-index: 1200;
 }
-.as-modal-backdrop.open { background: rgba(0, 0, 0, 0.54); pointer-events: auto; }
+.as-modal-backdrop.open { background: rgba(0, 0, 0, 0.56); pointer-events: auto; }
 .as-modal-backdrop[hidden] { display: none; }
 .as-modal-sheet {
     background: var(--as-page-bg); border: 1px solid var(--as-divider); border-radius: 20px;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42); max-height: calc(100vh - 84px); max-width: 660px;
-    overflow-y: auto; position: relative; transform: scale(0.96) translate3d(0, 12px, 0);
-    transition: transform 0.26s var(--as-ease); width: 100%;
+    opacity: 0; overflow-y: auto; position: relative;
+    transform: scale(0.92) translate3d(0, 20px, 0);
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s ease;
+    width: 100%; will-change: transform, opacity;
 }
 #app-store-shell[data-theme="light"] .as-modal-sheet { background: #ffffff; }
-.as-modal-backdrop.open .as-modal-sheet { transform: scale(1) translate3d(0, 0, 0); }
+.as-modal-backdrop.open .as-modal-sheet {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
 .as-modal-close {
     align-items: center; background: rgba(44, 44, 46, 0.86); border: none; border-radius: 999px;
     color: #fff; cursor: pointer; display: inline-flex; font-size: 14px; height: 30px;

@@ -96,25 +96,31 @@
         }
     });
 
-    /* Apple GPU Scroll-Reveal (IntersectionObserver + fallback) */
+    /* Apple GPU Scroll-Reveal (handles tall articles cleanly) */
     var reveals = document.querySelectorAll(".ap-reveal");
+    function showReveal(el) {
+        var delay = Number(el.getAttribute("data-delay") || 0);
+        if (delay > 0) {
+            el.style.transitionDelay = delay + "ms";
+            setTimeout(function () { el.style.transitionDelay = ""; }, delay + 660);
+        }
+        el.classList.add("in");
+    }
     if ("IntersectionObserver" in window && reveals.length) {
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
-                var el = entry.target;
-                var delay = Number(el.getAttribute("data-delay") || 0);
-                if (delay > 0) {
-                    el.style.transitionDelay = delay + "ms";
-                    setTimeout(function () { el.style.transitionDelay = ""; }, delay + 660);
-                }
-                el.classList.add("in");
-                io.unobserve(el);
+                showReveal(entry.target);
+                io.unobserve(entry.target);
             });
-        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-        reveals.forEach(function (el) { io.observe(el); });
+        }, { threshold: 0.01, rootMargin: "0px 0px -8px 0px" });
+        reveals.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) showReveal(el);
+            else io.observe(el);
+        });
     } else {
-        reveals.forEach(function (el) { el.classList.add("in"); });
+        reveals.forEach(showReveal);
     }
 
     /* Article Image Lightbox & Code Highlight */
@@ -220,6 +226,54 @@
         window.addEventListener("scroll", updateRead, { passive: true });
         updateRead();
     }
+
+    /* Hero Ambient Video Auto-Pause Out of View & Manual Toggle */
+    var heroVideo = document.getElementById("ap-hero-video");
+    var heroVideoBtn = document.getElementById("ap-hero-video-toggle");
+    if (heroVideo) {
+        var heroPausedByUser = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function syncHeroIcon(paused) {
+            if (heroVideoBtn) heroVideoBtn.innerHTML = paused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+        }
+        if (heroPausedByUser) { heroVideo.pause(); syncHeroIcon(true); }
+        if (heroVideoBtn) {
+            heroVideoBtn.addEventListener("click", function () {
+                heroPausedByUser = !heroVideo.paused;
+                if (heroPausedByUser) { heroVideo.pause(); syncHeroIcon(true); }
+                else { var p = heroVideo.play(); if (p && p.catch) p.catch(function () {}); syncHeroIcon(false); }
+            });
+        }
+        if ("IntersectionObserver" in window) {
+            var vio = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (heroPausedByUser) return;
+                    if (entry.isIntersecting) { var p = heroVideo.play(); if (p && p.catch) p.catch(function () {}); }
+                    else { heroVideo.pause(); }
+                });
+            }, { threshold: 0.05 });
+            vio.observe(heroVideo);
+        }
+    }
+
+    /* Lightweight Private Visitor Beacon (IP / Geo / Device -> Cloudflare D1) */
+    (function () {
+        var host = location.hostname || "";
+        if (!host || host === "localhost" || host === "127.0.0.1") return;
+        var payload = JSON.stringify({
+            path: location.pathname || "/",
+            title: (document.title || "").slice(0, 120),
+            referer: (document.referrer || "").slice(0, 300),
+            screen: (window.screen ? window.screen.width + "x" + window.screen.height : "")
+        });
+        try {
+            fetch("https://stats.chechehx.cn/api/hit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: payload,
+                keepalive: true
+            }).catch(function () {});
+        } catch (e) {}
+    })();
 
     window.addEventListener("load", function () {
         if (window.hljs && typeof window.hljs.highlightAll === "function") window.hljs.highlightAll();

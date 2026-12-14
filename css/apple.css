@@ -940,3 +940,67 @@ img { max-width: 100%; }
     .ap-article-page { padding: 28px 22px 48px; }
     .ap-post-nav { grid-template-columns: 1fr; }
 }
+
+/* ================= Hero Ambient Video Stage ================= */
+.ap-hero-media {
+    background: #0d1321 url("/media/hero-poster.jpg") center / cover no-repeat;
+    min-height: 460px;
+    overflow: hidden;
+    padding: 88px 22px 76px;
+    position: relative;
+}
+.ap-hero-video {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+}
+.ap-hero-scrim {
+    background: linear-gradient(180deg, rgba(10, 14, 24, 0.36) 0%, rgba(10, 14, 24, 0.52) 68%, rgba(10, 14, 24, 0.72) 100%);
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+}
+.ap-hero-media .ap-hero-inner { position: relative; z-index: 2; }
+.ap-hero-media .ap-avatar-ring {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.ap-hero-media .ap-hero-title { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.36); }
+.ap-hero-media .ap-hero-sub { color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.32); }
+.ap-hero-media .ap-hero-desc { color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32); }
+.ap-hero-media .ap-btn-outline {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.52);
+    color: #ffffff;
+}
+.ap-hero-media .ap-btn-outline:hover { background: #ffffff; border-color: #ffffff; color: #1d1d1f; }
+.ap-hero-ctrl {
+    align-items: center;
+    background: rgba(15, 18, 26, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    bottom: 18px;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 12px;
+    height: 34px;
+    justify-content: center;
+    position: absolute;
+    right: 20px;
+    transition: background-color 0.2s ease, transform 0.2s var(--ap-ease);
+    width: 34px;
+    z-index: 3;
+}
+.ap-hero-ctrl:hover { background: rgba(15, 18, 26, 0.72); transform: scale(1.06); }
+@media (max-width: 768px) {
+    .ap-hero-media { min-height: 390px; padding: 60px 18px 54px; }
+    .ap-hero-ctrl { bottom: 12px; right: 14px; }
+}
