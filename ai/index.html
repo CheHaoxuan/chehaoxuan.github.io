@@ -3,7 +3,7 @@
 <html lang="zh" data-theme="light">
 <head>
     <meta charset="utf-8" />
-    <title>Che AI 助手 | Che&#39;s Terminal</title>
+    <title>ChengGe AI | Che&#39;s Terminal</title>
     <meta name="author" content="CheHaoxuan" />
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -28,13 +28,13 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD15.5" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD15.8" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD15.5" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD15.8" />
 
 
 
-<link rel="stylesheet" href="/css/ai.css?v=V.26UD15.5" />
+<link rel="stylesheet" href="/css/ai.css?v=V.26UD15.8" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -57,7 +57,7 @@
             
             <li><a href="/tools/" class="">工具箱</a></li>
             
-            <li><a href="/ai/" class="active">AI 助手</a></li>
+            <li><a href="/ai/" class="active">ChengGe AI</a></li>
             
             <li><a href="/about/" class="">关于本站</a></li>
             
@@ -93,7 +93,7 @@
                 
                 <li><a href="/tools/">工具箱</a></li>
                 
-                <li><a href="/ai/">AI 助手</a></li>
+                <li><a href="/ai/">ChengGe AI</a></li>
                 
                 <li><a href="/about/">关于本站</a></li>
                 
@@ -180,11 +180,7 @@
                 <button id="ai-side-toggle" class="ai-icon-pill ai-mobile-only" type="button" aria-label="展开会话列表">
                     <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 5.2A2.2 2.2 0 0 1 6.4 3h7.2a2.2 2.2 0 0 1 2.2 2.2v6.4a2.2 2.2 0 0 1-2.2 2.2H8.4L4.8 16.8v-3H4.4a.2.2 0 0 1-.2-.2z"/></svg>
                 </button>
-                <div class="ai-model-wrap">
-                    <select id="ai-model-select" class="ai-model-select" aria-label="选择 AI 模型">
-                        <option value="auto">智能自动路由 · 自动 · 推荐</option>
-                    </select>
-                </div>
+                <span class="ai-brand-title">ChengGe AI</span>
                 <span id="ai-byok-badge" class="ai-byok-badge" hidden>自带 Key</span>
             </div>
             <div class="ai-topbar-right">
@@ -210,9 +206,37 @@
                         <button id="ai-img-btn" class="ai-img-btn" type="button" title="上传图片或文档（PDF / Word / PPT / Excel / 文本 / 截图）" aria-label="上传图片或文档">
                             <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 8.6l-5.9 5.9a3.2 3.2 0 0 1-4.5-4.5l6.6-6.6a2.1 2.1 0 1 1 3 3L7.5 13a1 1 0 0 1-1.5-1.4l5.6-5.6"/></svg>
                         </button>
-                        <span id="ai-status-hint" class="ai-status-hint">支持图片 / PDF / Word / PPT / 文本 · 记录仅存本地</span>
+                        <span id="ai-status-hint" class="ai-status-hint">支持图片、PDF、Word 等文档，记录仅存本地</span>
                     </div>
                     <div class="ai-composer-right">
+                        <div class="ai-picker" id="ai-mode-picker">
+                            <button id="ai-mode-btn" class="ai-mode-pill" type="button" aria-haspopup="true" aria-expanded="false" title="切换模式或模型">
+                                <span id="ai-mode-label">自动</span>
+                                <i class="fa-solid fa-chevron-down ai-mode-caret"></i>
+                            </button>
+                            <div id="ai-mode-menu" class="ai-mode-menu" hidden role="menu">
+                                <div id="ai-pane-modes" class="ai-menu-pane">
+                                    <div id="ai-mode-list"></div>
+                                    <div class="ai-menu-sep"></div>
+                                    <button type="button" class="ai-menu-subbtn" data-open-pane="think">
+                                        <span>思考等级</span>
+                                        <span class="ai-menu-val"><em id="ai-think-val">高</em><i class="fa-solid fa-chevron-right"></i></span>
+                                    </button>
+                                    <button type="button" class="ai-menu-subbtn" data-open-pane="models">
+                                        <span>指定具体模型</span>
+                                        <span class="ai-menu-val"><em id="ai-model-count"></em><i class="fa-solid fa-chevron-right"></i></span>
+                                    </button>
+                                </div>
+                                <div id="ai-pane-think" class="ai-menu-pane" hidden>
+                                    <button type="button" class="ai-menu-back" data-open-pane="modes"><i class="fa-solid fa-chevron-left"></i><span>思考等级</span></button>
+                                    <div id="ai-think-list"></div>
+                                </div>
+                                <div id="ai-pane-models" class="ai-menu-pane" hidden>
+                                    <button type="button" class="ai-menu-back" data-open-pane="modes"><i class="fa-solid fa-chevron-left"></i><span>指定具体模型</span></button>
+                                    <div id="ai-manual-list" class="ai-manual-list"></div>
+                                </div>
+                            </div>
+                        </div>
                         <button id="ai-stop-btn" class="ai-stop-btn" type="button" hidden>停止</button>
                         <button id="ai-send-btn" class="ai-send-btn" type="button" aria-label="发送消息">
                             <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.2V4.8M5.8 9L10 4.8 14.2 9"/></svg>
@@ -329,7 +353,7 @@
                         <div class="ai-q-head"><span>扩展旗舰 Token 池余量</span><strong id="ai-q-pool">-- / 600 万</strong></div>
                         <div class="ai-q-bar"><span id="ai-q-pool-bar" style="width:100%"></span></div>
                     </div>
-                    <div class="ai-q-note" id="ai-q-tok-note">今日全站消耗 -- tokens · 每日 00:00 重置次卡配额</div>
+                    <div class="ai-q-note" id="ai-q-tok-note">今日全站消耗 -- tokens，每日 00:00 重置次卡配额</div>
                 </div>
                 <div id="ai-auth-status-view" hidden>
                     <div class="ai-feedback ok" style="margin-bottom:14px;">✓ 当前设备已通过口令验证（30 天免登）</div>
@@ -365,12 +389,12 @@
         <img id="ap-preview-img" src="" alt="" />
     </div>
     
-    <script src="/js/main.js?v=V.26UD15.5"></script>
+    <script src="/js/main.js?v=V.26UD15.8"></script>
     
     
     
-    <script src="/js/ai-docs.js?v=V.26UD15.5"></script>
-    <script src="/js/ai.js?v=V.26UD15.5"></script>
+    <script src="/js/ai-docs.js?v=V.26UD15.8"></script>
+    <script src="/js/ai.js?v=V.26UD15.8"></script>
     
     
     
