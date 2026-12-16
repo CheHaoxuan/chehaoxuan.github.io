@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <style>
+    .cursor { animation: che-cursor-blink 1.06s steps(1, end) infinite; }
+    @keyframes che-cursor-blink {
+      0%, 54% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+  </style>
+  <rect width="512" height="512" rx="114" fill="#0071E3"/>
+  <path d="M 84 99
+  C 72 84, 56 79, 40 81
+  C 16 85, 4 108, 6 138
+  C 8 168, 22 188, 50 188
+  C 66 188, 79 182, 88 171
+  C 89 169, 89 167, 88 165
+  L 79 149
+  C 78 147, 76 147, 74 149
+  C 68 156, 60 160, 51 160
+  C 37 160, 32 149, 32 135
+  C 32 120, 39 109, 52 109
+  C 61 109, 68 113, 74 120
+  C 75 122, 78 122, 79 120
+  L 86 105
+  C 87 103, 86 101, 84 99
+  Z" fill="#FFFFFF" fill-rule="evenodd" transform="translate(56,36) rotate(-5,50,130) scale(1.94)"/>
+  <path d="M 3 10 L 16 7 C 17 7, 18 8, 18 9 L 21 41 C 21 42, 20 43, 19 43 L 7 45 C 6 45, 5 44, 5 43 L 2 12 C 2 11, 2 10, 3 10 Z
+  M 24 6 L 37 5 C 38 5, 39 6, 39 7 L 41 39 C 41 40, 40 41, 39 41 L 27 42 C 26 42, 25 41, 25 40 L 23 8 C 23 7, 23 6, 24 6 Z" fill="#FFFFFF" fill-rule="evenodd" transform="translate(292,116) rotate(10,20,25) scale(1.92)"/>
+  <path class="cursor" d="M 6 160
+  L 86 156
+  C 89 156, 91 158, 91 161
+  L 90 183
+  C 90 186, 88 188, 85 188
+  L 6 190
+  C 3 190, 1 188, 1 185
+  L 3 163
+  C 3 161, 4 160, 6 160
+  Z" fill="#FFFFFF" fill-rule="evenodd" transform="translate(262,36) rotate(-2,46,174) scale(1.92)"/>
+</svg>
