@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.30" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.30" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.33" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.33" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.30" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.33" />
     <script>
 (function () {
     try {
@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.30" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.33" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.30" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.33" />
 
 
-<link rel="stylesheet" href="/css/resources.css?v=V.26UD19.30" />
+<link rel="stylesheet" href="/css/resources.css?v=V.26UD19.33" />
 
 
 
@@ -311,21 +311,70 @@
             </div>
             <div class="bk-reader-actions">
                 <span class="bk-reader-progress" id="bk-reader-progress">0%</span>
-                <button id="bk-reader-panel-btn" class="bk-reader-btn" type="button" aria-label="批注、书签与目录" title="批注 / 书签 / 目录" aria-pressed="false"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button id="bk-reader-panel-btn" class="bk-reader-btn" type="button" aria-label="缩略图、批注、书签与目录" title="缩略图 / 批注 / 书签 / 目录" aria-pressed="false"><i class="fa-solid fa-table-cells-large"></i></button>
                 <button id="bk-reader-bookmark-btn" class="bk-reader-btn" type="button" aria-label="书签当前页" title="书签当前页" aria-pressed="false"><i class="fa-regular fa-bookmark"></i></button>
-                <button id="bk-reader-fullscreen-btn" class="bk-reader-btn bk-only-desktop" type="button" aria-label="全屏阅读" title="全屏阅读"><i class="fa-solid fa-expand"></i></button>
                 <button id="bk-reader-download" class="bk-reader-btn" type="button" aria-label="下载 PDF" title="下载 PDF"><i class="fa-solid fa-arrow-down"></i></button>
                 <button id="bk-reader-close" class="bk-reader-btn" type="button" aria-label="关闭阅读器" title="关闭"><i class="fa-solid fa-xmark"></i></button>
             </div>
         </header>
-        <div class="bk-reader-stage" id="bk-reader-stage">
-            <div class="bk-annotate-tip" id="bk-annotate-tip" hidden><i class="fa-solid fa-location-dot"></i><span>点击页面任意位置放置批注</span><button id="bk-annotate-cancel" type="button">取消</button></div>
-            <div class="bk-reader-loading" id="bk-reader-loading"><span class="bk-reader-spinner"></span><span id="bk-reader-loading-text">正在打开 PDF…</span></div>
-            <div class="bk-canvas-wrap" id="bk-reader-wrap" hidden>
-                <canvas id="bk-reader-canvas" class="bk-reader-canvas"></canvas>
-                <div class="bk-reader-pins" id="bk-reader-pins"></div>
+        <div class="bk-drawbar" id="bk-drawbar" role="toolbar" aria-label="阅读与批注工具">
+            <button type="button" class="bk-tool-btn is-active" data-bk-tool="pointer" aria-label="鼠标 / 浏览" title="鼠标 / 浏览"><i class="fa-solid fa-arrow-pointer"></i></button>
+            <button type="button" class="bk-tool-btn" data-bk-tool="pen" aria-label="画笔" title="画笔"><i class="fa-solid fa-pen"></i></button>
+            <button type="button" class="bk-tool-btn" data-bk-tool="highlighter" aria-label="荧光笔" title="荧光笔"><i class="fa-solid fa-highlighter"></i></button>
+            <button type="button" class="bk-tool-btn" data-bk-tool="eraser" aria-label="橡皮擦" title="橡皮擦（划过笔画擦除）"><i class="fa-solid fa-eraser"></i></button>
+            <button type="button" class="bk-tool-btn" data-bk-tool="note" aria-label="文字便签" title="文字便签批注"><i class="fa-solid fa-note-sticky"></i></button>
+            <span class="bk-drawbar-sep"></span>
+            <div class="bk-draw-colors" id="bk-draw-colors" role="group" aria-label="画笔颜色">
+                <button type="button" class="bk-color-dot is-active" data-draw-color="#1d1d1f" style="--dc:#1d1d1f" aria-label="黑色"></button>
+                <button type="button" class="bk-color-dot" data-draw-color="#0a84ff" style="--dc:#0a84ff" aria-label="蓝色"></button>
+                <button type="button" class="bk-color-dot" data-draw-color="#ff3b30" style="--dc:#ff3b30" aria-label="红色"></button>
+                <button type="button" class="bk-color-dot" data-draw-color="#30d158" style="--dc:#30d158" aria-label="绿色"></button>
+                <button type="button" class="bk-color-dot" data-draw-color="#ff9f0a" style="--dc:#ff9f0a" aria-label="橙色"></button>
+                <button type="button" class="bk-color-dot" data-draw-color="#bf5af2" style="--dc:#bf5af2" aria-label="紫色"></button>
+                <button type="button" class="bk-color-dot" data-draw-color="#ffd60a" style="--dc:#ffd60a" aria-label="黄色"></button>
             </div>
-            <iframe id="bk-reader-frame" class="bk-reader-frame" hidden title="PDF 阅读器"></iframe>
+            <span class="bk-drawbar-sep"></span>
+            <div class="bk-draw-widths" id="bk-draw-widths" role="group" aria-label="笔画粗细">
+                <button type="button" class="bk-width-dot" data-draw-width="0" aria-label="细" title="细"><span style="width:4px;height:4px"></span></button>
+                <button type="button" class="bk-width-dot is-active" data-draw-width="1" aria-label="中" title="中"><span style="width:8px;height:8px"></span></button>
+                <button type="button" class="bk-width-dot" data-draw-width="2" aria-label="粗" title="粗"><span style="width:13px;height:13px"></span></button>
+            </div>
+            <span class="bk-drawbar-sep"></span>
+            <button type="button" class="bk-tool-btn" id="bk-undo-btn" aria-label="撤销" title="撤销" disabled><i class="fa-solid fa-rotate-left"></i></button>
+            <button type="button" class="bk-tool-btn" id="bk-redo-btn" aria-label="重做" title="重做" disabled><i class="fa-solid fa-rotate-right"></i></button>
+            <button type="button" class="bk-tool-btn" id="bk-clear-btn" aria-label="清空本页笔迹" title="清空本页笔迹" disabled><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+        <div class="bk-reader-body">
+            <aside class="bk-reader-panel" id="bk-reader-panel" hidden aria-label="阅读工具">
+                <div class="bk-panel-head">
+                    <div class="bk-panel-tabs" role="tablist">
+                        <button class="bk-panel-tab active" type="button" data-bk-ptab="thumbs" role="tab" aria-selected="true">缩略图</button>
+                        <button class="bk-panel-tab" type="button" data-bk-ptab="notes" role="tab" aria-selected="false">批注</button>
+                        <button class="bk-panel-tab" type="button" data-bk-ptab="bookmarks" role="tab" aria-selected="false">书签</button>
+                        <button class="bk-panel-tab" type="button" data-bk-ptab="outline" role="tab" aria-selected="false">目录</button>
+                    </div>
+                    <button id="bk-panel-close" class="bk-panel-close" type="button" aria-label="关闭面板"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="bk-panel-body" id="bk-panel-body"></div>
+            </aside>
+            <div class="bk-reader-stage" id="bk-reader-stage">
+                <div class="bk-annotate-tip" id="bk-annotate-tip" hidden><i class="fa-solid fa-location-dot"></i><span>点击页面任意位置放置文字便签</span><button id="bk-annotate-cancel" type="button">取消</button></div>
+                <div class="bk-reader-loading" id="bk-reader-loading"><span class="bk-reader-spinner"></span><span id="bk-reader-loading-text">正在打开 PDF…</span></div>
+                <div class="bk-canvas-wrap" id="bk-reader-wrap" hidden>
+                    <canvas id="bk-reader-canvas" class="bk-reader-canvas"></canvas>
+                    <canvas id="bk-draw-canvas" class="bk-draw-canvas" aria-hidden="true"></canvas>
+                    <div class="bk-reader-pins" id="bk-reader-pins"></div>
+                </div>
+                <div class="bk-reader-error" id="bk-reader-error" hidden>
+                    <div class="bk-reader-error-icon"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+                    <h3>PDF 加载失败</h3>
+                    <p id="bk-reader-error-text">请检查网络后重试。</p>
+                    <div class="bk-reader-error-actions">
+                        <button id="bk-reader-retry" class="bk-btn bk-btn-pri" type="button"><i class="fa-solid fa-rotate-right"></i> 重新加载</button>
+                        <button id="bk-reader-download2" class="bk-btn" type="button"><i class="fa-solid fa-arrow-down"></i> 下载 PDF</button>
+                    </div>
+                </div>
+            </div>
         </div>
         <footer class="bk-reader-foot" id="bk-reader-foot" hidden>
             <button id="bk-reader-prev" class="bk-reader-pagebtn" type="button" aria-label="上一页"><i class="fa-solid fa-chevron-left"></i></button>
@@ -338,20 +387,9 @@
             <div class="bk-reader-track"><div class="bk-reader-fill" id="bk-reader-fill"></div></div>
             <button id="bk-reader-next" class="bk-reader-pagebtn" type="button" aria-label="下一页"><i class="fa-solid fa-chevron-right"></i></button>
         </footer>
-        <aside class="bk-reader-panel" id="bk-reader-panel" hidden aria-label="阅读工具">
-            <div class="bk-panel-head">
-                <div class="bk-panel-tabs" role="tablist">
-                    <button class="bk-panel-tab active" type="button" data-bk-ptab="notes" role="tab" aria-selected="true">批注</button>
-                    <button class="bk-panel-tab" type="button" data-bk-ptab="bookmarks" role="tab" aria-selected="false">书签</button>
-                    <button class="bk-panel-tab" type="button" data-bk-ptab="outline" role="tab" aria-selected="false">目录</button>
-                </div>
-                <button id="bk-panel-close" class="bk-panel-close" type="button" aria-label="关闭面板"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="bk-panel-body" id="bk-panel-body"></div>
-        </aside>
         <div class="bk-note-editor" id="bk-note-editor" hidden>
             <div class="bk-note-card" role="dialog" aria-modal="true" aria-labelledby="bk-note-title">
-                <h3 id="bk-note-title">添加批注</h3>
+                <h3 id="bk-note-title">添加文字便签</h3>
                 <p class="bk-note-page" id="bk-note-page"></p>
                 <div class="bk-note-colors" id="bk-note-colors">
                     <button type="button" class="bk-note-color is-active" data-note-color="#ffd60a" style="--nc:#ffd60a" aria-label="黄色"></button>
@@ -365,7 +403,7 @@
                     <button type="button" class="bk-btn" id="bk-note-delete" hidden>删除</button>
                     <span style="flex:1"></span>
                     <button type="button" class="bk-btn" id="bk-note-cancel">取消</button>
-                    <button type="button" class="bk-btn bk-btn-pri" id="bk-note-save">保存批注</button>
+                    <button type="button" class="bk-btn bk-btn-pri" id="bk-note-save">保存便签</button>
                 </div>
             </div>
         </div>
@@ -379,14 +417,14 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.30"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.30" defer></script>
+    <script src="/js/main.js?v=V.26UD19.33"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.33" defer></script>
     
     
     
     
     
-    <script src="/js/resources.js?v=V.26UD19.30"></script>
+    <script src="/js/resources.js?v=V.26UD19.33"></script>
     
     
     
