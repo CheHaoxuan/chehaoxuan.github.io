@@ -3,6 +3,7 @@
     var ov = document.getElementById("st-ov");
     if (!ov) return;
     var ovBody = document.getElementById("st-ov-body");
+    var scrim = document.getElementById("st-ov-scrim");
     var ovTopbar = document.getElementById("st-ov-topbar");
     var backBtn = document.getElementById("st-ov-back");
     var topTitle = document.getElementById("st-ov-top-title");
@@ -19,6 +20,7 @@
     var closeAnim = null;
     var closeFade = null;
     var closing = false;
+    var navPending = false;
 
     function prefersReduced() {
         try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
@@ -87,6 +89,20 @@
         return STORY_BASE + encodeURIComponent(id) + "/";
     }
 
+    function showScrim() {
+        if (!scrim) return;
+        scrim.hidden = false;
+        scrim.classList.remove("open");
+        void scrim.offsetWidth;
+        scrim.classList.add("open");
+    }
+
+    function hideScrim() {
+        if (!scrim) return;
+        scrim.classList.remove("open");
+        scrim.hidden = true;
+    }
+
     function openStory(id, trigger, push) {
         if (!id) return;
         var tpl = document.querySelector('template[data-story-template="' + id + '"]');
@@ -110,6 +126,9 @@
         ov.scrollTop = 0;
         if (ovTopbar) ovTopbar.classList.remove("is-scrolled");
         panelRect = rectOf(ov);
+        var panelRadius = 24;
+        try { panelRadius = parseFloat(getComputedStyle(ov).borderTopLeftRadius) || 24; } catch (e) {}
+        showScrim();
 
         if (push !== false && window.history && history.pushState) {
             var url = storyUrl(id, triggerEl);
@@ -129,7 +148,7 @@
             ov.classList.add("is-transform-anim");
             var anim = ov.animate([
                 { transform: startT.transform, opacity: 0.42, borderRadius: openRect.radius + "px", boxShadow: "0 24px 76px rgba(0, 0, 0, 0.42)" },
-                { transform: "translate(0px, 0px) scale(1, 1)", opacity: 1, borderRadius: "0px", boxShadow: "0 0 0 rgba(0, 0, 0, 0)" }
+                { transform: "translate(0px, 0px) scale(1, 1)", opacity: 1, borderRadius: panelRadius + "px", boxShadow: "0 30px 90px rgba(0, 0, 0, 0.42)" }
             ], { duration: 880, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "both" });
             openAnim = anim;
             anim.onfinish = function () {
@@ -147,21 +166,28 @@
     function closeStory() {
         if (ov.hidden || closing) return;
         closing = true;
-        cancelOpen();
 
         var startTransform = "";
         var startOpacity = "1";
+        var startRadius = 24;
+        var startShadow = "";
         try {
-            var curT = getComputedStyle(ov).transform;
+            var startCs = getComputedStyle(ov);
+            var curT = startCs.transform;
             if (curT && curT !== "none") startTransform = curT;
-            var curO = getComputedStyle(ov).opacity;
+            var curO = startCs.opacity;
             if (curO) startOpacity = curO;
+            var curR = parseFloat(startCs.borderTopLeftRadius);
+            if (curR) startRadius = curR;
+            if (startCs.boxShadow && startCs.boxShadow !== "none") startShadow = startCs.boxShadow;
         } catch (e) {}
+        cancelOpen();
         if (closeAnim) { var oldA = closeAnim; closeAnim = null; try { oldA.cancel(); } catch (e) {} }
         if (closeFade) { var oldF = closeFade; closeFade = null; try { oldF.cancel(); } catch (e) {} }
         clearOvStyles();
 
         ov.classList.remove("open");
+        if (scrim) scrim.classList.remove("open");
         setBg(false);
         document.body.style.overflow = "";
 
@@ -172,6 +198,7 @@
             if (!closing) return;
             closing = false;
             ov.hidden = true;
+            if (scrim) { scrim.classList.remove("open"); scrim.hidden = true; }
             ovBody.innerHTML = "";
             currentId = "";
             triggerEl = null;
@@ -184,12 +211,12 @@
         if (ov.animate && !prefersReduced() && endRect && panel.width > 0 && panel.height > 0) {
             var endT = rectToTransform(endRect, panel);
             var moveFrames = [
-                { transform: startTransform || "translate(0px, 0px) scale(1, 1)", borderRadius: "0px", boxShadow: "0 0 0 rgba(0, 0, 0, 0)" },
+                { transform: startTransform || "translate(0px, 0px) scale(1, 1)", borderRadius: startRadius + "px", boxShadow: startShadow || "0 30px 90px rgba(0, 0, 0, 0.42)" },
                 { transform: endT.transform, borderRadius: endRect.radius + "px", boxShadow: "0 24px 76px rgba(0, 0, 0, 0.42)" }
             ];
             var fadeFrames = [
                 { opacity: parseFloat(startOpacity) || 1, offset: 0 },
-                { opacity: parseFloat(startOpacity) || 1, offset: 0.55 },
+                { opacity: parseFloat(startOpacity) || 1, offset: 0.72 },
                 { opacity: 0, offset: 1 }
             ];
             ov.classList.add("is-transform-anim");
@@ -223,24 +250,35 @@
         openStory(card.getAttribute("data-story-id"), card, true);
     });
 
+    function requestClose() {
+        if (ov.hidden || closing || navPending) return;
+        if (window.history && history.state && history.state.stStory) {
+            navPending = true;
+            setTimeout(function () { navPending = false; }, 700);
+            history.back();
+        } else {
+            closeStory();
+        }
+    }
+
     if (backBtn) {
-        backBtn.addEventListener("click", function () {
-            if (window.history && history.state && history.state.stStory) {
-                history.back();
-            } else {
-                closeStory();
-            }
+        backBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            requestClose();
         });
+    }
+    if (scrim) {
+        scrim.addEventListener("click", function () { requestClose(); });
     }
 
     document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape" || ov.hidden) return;
+        if (e.key !== "Escape" || e.repeat || ov.hidden) return;
         e.preventDefault();
-        if (window.history && history.state && history.state.stStory) history.back();
-        else closeStory();
+        requestClose();
     });
 
     window.addEventListener("popstate", function (e) {
+        navPending = false;
         var st = e.state && e.state.stStory;
         if (st) {
             if (ov.hidden || closing || currentId !== st) openStory(st, null, false);
