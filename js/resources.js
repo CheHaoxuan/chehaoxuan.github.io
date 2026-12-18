@@ -80,6 +80,16 @@
         if (typeof b.total !== "number" || b.total < 0) b.total = 0;
         if (typeof b.progress !== "number" || b.progress < 0 || b.progress > 1) b.progress = 0;
         if (typeof b.updatedAt !== "number") b.updatedAt = 0;
+        if (!Array.isArray(b.bookmarks)) b.bookmarks = [];
+        b.bookmarks = Array.from(new Set(b.bookmarks.map(function (n) { return Math.round(Number(n)); }).filter(function (n) { return Number.isFinite(n) && n > 0; }))).sort(function (x, y) { return x - y; });
+        if (!Array.isArray(b.annotations)) b.annotations = [];
+        b.annotations = b.annotations.filter(function (a) { return a && a.id && Number.isFinite(Number(a.page)) && typeof a.text === "string"; }).map(function (a) {
+            var page = Math.max(1, Math.round(Number(a.page) || 1));
+            var x = Number(a.x), y = Number(a.y);
+            if (!Number.isFinite(x)) x = 0.5;
+            if (!Number.isFinite(y)) y = 0.5;
+            return { id: String(a.id), page: page, x: Math.max(0.015, Math.min(0.985, x)), y: Math.max(0.015, Math.min(0.985, y)), color: /^#[0-9a-f]{3,8}$/i.test(String(a.color || "")) ? String(a.color) : "#ffd60a", text: String(a.text), createdAt: Number(a.createdAt) || Date.now() };
+        });
         return b;
     }
 
@@ -282,7 +292,7 @@
                 var bookIcon = '<div class="bk-empty-icon"><svg class="bk-empty-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5A1.5 1.5 0 0 1 5 3h4.2A1.8 1.8 0 0 1 11 4.8V16a1.6 1.6 0 0 0-1.6-1.4H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M16.5 4.5A1.5 1.5 0 0 0 15 3h-4.2A1.8 1.8 0 0 0 9 4.8V16a1.6 1.6 0 0 1 1.6-1.4H15a1.5 1.5 0 0 0 1.5-1.5z"/></svg></div>';
                 if (booksStatus === "loading") empty.innerHTML = bookIcon + '<p>正在加载书库…</p>';
                 else if (booksStatus === "error") empty.innerHTML = '<div class="bk-empty-icon"><i class="fa-solid fa-triangle-exclamation" style="font-size:26px"></i></div><p>书库暂时无法加载，请稍后重试</p><button class="bk-retry" type="button" data-bk-retry>重新加载</button>';
-                else empty.innerHTML = bookIcon + '<p>书库正在整理中，站长上传 PDF 书籍后会显示在这里。</p>';
+                else empty.innerHTML = bookIcon + '<p>书库正在整理中，来投稿第一本书吧。</p><a class="bk-retry" href="/submit-book/">投稿书籍</a>';
             }
         }
     }
@@ -353,6 +363,8 @@
         if (book.size) chips.push('<span class="bk-chip">' + esc(book.size) + '</span>');
         if (st.total) chips.push('<span class="bk-chip">' + st.total + ' 页</span>');
         if (book.createdAt) chips.push('<span class="bk-chip">' + esc(fmtDate(book.createdAt)) + '</span>');
+        if (st.annotations.length) chips.push('<span class="bk-chip">批注 ' + st.annotations.length + '</span>');
+        if (st.bookmarks.length) chips.push('<span class="bk-chip">书签 ' + st.bookmarks.length + '</span>');
         (book.tags || []).slice(0, 4).forEach(function (t) { chips.push('<span class="bk-chip">' + esc(t) + '</span>'); });
         var wantOn = st.want && !st.finished;
         var readLabel = pct > 0 && !st.finished ? "继续阅读" : (st.finished ? "重新阅读" : "开始阅读");
@@ -415,11 +427,22 @@
 
     /* ---------- PDF reader ---------- */
     var reader = $("bk-reader"), readerScrim = $("bk-reader-scrim"), readerStage = $("bk-reader-stage");
+    var readerWrap = $("bk-reader-wrap"), readerPins = $("bk-reader-pins");
     var readerCanvas = $("bk-reader-canvas"), readerFrame = $("bk-reader-frame"), readerLoading = $("bk-reader-loading"), readerLoadingText = $("bk-reader-loading-text");
     var readerFoot = $("bk-reader-foot"), readerPrev = $("bk-reader-prev"), readerNext = $("bk-reader-next");
     var readerPageInput = $("bk-reader-page"), readerTotal = $("bk-reader-total"), readerFill = $("bk-reader-fill"), readerProgress = $("bk-reader-progress");
+    var readerPanelBtn = $("bk-reader-panel-btn"), readerBookmarkBtn = $("bk-reader-bookmark-btn"), readerFullBtn = $("bk-reader-fullscreen-btn");
+    var readerPanel = $("bk-reader-panel"), readerPanelBody = $("bk-panel-body");
+    var annotateTip = $("bk-annotate-tip"), annotateCancel = $("bk-annotate-cancel");
+    var noteEditor = $("bk-note-editor"), noteText = $("bk-note-text"), noteTitle = $("bk-note-title"), notePageText = $("bk-note-page"), noteSave = $("bk-note-save"), noteCancel = $("bk-note-cancel"), noteDelete = $("bk-note-delete"), noteColors = $("bk-note-colors");
+    var zoomOutBtn = $("bk-zoom-out"), zoomFitBtn = $("bk-zoom-fit"), zoomInBtn = $("bk-zoom-in");
+    var ZOOM_STEP = 0.15, ZOOM_MIN = 0.5, ZOOM_MAX = 2.5;
     var pdfjsPromise = null;
-    var readerState = { open: false, book: null, doc: null, page: 1, total: 0, mode: "", token: 0, renderToken: 0, timer: null, ticks: 0 };
+    var readerState = {
+        open: false, book: null, doc: null, page: 1, total: 0, mode: "", token: 0, renderToken: 0, timer: null, ticks: 0,
+        zoom: 1, outline: null, outlineLoaded: false, panelOpen: false, panelTab: "notes", annotating: false,
+        editingNoteId: "", pendingPos: null, noteColor: "#ffd60a", activeNoteId: ""
+    };
 
     function loadPdfJs() {
         if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -451,6 +474,7 @@
         if (readerNext) readerNext.disabled = rs.page >= rs.total;
         if (readerFill) readerFill.style.width = pct + "%";
         if (readerProgress) readerProgress.textContent = pct + "%";
+        updateBookmarkBtn();
     }
     function startReaderTimer() {
         stopReaderTimer();
@@ -475,12 +499,22 @@
         var st = getBookState(book.id);
         rs.page = Math.max(1, Number(st.page) || 1);
         rs.total = Math.max(0, Number(st.total) || 0);
+        rs.zoom = 1; rs.outline = null; rs.outlineLoaded = false; rs.annotating = false; rs.editingNoteId = ""; rs.pendingPos = null; rs.activeNoteId = ""; rs.noteColor = "#ffd60a";
+        setPanelOpen(false);
+        closeNoteEditor(true);
+        if (annotateTip) annotateTip.hidden = true;
+        if (readerStage) readerStage.classList.remove("is-annotating");
         if ($("bk-reader-title")) $("bk-reader-title").textContent = book.title;
         if ($("bk-reader-sub")) $("bk-reader-sub").textContent = (book.author || "佚名") + " · PDF";
         if (readerProgress) readerProgress.textContent = rs.total ? Math.round(rs.page / rs.total * 100) + "%" : (st.finished ? "已读完" : "PDF");
         if (readerFrame) { readerFrame.hidden = true; readerFrame.src = "about:blank"; }
-        if (readerCanvas) readerCanvas.hidden = true;
+        if (readerWrap) readerWrap.hidden = true;
+        if (readerPins) readerPins.innerHTML = "";
         if (readerFoot) readerFoot.hidden = true;
+        if (readerPanelBtn) { readerPanelBtn.disabled = false; }
+        if (readerBookmarkBtn) { readerBookmarkBtn.disabled = false; }
+        updateZoomUI();
+        updateBookmarkBtn();
         readerLoadingShow("正在打开 PDF…");
         reader.hidden = false; readerScrim.hidden = false;
         document.body.style.overflow = "hidden";
@@ -500,6 +534,7 @@
             rs.doc = doc; rs.total = doc.numPages; rs.mode = "pdfjs";
             rs.page = Math.max(1, Math.min(rs.total, Number(st.page) || 1));
             if (readerFoot) readerFoot.hidden = false;
+            loadOutline(doc, token);
             renderReaderPage();
         }).catch(function () {
             if (token !== rs.token || !rs.open) return;
@@ -510,9 +545,12 @@
     function fallbackFrameReader(subText) {
         var rs = readerState; if (!rs.open || !rs.book) return;
         rs.mode = "frame"; rs.doc = null; rs.total = 0; rs.renderToken++;
+        setAnnotating(false);
         if (readerLoading) readerLoading.hidden = true;
-        if (readerCanvas) readerCanvas.hidden = true;
+        if (readerWrap) readerWrap.hidden = true;
         if (readerFoot) readerFoot.hidden = true;
+        if (readerPanelBtn) readerPanelBtn.disabled = true;
+        if (readerBookmarkBtn) readerBookmarkBtn.disabled = true;
         if (readerFrame) { readerFrame.hidden = false; readerFrame.src = rs.book.url; }
         if ($("bk-reader-sub")) $("bk-reader-sub").textContent = (rs.book.author || "佚名") + " · " + (subText || "PDF");
         if (readerProgress) readerProgress.textContent = "PDF";
@@ -533,20 +571,27 @@
             var pad = window.innerWidth <= 900 ? 22 : 46;
             var availW = Math.max(140, stageW - pad);
             var availH = Math.max(140, stageH - pad);
-            var scale = Math.min(availW / base.width, availH / base.height);
-            scale = Math.max(0.15, Math.min(scale, 3));
+            var fitScale = Math.min(availW / base.width, availH / base.height);
+            fitScale = Math.max(0.15, Math.min(fitScale, 3));
+            rs.fitScale = fitScale;
+            var scale = Math.max(0.1, Math.min(fitScale * (rs.zoom || 1), 5));
             var dpr = Math.min(window.devicePixelRatio || 1, 2);
             var viewport = page.getViewport({ scale: scale * dpr });
             var canvas = readerCanvas, ctx = canvas.getContext("2d");
             canvas.width = Math.max(1, Math.floor(viewport.width));
             canvas.height = Math.max(1, Math.floor(viewport.height));
-            canvas.style.width = Math.max(1, Math.floor(base.width * scale)) + "px";
-            canvas.style.height = Math.max(1, Math.floor(base.height * scale)) + "px";
+            var cssW = Math.max(1, Math.floor(base.width * scale));
+            var cssH = Math.max(1, Math.floor(base.height * scale));
+            canvas.style.width = cssW + "px";
+            canvas.style.height = cssH + "px";
+            if (readerWrap) { readerWrap.style.width = cssW + "px"; readerWrap.style.height = cssH + "px"; }
             return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
                 if (token !== rs.renderToken || !rs.open) return;
-                canvas.hidden = false;
+                if (readerWrap) readerWrap.hidden = false;
                 if (readerLoading) readerLoading.hidden = true;
                 readerStage.scrollTop = 0;
+                readerStage.scrollLeft = 0;
+                renderPins();
                 var st = getBookState(rs.book.id);
                 st.page = pageNum;
                 st.total = rs.total;
@@ -555,6 +600,7 @@
                 if (pageNum >= rs.total) { st.finished = true; st.want = false; st.progress = 1; }
                 saveState();
                 updateReaderUI();
+                updateZoomUI();
             });
         }).catch(function () {
             if (token !== rs.renderToken || !rs.open) return;
@@ -576,15 +622,286 @@
         stopReaderTimer();
         saveState();
         readerState.timer = null; readerState.ticks = 0;
+        setAnnotating(false);
+        closeNoteEditor(true);
+        setPanelOpen(false);
+        try { if (document.fullscreenElement === reader && document.exitFullscreen) document.exitFullscreen().catch(function () {}); } catch (e) {}
         try { if (rs.doc && rs.doc.destroy) rs.doc.destroy(); } catch (e) {}
-        rs.doc = null; rs.book = null; rs.mode = ""; rs.total = 0; rs.page = 1;
+        rs.doc = null; rs.book = null; rs.mode = ""; rs.total = 0; rs.page = 1; rs.outline = null; rs.outlineLoaded = false; rs.zoom = 1;
         if (reader) reader.hidden = true;
         if (readerScrim) readerScrim.hidden = true;
         if (readerFrame) { readerFrame.src = "about:blank"; readerFrame.hidden = true; }
-        if (readerCanvas) readerCanvas.hidden = true;
+        if (readerWrap) readerWrap.hidden = true;
+        if (readerPins) readerPins.innerHTML = "";
         if (readerFoot) readerFoot.hidden = true;
         document.body.style.overflow = "";
         renderAll();
+    }
+
+    /* ---------- Bookmarks, annotations, outline, zoom, fullscreen ---------- */
+    function fmtNoteTime(ts) {
+        var d = new Date(Number(ts) || Date.now());
+        return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    }
+    function currentSt() { return readerState.book ? getBookState(readerState.book.id) : null; }
+    function currentAnnotations() { var st = currentSt(); return st ? st.annotations : []; }
+    function findAnnotation(id) {
+        var list = currentAnnotations();
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+        return null;
+    }
+    function isBookmarked(page) { var st = currentSt(); return !!st && st.bookmarks.indexOf(page) !== -1; }
+    function updateBookmarkBtn() {
+        if (!readerBookmarkBtn) return;
+        var on = readerState.open && readerState.mode === "pdfjs" && isBookmarked(readerState.page);
+        readerBookmarkBtn.classList.toggle("is-on", on);
+        readerBookmarkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        readerBookmarkBtn.setAttribute("title", on ? "移除当前页书签" : "书签当前页");
+        readerBookmarkBtn.innerHTML = '<i class="' + (on ? "fa-solid" : "fa-regular") + ' fa-bookmark"></i>';
+    }
+    function toggleBookmark(page) {
+        var rs = readerState;
+        if (!rs.open || rs.mode !== "pdfjs" || !rs.total) return;
+        page = Math.max(1, Math.min(rs.total, Math.round(Number(page) || rs.page)));
+        var st = currentSt(); if (!st) return;
+        var i = st.bookmarks.indexOf(page);
+        if (i === -1) { st.bookmarks.push(page); st.bookmarks.sort(function (a, b) { return a - b; }); }
+        else st.bookmarks.splice(i, 1);
+        st.updatedAt = Date.now();
+        saveState();
+        updateBookmarkBtn();
+        if (rs.panelOpen && rs.panelTab === "bookmarks") renderPanel();
+    }
+    function removeBookmark(page) {
+        var rs = readerState, st = currentSt(); if (!st) return;
+        var i = st.bookmarks.indexOf(page);
+        if (i !== -1) { st.bookmarks.splice(i, 1); st.updatedAt = Date.now(); saveState(); updateBookmarkBtn(); }
+        if (rs.panelOpen && rs.panelTab === "bookmarks") renderPanel();
+    }
+    function updateZoomUI() {
+        if (zoomFitBtn) zoomFitBtn.textContent = Math.round((readerState.zoom || 1) * 100) + "%";
+        if (zoomOutBtn) zoomOutBtn.disabled = (readerState.zoom || 1) <= ZOOM_MIN + 0.001;
+        if (zoomInBtn) zoomInBtn.disabled = (readerState.zoom || 1) >= ZOOM_MAX - 0.001;
+    }
+    function setZoom(z) {
+        readerState.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(z * 100) / 100));
+        updateZoomUI();
+        if (readerState.open && readerState.mode === "pdfjs") renderReaderPage();
+    }
+    function renderPins() {
+        if (!readerPins) return;
+        var rs = readerState;
+        if (!rs.open || rs.mode !== "pdfjs") { readerPins.innerHTML = ""; return; }
+        var list = currentAnnotations().filter(function (a) { return a.page === rs.page; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
+        readerPins.innerHTML = list.map(function (a, i) {
+            return '<button type="button" class="bk-pin' + (a.id === rs.activeNoteId ? " is-focus" : "") + '" data-note-id="' + esc(a.id) + '" style="left:' + (a.x * 100).toFixed(2) + '%;top:' + (a.y * 100).toFixed(2) + '%;--pin:' + esc(a.color) + ';" aria-label="批注 ' + (i + 1) + '：' + esc(a.text.slice(0, 30)) + '">' + (i + 1) + '</button>';
+        }).join("");
+    }
+    function setAnnotating(on) {
+        var rs = readerState;
+        if (on && (rs.mode !== "pdfjs" || !rs.open)) on = false;
+        rs.annotating = !!on;
+        if (readerStage) readerStage.classList.toggle("is-annotating", rs.annotating);
+        if (annotateTip) annotateTip.hidden = !rs.annotating;
+        if (rs.panelOpen && rs.panelTab === "notes") renderPanel();
+    }
+    function setNoteColor(color) {
+        readerState.noteColor = color;
+        if (noteColors) Array.prototype.forEach.call(noteColors.querySelectorAll("[data-note-color]"), function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-note-color") === color);
+        });
+    }
+    function openNoteEditor(noteId, pos) {
+        var rs = readerState; if (!rs.open) return;
+        rs.editingNoteId = noteId || "";
+        if (noteId) {
+            var a = findAnnotation(noteId); if (!a) return;
+            rs.pendingPos = { page: a.page, x: a.x, y: a.y };
+            if (noteTitle) noteTitle.textContent = "编辑批注";
+            if (notePageText) notePageText.textContent = "第 " + a.page + " 页 · " + fmtNoteTime(a.createdAt);
+            if (noteText) noteText.value = a.text;
+            setNoteColor(a.color);
+            if (noteDelete) noteDelete.hidden = false;
+            rs.activeNoteId = a.id;
+            renderPins();
+        } else {
+            if (!pos) return;
+            rs.pendingPos = pos;
+            if (noteTitle) noteTitle.textContent = "添加批注";
+            if (notePageText) notePageText.textContent = "第 " + pos.page + " 页";
+            if (noteText) noteText.value = "";
+            setNoteColor(rs.noteColor || "#ffd60a");
+            if (noteDelete) noteDelete.hidden = true;
+        }
+        if (annotateTip) annotateTip.hidden = true;
+        if (readerStage) readerStage.classList.remove("is-annotating");
+        if (noteEditor) noteEditor.hidden = false;
+        setTimeout(function () { if (noteText && noteEditor && !noteEditor.hidden) { try { noteText.focus({ preventScroll: true }); } catch (e) { noteText.focus(); } } }, 30);
+    }
+    function closeNoteEditor(silent) {
+        if (!noteEditor || noteEditor.hidden) { readerState.editingNoteId = ""; readerState.pendingPos = null; return; }
+        noteEditor.hidden = true;
+        readerState.editingNoteId = ""; readerState.pendingPos = null;
+        if (!silent) { try { noteText.blur(); } catch (e) {} }
+    }
+    function saveNoteFromEditor() {
+        var rs = readerState; if (!rs.pendingPos) return;
+        var text = noteText ? noteText.value.trim() : "";
+        if (!text) {
+            if (noteText) { noteText.focus(); noteText.classList.add("is-error"); setTimeout(function () { noteText.classList.remove("is-error"); }, 900); }
+            return;
+        }
+        var st = currentSt(); if (!st) return;
+        if (rs.editingNoteId) {
+            var a = findAnnotation(rs.editingNoteId);
+            if (a) { a.text = text; a.color = rs.noteColor; }
+        } else {
+            var id = "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            st.annotations.push({ id: id, page: rs.pendingPos.page, x: rs.pendingPos.x, y: rs.pendingPos.y, color: rs.noteColor, text: text, createdAt: Date.now() });
+            rs.activeNoteId = id;
+        }
+        st.updatedAt = Date.now();
+        saveState();
+        closeNoteEditor(true);
+        rs.annotating = false;
+        if (readerStage) readerStage.classList.remove("is-annotating");
+        if (annotateTip) annotateTip.hidden = true;
+        renderPins();
+        if (rs.panelOpen && rs.panelTab === "notes") renderPanel();
+    }
+    function deleteAnnotation(id) {
+        var rs = readerState, st = currentSt(); if (!st) return;
+        var before = st.annotations.length;
+        st.annotations = st.annotations.filter(function (a) { return a.id !== id; });
+        if (st.annotations.length === before) return;
+        st.updatedAt = Date.now();
+        saveState();
+        if (rs.editingNoteId === id) closeNoteEditor(true);
+        if (rs.activeNoteId === id) rs.activeNoteId = "";
+        renderPins();
+        if (rs.panelOpen && rs.panelTab === "notes") renderPanel();
+    }
+    function exportNotes() {
+        var st = currentSt(), book = readerState.book || {};
+        if (!st || !st.annotations.length) return;
+        var lines = ["# 《" + (book.title || "未命名") + "》批注", "作者：" + (book.author || "佚名"), "导出时间：" + new Date().toLocaleString(), ""];
+        st.annotations.slice().sort(function (a, b) { return a.page - b.page || a.createdAt - b.createdAt; }).forEach(function (a, i) {
+            lines.push("## " + (i + 1) + ". 第 " + a.page + " 页 · " + fmtNoteTime(a.createdAt));
+            lines.push("");
+            lines.push(a.text);
+            lines.push("");
+        });
+        var blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = (book.title || "book") + "-批注.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+    function setPanelOpen(open) {
+        var rs = readerState;
+        rs.panelOpen = Boolean(open) && rs.open;
+        if (reader) reader.classList.toggle("panel-open", rs.panelOpen);
+        if (readerPanel) readerPanel.hidden = !rs.panelOpen;
+        if (readerPanelBtn) {
+            readerPanelBtn.classList.toggle("is-on", rs.panelOpen);
+            readerPanelBtn.setAttribute("aria-pressed", rs.panelOpen ? "true" : "false");
+        }
+        if (rs.panelOpen) renderPanel();
+    }
+    function setPanelTab(tab) {
+        readerState.panelTab = tab || "notes";
+        if (readerPanel) Array.prototype.forEach.call(readerPanel.querySelectorAll("[data-bk-ptab]"), function (b) {
+            var on = b.getAttribute("data-bk-ptab") === readerState.panelTab;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderPanel();
+    }
+    function renderPanel() {
+        var rs = readerState;
+        if (!rs.panelOpen || !readerPanelBody) return;
+        var st = currentSt();
+        if (!st) { readerPanelBody.innerHTML = '<div class="bk-panel-empty">请先打开一本 PDF 书籍。</div>'; return; }
+        var html = "";
+        if (rs.panelTab === "bookmarks") {
+            var pages = st.bookmarks.slice().sort(function (a, b) { return a - b; });
+            html += '<div class="bk-panel-toolbar"><button class="bk-panel-action" type="button" data-bk-pact="bookmark-toggle">' + (isBookmarked(rs.page) ? "移除第 " + rs.page + " 页书签" : "书签第 " + rs.page + " 页") + '</button></div>';
+            if (!pages.length) html += '<div class="bk-panel-empty">还没有书签。翻到想记住的页面，点击上方按钮即可加入书签。</div>';
+            else html += pages.map(function (page) {
+                return '<div class="bk-bookmark-item"><button class="bk-bookmark-jump" type="button" data-bk-pact="bookmark-go" data-page="' + page + '"><i class="fa-solid fa-bookmark" style="color:var(--bk-blue)"></i><span>第 ' + page + ' 页</span></button><span class="bk-note-item-time">' + (page === rs.page ? "当前页" : "") + '</span><button class="bk-note-item-del" type="button" data-bk-pact="bookmark-del" data-page="' + page + '" aria-label="移除书签" title="移除书签"><i class="fa-solid fa-xmark"></i></button></div>';
+            }).join("");
+        } else if (rs.panelTab === "outline") {
+            if (!rs.outlineLoaded) html = '<div class="bk-panel-empty">正在读取目录…</div>';
+            else if (!rs.outline || !rs.outline.length) html = '<div class="bk-panel-empty">这份 PDF 没有内置目录。</div>';
+            else html = rs.outline.map(function (it) {
+                return '<button class="bk-outline-item" type="button" data-bk-pact="outline-go" data-page="' + it.page + '" style="padding-left:' + (8 + Math.min(it.depth, 4) * 14) + 'px">' + esc(it.title) + (it.page > 0 ? '<span class="bk-outline-page">' + it.page + '</span>' : "") + '</button>';
+            }).join("");
+        } else {
+            var list = st.annotations.slice().sort(function (a, b) { return a.page - b.page || a.createdAt - b.createdAt; });
+            html += '<div class="bk-panel-toolbar"><button class="bk-panel-action" type="button" data-bk-pact="annotate">' + (rs.annotating ? "取消添加批注" : "＋ 添加批注") + '</button>' + (list.length ? '<button class="bk-panel-ghost" type="button" data-bk-pact="export-notes">导出批注</button>' : "") + '</div>';
+            html += '<p class="bk-panel-hint">' + (rs.annotating ? "点击页面任意位置放置批注，点击已有标记可编辑。" : "点击「添加批注」后在页面上点选位置，记录想法、摘录或疑问。") + '</p>';
+            if (!list.length) html += '<div class="bk-panel-empty">这一本书还没有批注。' + (rs.mode === "pdfjs" ? "点击上方「添加批注」开始记录吧。" : "当前为浏览器内置阅读器模式，添加批注需等待 PDF.js 加载成功。") + '</div>';
+            else html += list.map(function (a) {
+                return '<article class="bk-note-item' + (a.id === rs.activeNoteId ? " is-active" : "") + '" data-note-item="' + esc(a.id) + '">' +
+                    '<div class="bk-note-item-head"><span class="bk-note-dot" style="--nc:' + esc(a.color) + ';"></span>' +
+                    '<button class="bk-note-item-page" type="button" data-bk-pact="note-go" data-note-id="' + esc(a.id) + '">第 ' + a.page + ' 页</button>' +
+                    '<span class="bk-note-item-time">' + esc(fmtNoteTime(a.createdAt)) + '</span>' +
+                    '<button class="bk-note-item-del" type="button" data-bk-pact="note-edit" data-note-id="' + esc(a.id) + '" aria-label="编辑批注" title="编辑"><i class="fa-solid fa-pen"></i></button>' +
+                    '<button class="bk-note-item-del" type="button" data-bk-pact="note-del" data-note-id="' + esc(a.id) + '" aria-label="删除批注" title="删除"><i class="fa-regular fa-trash-can"></i></button>' +
+                    '</div><p class="bk-note-item-text">' + esc(a.text) + '</p></article>';
+            }).join("");
+        }
+        readerPanelBody.innerHTML = html;
+    }
+    async function resolveOutlinePage(doc, dest) {
+        try {
+            if (!dest) return 0;
+            if (typeof dest === "string") dest = await doc.getDestination(dest);
+            if (Array.isArray(dest) && dest.length) {
+                var ref = dest[0];
+                if (typeof ref === "number") return ref + 1;
+                try { var idx = await doc.getPageIndex(ref); if (Number.isFinite(idx)) return idx + 1; } catch (e) {}
+            }
+        } catch (e) {}
+        return 0;
+    }
+    async function flattenOutline(doc, items, depth, out) {
+        if (!Array.isArray(items)) return;
+        for (var i = 0; i < items.length && out.length < 300; i++) {
+            var it = items[i]; if (!it) continue;
+            var page = await resolveOutlinePage(doc, it.dest);
+            var title = String(it.title || "未命名").replace(/\s+/g, " ").trim() || "未命名";
+            out.push({ title: title, page: page, depth: depth || 0 });
+            if (Array.isArray(it.items) && it.items.length) await flattenOutline(doc, it.items, (depth || 0) + 1, out);
+        }
+    }
+    function loadOutline(doc, token) {
+        var rs = readerState;
+        rs.outline = []; rs.outlineLoaded = false;
+        if (rs.panelOpen && rs.panelTab === "outline") renderPanel();
+        try {
+            doc.getOutline().then(function (items) {
+                if (token !== rs.token || !rs.open) return;
+                if (!items || !items.length) { rs.outline = []; rs.outlineLoaded = true; if (rs.panelOpen && rs.panelTab === "outline") renderPanel(); return; }
+                var out = [];
+                return flattenOutline(doc, items, 0, out).then(function () {
+                    if (token !== rs.token || !rs.open) return;
+                    rs.outline = out; rs.outlineLoaded = true;
+                    if (rs.panelOpen && rs.panelTab === "outline") renderPanel();
+                });
+            }).catch(function () {
+                if (token !== rs.token || !rs.open) return;
+                rs.outline = []; rs.outlineLoaded = true;
+                if (rs.panelOpen && rs.panelTab === "outline") renderPanel();
+            });
+        } catch (e) { rs.outline = []; rs.outlineLoaded = true; }
+    }
+    function toggleFullscreen() {
+        try {
+            if (document.fullscreenElement) { document.exitFullscreen(); }
+            else if (reader.requestFullscreen) reader.requestFullscreen().catch(function () {});
+        } catch (e) {}
     }
 
     /* ---------- Wiring ---------- */
@@ -657,12 +974,78 @@
         readerPageInput.addEventListener("change", function () { goPage(readerPageInput.value); });
         readerPageInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); goPage(readerPageInput.value); readerPageInput.blur(); } });
     }
+    if (readerPanelBtn) readerPanelBtn.addEventListener("click", function () { setPanelOpen(!readerState.panelOpen); });
+    if (readerBookmarkBtn) readerBookmarkBtn.addEventListener("click", function () { toggleBookmark(readerState.page); });
+    if (readerFullBtn) readerFullBtn.addEventListener("click", toggleFullscreen);
+    if ($("bk-panel-close")) $("bk-panel-close").addEventListener("click", function () { setPanelOpen(false); });
+    if (readerPanel) {
+        Array.prototype.forEach.call(readerPanel.querySelectorAll("[data-bk-ptab]"), function (tab) {
+            tab.addEventListener("click", function () { setPanelTab(tab.getAttribute("data-bk-ptab")); });
+        });
+    }
+    if (readerPanelBody) readerPanelBody.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-bk-pact]"); if (!btn) return;
+        var act = btn.getAttribute("data-bk-pact"), rs = readerState, st = currentSt(); if (!st) return;
+        if (act === "annotate") { if (rs.mode !== "pdfjs") { alert("当前为浏览器内置阅读器模式，暂不支持批注"); return; } setAnnotating(!rs.annotating); return; }
+        if (act === "export-notes") { exportNotes(); return; }
+        if (act === "note-go") { var a = findAnnotation(btn.getAttribute("data-note-id")); if (a) { rs.activeNoteId = a.id; goPage(a.page); renderPins(); renderPanel(); } return; }
+        if (act === "note-edit") { var a2 = findAnnotation(btn.getAttribute("data-note-id")); if (a2) { if (a2.page !== rs.page) goPage(a2.page); openNoteEditor(a2.id); } return; }
+        if (act === "note-del") { if (confirm("删除这条批注吗？")) deleteAnnotation(btn.getAttribute("data-note-id")); return; }
+        if (act === "bookmark-toggle") { toggleBookmark(rs.page); return; }
+        if (act === "bookmark-go") { goPage(Number(btn.getAttribute("data-page"))); if (rs.panelOpen && rs.panelTab === "bookmarks") renderPanel(); return; }
+        if (act === "bookmark-del") { removeBookmark(Number(btn.getAttribute("data-page"))); return; }
+        if (act === "outline-go") { var p = Number(btn.getAttribute("data-page")); if (p > 0) goPage(p); return; }
+    });
+    if (annotateCancel) annotateCancel.addEventListener("click", function () { setAnnotating(false); });
+    if (readerWrap) readerWrap.addEventListener("click", function (e) {
+        var rs = readerState; if (!rs.open || rs.mode !== "pdfjs") return;
+        var pin = e.target.closest ? e.target.closest(".bk-pin") : null;
+        if (pin) { e.stopPropagation(); openNoteEditor(pin.getAttribute("data-note-id")); return; }
+        if (!rs.annotating) return;
+        var r = readerWrap.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+        var x = Math.max(0.015, Math.min(0.985, (e.clientX - r.left) / r.width));
+        var y = Math.max(0.015, Math.min(0.985, (e.clientY - r.top) / r.height));
+        openNoteEditor(null, { page: rs.page, x: x, y: y });
+    });
+    if (noteColors) noteColors.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-note-color]"); if (b) setNoteColor(b.getAttribute("data-note-color"));
+    });
+    if (noteSave) noteSave.addEventListener("click", saveNoteFromEditor);
+    if (noteCancel) noteCancel.addEventListener("click", function () { closeNoteEditor(); });
+    if (noteDelete) noteDelete.addEventListener("click", function () {
+        var id = readerState.editingNoteId; if (id && confirm("删除这条批注吗？")) deleteAnnotation(id);
+    });
+    if (noteEditor) noteEditor.addEventListener("click", function (e) { if (e.target === noteEditor) closeNoteEditor(); });
+    if (noteText) noteText.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeNoteEditor(); }
+        else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveNoteFromEditor(); }
+    });
+    if (zoomOutBtn) zoomOutBtn.addEventListener("click", function () { setZoom(readerState.zoom - ZOOM_STEP); });
+    if (zoomInBtn) zoomInBtn.addEventListener("click", function () { setZoom(readerState.zoom + ZOOM_STEP); });
+    if (zoomFitBtn) zoomFitBtn.addEventListener("click", function () { setZoom(1); });
+    document.addEventListener("fullscreenchange", function () {
+        if (readerFullBtn) readerFullBtn.innerHTML = '<i class="fa-solid ' + (document.fullscreenElement ? "fa-compress" : "fa-expand") + '"></i>';
+        if (readerState.open && readerState.mode === "pdfjs") setTimeout(function () { if (readerState.open) renderReaderPage(); }, 140);
+    });
     document.addEventListener("keydown", function (e) {
         if (readerState.open) {
-            if (e.key === "Escape") { e.preventDefault(); closeReader(); return; }
+            if (noteEditor && !noteEditor.hidden) {
+                if (e.key === "Escape") { e.preventDefault(); closeNoteEditor(); }
+                return;
+            }
+            if (e.key === "Escape") {
+                e.preventDefault();
+                if (readerState.annotating) { setAnnotating(false); return; }
+                if (readerState.panelOpen) { setPanelOpen(false); return; }
+                closeReader(); return;
+            }
             if (readerState.mode === "pdfjs" && !isTypingTarget(e.target)) {
                 if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goPage(readerState.page - 1); }
                 else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goPage(readerState.page + 1); }
+                else if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(readerState.zoom + ZOOM_STEP); }
+                else if (e.key === "-" || e.key === "_") { e.preventDefault(); setZoom(readerState.zoom - ZOOM_STEP); }
+                else if (e.key === "0") { e.preventDefault(); setZoom(1); }
+                else if (e.key === "b" || e.key === "B") { e.preventDefault(); toggleBookmark(readerState.page); }
             }
             return;
         }

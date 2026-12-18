@@ -3,18 +3,18 @@
 <html lang="zh" data-theme="light">
 <head>
     <meta charset="utf-8" />
-    <title>资源 | Che&#39;s Terminal</title>
+    <title>Che&#39;s Books | Che&#39;s Terminal</title>
     <meta name="author" content="CheHaoxuan" />
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.26" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.26" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.29" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.29" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.26" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.29" />
     <script>
 (function () {
     try {
@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.26" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.29" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.26" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.29" />
 
 
-<link rel="stylesheet" href="/css/resources.css?v=V.26UD19.26" />
+<link rel="stylesheet" href="/css/resources.css?v=V.26UD19.29" />
 
 
 
@@ -69,7 +69,7 @@
             
             <li><a href="/tools/" class="">工具箱</a></li>
             
-            <li><a href="/resources/" class="active">资源</a></li>
+            <li><a href="/resources/" class="active">Che&#39;s Books</a></li>
             
             <li><a href="/ai/" class="">ChengGe AI</a></li>
             
@@ -107,7 +107,7 @@
                 
                 <li><a href="/tools/">工具箱</a></li>
                 
-                <li><a href="/resources/">资源</a></li>
+                <li><a href="/resources/">Che&#39;s Books</a></li>
                 
                 <li><a href="/ai/">ChengGe AI</a></li>
                 
@@ -200,6 +200,10 @@
                     <svg class="bk-nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8l1.4 4.2 4.2 1.4-4.2 1.4L10 14l-1.4-4.2L4.4 8.4l4.2-1.4z"/><path d="M15.4 13.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>
                     <span>ChengGe AI</span><i class="fa-solid fa-chevron-right bk-nav-arrow"></i>
                 </a>
+                <a class="bk-nav-item bk-nav-link" href="/submit-book/">
+                    <svg class="bk-nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5A1.5 1.5 0 0 1 5 3h4.2A1.8 1.8 0 0 1 11 4.8V16a1.6 1.6 0 0 0-1.6-1.4H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M16.5 4.5A1.5 1.5 0 0 0 15 3h-4.2A1.8 1.8 0 0 0 9 4.8V16a1.6 1.6 0 0 1 1.6-1.4H15a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+                    <span>投稿书籍</span><i class="fa-solid fa-chevron-right bk-nav-arrow"></i>
+                </a>
                 <a class="bk-nav-item bk-nav-link" href="/submit/">
                     <svg class="bk-nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 3.4L9.2 11"/><path d="M16.8 3.4l-4.6 13.2-3-5.6-5.6-3z"/></svg>
                     <span>投稿软件</span><i class="fa-solid fa-chevron-right bk-nav-arrow"></i>
@@ -219,18 +223,21 @@
 
     <main class="bk-main">
         <div class="bk-inner">
-            <div class="bk-main-head">
+            <div class="bk-main-head ap-reveal">
                 <h1 id="bk-page-title">主页</h1>
-                <span class="bk-pill" id="bk-total-pill">共 0 本书</span>
+                <div class="bk-head-right">
+                    <a class="bk-submit-btn" href="/submit-book/"><i class="fa-solid fa-paper-plane"></i> 投稿书籍</a>
+                    <span class="bk-pill" id="bk-total-pill">共 0 本书</span>
+                </div>
             </div>
 
             <section id="bk-view-home" class="bk-view">
-                <div class="bk-status">
+                <div class="bk-status ap-reveal" data-delay="40">
                     <span class="bk-status-dot" id="bk-status-dot"></span>
                     <span id="bk-now-text">今天还没有开始阅读</span>
                 </div>
 
-                <div class="bk-continue" id="bk-continue" hidden>
+                <div class="bk-continue ap-reveal" id="bk-continue" data-delay="60" hidden>
                     <div class="bk-sec-head">
                         <h2>之前读过 <i class="fa-solid fa-chevron-right"></i></h2>
                         <span class="bk-sec-note" id="bk-continue-note"></span>
@@ -238,7 +245,7 @@
                     <div class="bk-continue-row" id="bk-continue-row"></div>
                 </div>
 
-                <section class="bk-goal-card" aria-label="阅读目标">
+                <section class="bk-goal-card ap-reveal" data-delay="80" aria-label="阅读目标">
                     <div class="bk-goal-copy">
                         <div class="bk-goal-eyebrow">阅读目标</div>
                         <h2>每天读一会儿书</h2>
@@ -258,7 +265,7 @@
                     </div>
                 </section>
 
-                <section class="bk-shelf-block">
+                <section class="bk-shelf-block ap-reveal" data-delay="120">
                     <div class="bk-sec-head">
                         <h2>全部书籍</h2>
                         <button class="bk-link" type="button" data-bk-goto="all">查看全部 <i class="fa-solid fa-chevron-right"></i></button>
@@ -298,21 +305,64 @@
             </div>
             <div class="bk-reader-actions">
                 <span class="bk-reader-progress" id="bk-reader-progress">0%</span>
+                <button id="bk-reader-panel-btn" class="bk-reader-btn" type="button" aria-label="批注、书签与目录" title="批注 / 书签 / 目录" aria-pressed="false"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button id="bk-reader-bookmark-btn" class="bk-reader-btn" type="button" aria-label="书签当前页" title="书签当前页" aria-pressed="false"><i class="fa-regular fa-bookmark"></i></button>
+                <button id="bk-reader-fullscreen-btn" class="bk-reader-btn bk-only-desktop" type="button" aria-label="全屏阅读" title="全屏阅读"><i class="fa-solid fa-expand"></i></button>
                 <button id="bk-reader-download" class="bk-reader-btn" type="button" aria-label="下载 PDF" title="下载 PDF"><i class="fa-solid fa-arrow-down"></i></button>
                 <button id="bk-reader-close" class="bk-reader-btn" type="button" aria-label="关闭阅读器" title="关闭"><i class="fa-solid fa-xmark"></i></button>
             </div>
         </header>
         <div class="bk-reader-stage" id="bk-reader-stage">
+            <div class="bk-annotate-tip" id="bk-annotate-tip" hidden><i class="fa-solid fa-location-dot"></i><span>点击页面任意位置放置批注</span><button id="bk-annotate-cancel" type="button">取消</button></div>
             <div class="bk-reader-loading" id="bk-reader-loading"><span class="bk-reader-spinner"></span><span id="bk-reader-loading-text">正在打开 PDF…</span></div>
-            <canvas id="bk-reader-canvas" class="bk-reader-canvas" hidden></canvas>
+            <div class="bk-canvas-wrap" id="bk-reader-wrap" hidden>
+                <canvas id="bk-reader-canvas" class="bk-reader-canvas"></canvas>
+                <div class="bk-reader-pins" id="bk-reader-pins"></div>
+            </div>
             <iframe id="bk-reader-frame" class="bk-reader-frame" hidden title="PDF 阅读器"></iframe>
         </div>
         <footer class="bk-reader-foot" id="bk-reader-foot" hidden>
             <button id="bk-reader-prev" class="bk-reader-pagebtn" type="button" aria-label="上一页"><i class="fa-solid fa-chevron-left"></i></button>
             <div class="bk-reader-pageinfo"><input id="bk-reader-page" class="bk-reader-pageinput" type="number" min="1" value="1" inputmode="numeric" aria-label="当前页码" /><span>/ <span id="bk-reader-total">0</span></span></div>
+            <div class="bk-reader-zoom">
+                <button id="bk-zoom-out" class="bk-reader-pagebtn bk-zoom-btn" type="button" aria-label="缩小" title="缩小">−</button>
+                <button id="bk-zoom-fit" class="bk-zoom-fit" type="button" title="点击恢复适应窗口">100%</button>
+                <button id="bk-zoom-in" class="bk-reader-pagebtn bk-zoom-btn" type="button" aria-label="放大" title="放大">+</button>
+            </div>
             <div class="bk-reader-track"><div class="bk-reader-fill" id="bk-reader-fill"></div></div>
             <button id="bk-reader-next" class="bk-reader-pagebtn" type="button" aria-label="下一页"><i class="fa-solid fa-chevron-right"></i></button>
         </footer>
+        <aside class="bk-reader-panel" id="bk-reader-panel" hidden aria-label="阅读工具">
+            <div class="bk-panel-head">
+                <div class="bk-panel-tabs" role="tablist">
+                    <button class="bk-panel-tab active" type="button" data-bk-ptab="notes" role="tab" aria-selected="true">批注</button>
+                    <button class="bk-panel-tab" type="button" data-bk-ptab="bookmarks" role="tab" aria-selected="false">书签</button>
+                    <button class="bk-panel-tab" type="button" data-bk-ptab="outline" role="tab" aria-selected="false">目录</button>
+                </div>
+                <button id="bk-panel-close" class="bk-panel-close" type="button" aria-label="关闭面板"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="bk-panel-body" id="bk-panel-body"></div>
+        </aside>
+        <div class="bk-note-editor" id="bk-note-editor" hidden>
+            <div class="bk-note-card" role="dialog" aria-modal="true" aria-labelledby="bk-note-title">
+                <h3 id="bk-note-title">添加批注</h3>
+                <p class="bk-note-page" id="bk-note-page"></p>
+                <div class="bk-note-colors" id="bk-note-colors">
+                    <button type="button" class="bk-note-color is-active" data-note-color="#ffd60a" style="--nc:#ffd60a" aria-label="黄色"></button>
+                    <button type="button" class="bk-note-color" data-note-color="#64d2ff" style="--nc:#64d2ff" aria-label="蓝色"></button>
+                    <button type="button" class="bk-note-color" data-note-color="#ff9f0a" style="--nc:#ff9f0a" aria-label="橙色"></button>
+                    <button type="button" class="bk-note-color" data-note-color="#bf5af2" style="--nc:#bf5af2" aria-label="紫色"></button>
+                    <button type="button" class="bk-note-color" data-note-color="#30d158" style="--nc:#30d158" aria-label="绿色"></button>
+                </div>
+                <textarea id="bk-note-text" class="bk-note-text" rows="4" placeholder="写下这一页的想法、摘录或疑问…"></textarea>
+                <div class="bk-note-actions">
+                    <button type="button" class="bk-btn" id="bk-note-delete" hidden>删除</button>
+                    <span style="flex:1"></span>
+                    <button type="button" class="bk-btn" id="bk-note-cancel">取消</button>
+                    <button type="button" class="bk-btn bk-btn-pri" id="bk-note-save">保存批注</button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -323,14 +373,15 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.26"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.26" defer></script>
+    <script src="/js/main.js?v=V.26UD19.29"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.29" defer></script>
     
     
     
     
     
-    <script src="/js/resources.js?v=V.26UD19.26"></script>
+    <script src="/js/resources.js?v=V.26UD19.29"></script>
+    
     
     
     
