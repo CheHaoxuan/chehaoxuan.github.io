@@ -280,10 +280,18 @@
     function bookCardHTML(book) {
         var st = getBookState(book.id);
         var pct = Math.round((st.progress || 0) * 100);
-        var prog = st.finished ? '<span class="bk-book-done">已读完</span>' : (pct > 0 ? '<span class="bk-book-progress-text">' + pct + '%</span>' : '<span class="bk-book-new">新增</span>');
+        var prog;
+        if (st.finished) prog = '<span class="bk-book-done"><i class="fa-solid fa-circle-check"></i> 已读完</span>';
+        else if (pct > 0) prog = '<span class="bk-book-progress"><span class="bk-book-bar"><span style="width:' + pct + '%"></span></span><span class="bk-book-progress-text">' + pct + '%</span></span>';
+        else prog = '<span class="bk-book-new">新增</span>';
+        var metaSub = esc(book.author || "佚名") + (book.category ? ' · ' + esc(book.category) : "");
         return '<article class="bk-book" data-book-id="' + esc(book.id) + '">' +
             '<button class="bk-book-cover-btn" type="button" data-bk-open="' + esc(book.id) + '" aria-label="阅读《' + esc(book.title) + '》" title="' + esc(book.title) + '">' +
             '<span class="bk-cover">' + coverHTML(book) + '</span></button>' +
+            '<div class="bk-book-info">' +
+            '<button class="bk-book-title-btn" type="button" data-bk-open="' + esc(book.id) + '" title="' + esc(book.title) + '">' + esc(book.title) + '</button>' +
+            '<span class="bk-book-author" title="' + metaSub + '">' + metaSub + '</span>' +
+            '</div>' +
             '<div class="bk-book-foot">' + prog +
             '<button class="bk-book-menu" type="button" data-bk-menu="' + esc(book.id) + '" aria-label="更多操作" title="更多操作">⋯</button></div></article>';
     }

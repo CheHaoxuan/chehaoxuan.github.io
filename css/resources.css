@@ -244,10 +244,22 @@ html[data-theme="dark"] #books-shell.bk-shell {
 .bk-gen-cover.is-vertical .bk-gen-author { align-self: flex-end; letter-spacing: 0.16em; margin-bottom: 2px; max-height: 58%; text-orientation: upright; writing-mode: vertical-rl; }
 .bk-gen-cover.is-long .bk-gen-title { font-size: clamp(13px, 1.25vw, 19px); letter-spacing: 0.04em; line-height: 1.45; }
 .bk-gen-cover.is-long.is-vertical .bk-gen-title { font-size: clamp(14px, 1.35vw, 20px); letter-spacing: 0.08em; }
-.bk-book-foot { align-items: center; color: var(--bk-text-2); display: flex; font-size: 12px; gap: 8px; justify-content: space-between; margin-top: 10px; min-height: 22px; }
-.bk-book-progress-text { font-variant-numeric: tabular-nums; }
+.bk-book-info { display: flex; flex-direction: column; gap: 3px; margin-top: 11px; min-width: 0; }
+.bk-book-title-btn {
+    -webkit-box-orient: vertical; -webkit-line-clamp: 2; background: transparent; border: none; color: var(--bk-text);
+    cursor: pointer; display: -webkit-box; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.38; overflow: hidden; padding: 0; text-align: left; transition: color 0.16s ease; word-break: break-word;
+}
+.bk-book:hover .bk-book-title-btn, .bk-book-title-btn:hover { color: var(--bk-blue); }
+.bk-book-author { color: var(--bk-text-2); font-size: 12px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-book-foot { align-items: center; color: var(--bk-text-2); display: flex; font-size: 12px; gap: 8px; justify-content: space-between; margin-top: 8px; min-height: 22px; }
+.bk-book-progress { align-items: center; display: flex; flex: 1; gap: 8px; min-width: 0; }
+.bk-book-bar { background: var(--bk-border); border-radius: 999px; flex: 1; height: 4px; min-width: 30px; overflow: hidden; }
+.bk-book-bar > span { background: var(--bk-blue); border-radius: inherit; display: block; height: 100%; min-width: 4px; transition: width 0.3s ease; }
+.bk-book-progress-text { color: var(--bk-text-2); flex-shrink: 0; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .bk-book-new { background: var(--bk-blue); border-radius: 999px; color: #ffffff; font-size: 10.5px; font-weight: 700; line-height: 1.4; padding: 2px 8px; }
-.bk-book-done { color: var(--bk-green); font-weight: 600; }
+.bk-book-done { align-items: center; color: var(--bk-green); display: inline-flex; font-size: 11.5px; font-weight: 600; gap: 4px; }
+.bk-book-done i { font-size: 11px; }
 .bk-book-menu {
     align-items: center; background: transparent; border: none; border-radius: 50%; color: var(--bk-text-3);
     cursor: pointer; display: inline-flex; flex-shrink: 0; font-size: 15px; height: 24px; justify-content: center;
@@ -555,7 +567,10 @@ html[data-theme="dark"] .bk-reader-stage { background: #1b1b1d; }
     .bk-zoom-fit { min-width: 36px; font-size: 11px; padding: 2px; }
 }
 @media (max-width: 560px) {
-    .bk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+    .bk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    .bk-book-title-btn { font-size: 13px; }
+    .bk-book-author { font-size: 11.5px; }
+    .bk-book-foot { margin-top: 6px; }
     .bk-main-head h1 { font-size: 28px; }
     .bk-sheet { padding: 20px 18px; }
     .bk-sheet-grid { gap: 14px; grid-template-columns: 96px minmax(0, 1fr); }
