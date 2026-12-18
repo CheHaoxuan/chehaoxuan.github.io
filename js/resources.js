@@ -493,7 +493,7 @@
     var readerError = $("bk-reader-error"), readerErrorText = $("bk-reader-error-text"), readerRetry = $("bk-reader-retry"), readerDownload2 = $("bk-reader-download2");
     var readerFoot = $("bk-reader-foot"), readerPrev = $("bk-reader-prev"), readerNext = $("bk-reader-next");
     var readerPageInput = $("bk-reader-page"), readerTotal = $("bk-reader-total"), readerFill = $("bk-reader-fill"), readerProgress = $("bk-reader-progress");
-    var readerPanelBtn = $("bk-reader-panel-btn"), readerBookmarkBtn = $("bk-reader-bookmark-btn");
+    var readerPanelBtn = $("bk-reader-panel-btn"), readerBookmarkBtn = $("bk-reader-bookmark-btn"), readerFullBtn = $("bk-reader-fullscreen-btn"), spreadBadge = $("bk-spread-badge");
     var readerPanel = $("bk-reader-panel"), readerPanelBody = $("bk-panel-body");
     var drawbar = $("bk-drawbar"), drawCanvas = $("bk-draw-canvas");
     var toolBtns = Array.prototype.slice.call(document.querySelectorAll("[data-bk-tool]"));
@@ -511,7 +511,8 @@
         zoom: 1, outline: null, outlineLoaded: false, panelOpen: false, panelTab: "thumbs", annotating: false,
         editingNoteId: "", pendingPos: null, noteColor: "#ffd60a", activeNoteId: "",
         tool: "pointer", drawColor: "#1d1d1f", drawWidth: 1, drawCssW: 0, drawCssH: 0,
-        undoStack: [], redoStack: [], thumbs: {}, thumbToken: 0, thumbObserver: null, thumbQueue: [], thumbBusy: false, thumbActiveToken: 0
+        undoStack: [], redoStack: [], thumbs: {}, thumbToken: 0, thumbObserver: null, thumbQueue: [], thumbBusy: false, thumbActiveToken: 0,
+        webFull: false, activePage: 1, pageLayout: null, spread: false, renderedKey: ""
     };
     var PEN_WIDTHS = [0.0022, 0.004, 0.0068], HL_WIDTHS = [0.02, 0.032, 0.046];
     var drawingState = { active: false, stroke: null, before: null, erasedAny: false };
@@ -539,13 +540,20 @@
     }
     function updateReaderUI() {
         var rs = readerState;
-        var pct = rs.total ? Math.round(rs.page / rs.total * 100) : 0;
-        if (readerPageInput) { readerPageInput.max = String(rs.total || 1); if (document.activeElement !== readerPageInput) readerPageInput.value = String(rs.page || 1); }
+        var spread = isSpreadMode();
+        var act = activePageNum();
+        var visibleEnd = rs.total ? (spread ? Math.min(rs.total, (spreadStartFor(act)) + 1) : act) : 0;
+        var pct = rs.total ? Math.round(visibleEnd / rs.total * 100) : 0;
+        if (readerPageInput) {
+            readerPageInput.max = String(rs.total || 1);
+            if (document.activeElement !== readerPageInput) readerPageInput.value = String(act || 1);
+        }
         if (readerTotal) readerTotal.textContent = String(rs.total || 0);
-        if (readerPrev) readerPrev.disabled = rs.page <= 1;
-        if (readerNext) readerNext.disabled = rs.page >= rs.total;
+        if (readerPrev) readerPrev.disabled = spread ? rs.page <= 1 : rs.page <= 1;
+        if (readerNext) readerNext.disabled = spread ? (rs.page + 2 > rs.total) : rs.page >= rs.total;
         if (readerFill) readerFill.style.width = pct + "%";
         if (readerProgress) readerProgress.textContent = pct + "%";
+        if (spreadBadge) spreadBadge.hidden = !(spread && rs.pageLayout && rs.pageLayout.pages.length > 1);
         updateBookmarkBtn();
         updateActiveThumb();
         updateDrawbarUI();
@@ -563,6 +571,42 @@
     function stopReaderTimer() {
         if (readerState.timer) { clearInterval(readerState.timer); readerState.timer = null; }
     }
+    function activePageNum() {
+        var rs = readerState;
+        return Math.max(1, Math.min(rs.total || 1, Math.round(Number(rs.activePage) || Number(rs.page) || 1)));
+    }
+    function isSpreadMode() {
+        var rs = readerState;
+        return !!(rs.webFull && rs.open && rs.mode === "pdfjs" && rs.total > 1 && window.innerWidth > window.innerHeight && window.innerWidth >= 760);
+    }
+    function spreadStartFor(p) {
+        var rs = readerState;
+        p = Math.max(1, Math.min(rs.total || 1, Math.round(Number(p) || 1)));
+        if (p % 2 === 0) p -= 1;
+        return Math.max(1, p);
+    }
+    function updateFullscreenBtn() {
+        var rs = readerState;
+        if (reader) reader.classList.toggle("is-webfull", !!rs.webFull);
+        if (readerFullBtn) {
+            readerFullBtn.classList.toggle("is-on", !!rs.webFull);
+            readerFullBtn.setAttribute("aria-pressed", rs.webFull ? "true" : "false");
+            readerFullBtn.title = rs.webFull ? "退出网页全屏" : "网页全屏（横向自动双页）";
+            readerFullBtn.innerHTML = '<i class="fa-solid ' + (rs.webFull ? "fa-compress" : "fa-expand") + '"></i>';
+        }
+    }
+    function toggleWebFullscreen() {
+        var rs = readerState;
+        if (!rs.open) return;
+        rs.webFull = !rs.webFull;
+        updateFullscreenBtn();
+        if (rs.mode === "pdfjs") {
+            rs.renderedKey = "";
+            rs.activePage = activePageNum();
+            renderReaderPage();
+        }
+    }
+
     function openReader(bookOrId) {
         var book = typeof bookOrId === "string" ? bookById[bookOrId] : bookOrId;
         if (!book || readerState.open) return;
@@ -572,8 +616,12 @@
         var token = ++rs.token; rs.renderToken++;
         var st = getBookState(book.id);
         rs.page = Math.max(1, Number(st.page) || 1);
+        rs.activePage = rs.page;
         rs.total = Math.max(0, Number(st.total) || 0);
         rs.zoom = 1; rs.outline = null; rs.outlineLoaded = false; rs.annotating = false; rs.editingNoteId = ""; rs.pendingPos = null; rs.activeNoteId = ""; rs.noteColor = "#ffd60a";
+        rs.webFull = false; rs.pageLayout = null; rs.spread = false; rs.renderedKey = "";
+        updateFullscreenBtn();
+        if (spreadBadge) spreadBadge.hidden = true;
         rs.panelTab = "thumbs"; rs.tool = "pointer"; rs.drawColor = "#1d1d1f"; rs.drawWidth = 1;
         rs.undoStack = []; rs.redoStack = []; rs.thumbs = {}; rs.drawCssW = 0; rs.drawCssH = 0;
         drawingState = { active: false, stroke: null, before: null, erasedAny: false };
@@ -651,7 +699,8 @@
             clearTimeout(timer);
             rs.doc = doc; rs.total = doc.numPages; rs.mode = "pdfjs";
             var st = getBookState(book.id);
-            rs.page = Math.max(1, Math.min(rs.total, Number(st.page) || 1));
+            rs.activePage = Math.max(1, Math.min(rs.total, Number(st.page) || 1));
+            rs.page = rs.activePage;
             if (readerError) readerError.hidden = true;
             if (readerFoot) readerFoot.hidden = false;
             if (readerPanelBtn) readerPanelBtn.disabled = false;
@@ -682,55 +731,109 @@
         updateDrawbarUI();
         loadBookDocument(rs.book, rs.token);
     }
+    function finishReaderRender(token, renderedKey) {
+        var rs = readerState;
+        if (token !== rs.renderToken || !rs.open) return;
+        if (readerWrap) readerWrap.hidden = false;
+        if (readerLoading) readerLoading.hidden = true;
+        readerStage.scrollTop = 0;
+        readerStage.scrollLeft = 0;
+        rs.renderedKey = renderedKey;
+        setupDrawCanvas();
+        renderPins();
+        updateActiveThumb();
+        var act = activePageNum();
+        var spread = isSpreadMode();
+        var visibleEnd = spread ? Math.min(rs.total, rs.page + 1) : act;
+        var st = getBookState(rs.book.id);
+        st.page = act;
+        st.total = rs.total;
+        st.progress = rs.total > 1 ? visibleEnd / rs.total : 1;
+        st.updatedAt = Date.now();
+        if (visibleEnd >= rs.total) { st.finished = true; st.want = false; st.progress = 1; }
+        saveState();
+        updateReaderUI();
+        updateZoomUI();
+    }
     function renderReaderPage() {
         var rs = readerState;
         if (!rs.open || rs.mode !== "pdfjs" || !rs.doc) return;
-        var pageNum = Math.max(1, Math.min(rs.total || 1, Math.round(Number(rs.page) || 1)));
-        rs.page = pageNum;
-        updateReaderUI();
+        var spread = isSpreadMode();
+        rs.spread = spread;
+        var act = activePageNum();
+        rs.page = spread ? spreadStartFor(act) : act;
+        var pageNums = (spread && rs.page + 1 <= rs.total) ? [rs.page, rs.page + 1] : [rs.page];
+        var renderedKey = (spread ? "s" : "p") + rs.page;
         var token = ++rs.renderToken;
-        readerLoadingShow("正在渲染第 " + pageNum + " 页…");
-        rs.doc.getPage(pageNum).then(function (page) {
+        readerLoadingShow(pageNums.length > 1 ? ("正在渲染第 " + pageNums[0] + "–" + pageNums[1] + " 页…") : ("正在渲染第 " + pageNums[0] + " 页…"));
+        Promise.all(pageNums.map(function (p) { return rs.doc.getPage(p); })).then(function (pages) {
             if (token !== rs.renderToken || !rs.open) return null;
-            var base = page.getViewport({ scale: 1 });
+            var bases = pages.map(function (p) { return p.getViewport({ scale: 1 }); });
             var stageW = readerStage.clientWidth || window.innerWidth * 0.8;
             var stageH = readerStage.clientHeight || window.innerHeight * 0.7;
             var pad = window.innerWidth <= 900 ? 22 : 46;
             var availW = Math.max(140, stageW - pad);
             var availH = Math.max(140, stageH - pad);
-            var fitScale = Math.min(availW / base.width, availH / base.height);
-            fitScale = Math.max(0.15, Math.min(fitScale, 3));
-            rs.fitScale = fitScale;
-            var scale = Math.max(0.1, Math.min(fitScale * (rs.zoom || 1), 5));
             var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            var viewport = page.getViewport({ scale: scale * dpr });
             var canvas = readerCanvas, ctx = canvas.getContext("2d");
-            canvas.width = Math.max(1, Math.floor(viewport.width));
-            canvas.height = Math.max(1, Math.floor(viewport.height));
-            var cssW = Math.max(1, Math.floor(base.width * scale));
-            var cssH = Math.max(1, Math.floor(base.height * scale));
-            canvas.style.width = cssW + "px";
-            canvas.style.height = cssH + "px";
-            if (readerWrap) { readerWrap.style.width = cssW + "px"; readerWrap.style.height = cssH + "px"; }
-            return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
-                if (token !== rs.renderToken || !rs.open) return;
-                if (readerWrap) readerWrap.hidden = false;
-                if (readerLoading) readerLoading.hidden = true;
-                readerStage.scrollTop = 0;
-                readerStage.scrollLeft = 0;
-                setupDrawCanvas();
-                renderPins();
-                updateActiveThumb();
-                var st = getBookState(rs.book.id);
-                st.page = pageNum;
-                st.total = rs.total;
-                st.progress = rs.total > 1 ? pageNum / rs.total : 1;
-                st.updatedAt = Date.now();
-                if (pageNum >= rs.total) { st.finished = true; st.want = false; st.progress = 1; }
-                saveState();
-                updateReaderUI();
-                updateZoomUI();
-            });
+            if (pages.length === 1) {
+                var base = bases[0];
+                var fit = Math.min(availW / base.width, availH / base.height);
+                fit = Math.max(0.15, Math.min(fit, 3));
+                rs.fitScale = fit;
+                var scale = Math.max(0.1, Math.min(fit * (rs.zoom || 1), 5));
+                var viewport = pages[0].getViewport({ scale: scale * dpr });
+                canvas.width = Math.max(1, Math.floor(viewport.width));
+                canvas.height = Math.max(1, Math.floor(viewport.height));
+                var cssW = Math.max(1, Math.floor(base.width * scale));
+                var cssH = Math.max(1, Math.floor(base.height * scale));
+                canvas.style.width = cssW + "px";
+                canvas.style.height = cssH + "px";
+                if (readerWrap) { readerWrap.style.width = cssW + "px"; readerWrap.style.height = cssH + "px"; }
+                rs.pageLayout = { pages: [{ page: pageNums[0], x: 0, y: 0, w: cssW, h: cssH }], totalW: cssW, totalH: cssH, gap: 0 };
+                return pages[0].render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+                    finishReaderRender(token, renderedKey);
+                });
+            }
+            var gap = window.innerWidth <= 900 ? 8 : 16;
+            var sumBase = bases[0].width + bases[1].width;
+            var fitSpread = Math.min((availW - gap) / sumBase, availH / Math.max(bases[0].height, bases[1].height));
+            fitSpread = Math.max(0.08, Math.min(fitSpread, 3));
+            rs.fitScale = fitSpread;
+            var scaleS = Math.max(0.06, Math.min(fitSpread * (rs.zoom || 1), 5));
+            var w1 = Math.max(1, Math.floor(bases[0].width * scaleS)), h1 = Math.max(1, Math.floor(bases[0].height * scaleS));
+            var w2 = Math.max(1, Math.floor(bases[1].width * scaleS)), h2 = Math.max(1, Math.floor(bases[1].height * scaleS));
+            var totalW = w1 + gap + w2, totalH = Math.max(h1, h2);
+            var box1 = { page: pageNums[0], x: 0, y: Math.floor((totalH - h1) / 2), w: w1, h: h1 };
+            var box2 = { page: pageNums[1], x: w1 + gap, y: Math.floor((totalH - h2) / 2), w: w2, h: h2 };
+            rs.pageLayout = { pages: [box1, box2], totalW: totalW, totalH: totalH, gap: gap };
+            canvas.width = Math.max(1, Math.round(totalW * dpr));
+            canvas.height = Math.max(1, Math.round(totalH * dpr));
+            canvas.style.width = totalW + "px";
+            canvas.style.height = totalH + "px";
+            if (readerWrap) { readerWrap.style.width = totalW + "px"; readerWrap.style.height = totalH + "px"; }
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            return Promise.all(pages.map(function (page, idx) {
+                var box = idx === 0 ? box1 : box2;
+                return (async function () {
+                    var off = document.createElement("canvas");
+                    off.width = Math.max(1, Math.round(box.w * dpr));
+                    off.height = Math.max(1, Math.round(box.h * dpr));
+                    var octx = off.getContext("2d");
+                    octx.fillStyle = "#ffffff"; octx.fillRect(0, 0, off.width, off.height);
+                    var vp = page.getViewport({ scale: (box.w / bases[idx].width) * dpr });
+                    await page.render({ canvasContext: octx, viewport: vp }).promise;
+                    if (token !== rs.renderToken || !rs.open) return;
+                    var dx = Math.round(box.x * dpr), dy = Math.round(box.y * dpr);
+                    ctx.fillStyle = "#ffffff"; ctx.fillRect(dx, dy, off.width, off.height);
+                    ctx.drawImage(off, dx, dy);
+                    ctx.save();
+                    ctx.strokeStyle = "rgba(0, 0, 0, 0.10)"; ctx.lineWidth = Math.max(1, dpr * 0.5);
+                    ctx.strokeRect(dx + 0.5, dy + 0.5, Math.round(box.w * dpr) - 1, Math.round(box.h * dpr) - 1);
+                    ctx.restore();
+                })();
+            })).then(function () { finishReaderRender(token, renderedKey); });
         }).catch(function () {
             if (token !== rs.renderToken || !rs.open) return;
             showReaderError("页面渲染失败，请点击「重新加载」重试。");
@@ -740,9 +843,33 @@
         var rs = readerState;
         if (!rs.open || rs.mode !== "pdfjs" || !rs.total) return;
         var target = Math.max(1, Math.min(rs.total, Math.round(Number(n) || 1)));
-        if (target === rs.page) { updateReaderUI(); return; }
-        rs.page = target;
+        var spread = isSpreadMode();
+        rs.activePage = target;
+        var start = spread ? spreadStartFor(target) : target;
+        var key = (spread ? "s" : "p") + start;
+        if (key === rs.renderedKey && rs.pageLayout && rs.spread === spread) {
+            rs.page = start;
+            updateReaderUI();
+            updateActiveThumb();
+            renderPins();
+            return;
+        }
+        rs.page = start;
         renderReaderPage();
+    }
+    function stepPage(dir) {
+        var rs = readerState;
+        if (!rs.open || rs.mode !== "pdfjs" || !rs.total) return;
+        if (isSpreadMode()) {
+            var next = rs.page + (dir > 0 ? 2 : -2);
+            if (next < 1 || next > rs.total) return;
+            rs.activePage = next;
+            goPage(next);
+        } else {
+            var t = rs.page + dir;
+            if (t < 1 || t > rs.total) return;
+            goPage(t);
+        }
     }
     function closeReader() {
         var rs = readerState;
@@ -752,6 +879,7 @@
         saveState();
         readerState.timer = null; readerState.ticks = 0;
         rs.annotating = false; rs.tool = "pointer"; rs.thumbToken++;
+        rs.webFull = false; updateFullscreenBtn(); rs.pageLayout = null; rs.renderedKey = ""; rs.activePage = 1;
         disconnectThumbObserver();
         closeNoteEditor(true);
         setPanelOpen(false);
@@ -785,7 +913,7 @@
     function isBookmarked(page) { var st = currentSt(); return !!st && st.bookmarks.indexOf(page) !== -1; }
     function updateBookmarkBtn() {
         if (!readerBookmarkBtn) return;
-        var on = readerState.open && readerState.mode === "pdfjs" && isBookmarked(readerState.page);
+        var on = readerState.open && readerState.mode === "pdfjs" && isBookmarked(activePageNum());
         readerBookmarkBtn.classList.toggle("is-on", on);
         readerBookmarkBtn.setAttribute("aria-pressed", on ? "true" : "false");
         readerBookmarkBtn.setAttribute("title", on ? "移除当前页书签" : "书签当前页");
@@ -823,11 +951,18 @@
     function renderPins() {
         if (!readerPins) return;
         var rs = readerState;
-        if (!rs.open || rs.mode !== "pdfjs") { readerPins.innerHTML = ""; return; }
-        var list = currentAnnotations().filter(function (a) { return a.page === rs.page; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
-        readerPins.innerHTML = list.map(function (a, i) {
-            return '<button type="button" class="bk-pin' + (a.id === rs.activeNoteId ? " is-focus" : "") + '" data-note-id="' + esc(a.id) + '" style="left:' + (a.x * 100).toFixed(2) + '%;top:' + (a.y * 100).toFixed(2) + '%;--pin:' + esc(a.color) + ';" aria-label="批注 ' + (i + 1) + '：' + esc(a.text.slice(0, 30)) + '">' + (i + 1) + '</button>';
-        }).join("");
+        if (!rs.open || rs.mode !== "pdfjs" || !rs.pageLayout) { readerPins.innerHTML = ""; return; }
+        var layout = rs.pageLayout;
+        var html = "";
+        layout.pages.forEach(function (box) {
+            var list = currentAnnotations().filter(function (a) { return a.page === box.page; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
+            list.forEach(function (a, i) {
+                var left = ((box.x + a.x * box.w) / layout.totalW * 100).toFixed(2);
+                var top = ((box.y + a.y * box.h) / layout.totalH * 100).toFixed(2);
+                html += '<button type="button" class="bk-pin' + (a.id === rs.activeNoteId ? " is-focus" : "") + '" data-note-id="' + esc(a.id) + '" style="left:' + left + '%;top:' + top + '%;--pin:' + esc(a.color) + ';" aria-label="批注 ' + (i + 1) + '：' + esc(a.text.slice(0, 30)) + '">' + (i + 1) + '</button>';
+            });
+        });
+        readerPins.innerHTML = html;
     }
     function setAnnotating(on) {
         setTool(on ? "note" : (readerState.tool === "note" ? "pointer" : readerState.tool));
@@ -850,10 +985,13 @@
             setNoteColor(a.color);
             if (noteDelete) noteDelete.hidden = false;
             rs.activeNoteId = a.id;
+            rs.activePage = a.page;
+            updateReaderUI();
             renderPins();
         } else {
             if (!pos) return;
             rs.pendingPos = pos;
+            rs.activePage = pos.page;
             if (noteTitle) noteTitle.textContent = "添加批注";
             if (notePageText) notePageText.textContent = "第 " + pos.page + " 页";
             if (noteText) noteText.value = "";
@@ -970,7 +1108,7 @@
             var items = [];
             for (var p = 1; p <= rs.total; p++) {
                 var cached = rs.thumbs[p];
-                items.push('<button class="bk-thumb-item' + (p === rs.page ? " is-current" : "") + '" type="button" data-bk-pact="thumb-go" data-page="' + p + '"><span class="bk-thumb-frame">' +
+                items.push('<button class="bk-thumb-item' + (p === activePageNum() ? " is-current" : "") + '" type="button" data-bk-pact="thumb-go" data-page="' + p + '"><span class="bk-thumb-frame">' +
                     (cached ? '<img src="' + cached + '" alt="第 ' + p + ' 页预览">' : '<span class="bk-thumb-placeholder" data-thumb-page="' + p + '">' + p + '</span>') +
                     '</span><span class="bk-thumb-num">' + p + '</span></button>');
             }
@@ -979,11 +1117,12 @@
             return;
         }
         if (rs.panelTab === "bookmarks") {
+            var actPage = activePageNum();
             var pages = st.bookmarks.slice().sort(function (a, b) { return a - b; });
-            html += '<div class="bk-panel-toolbar"><button class="bk-panel-action" type="button" data-bk-pact="bookmark-toggle">' + (isBookmarked(rs.page) ? "移除第 " + rs.page + " 页书签" : "书签第 " + rs.page + " 页") + '</button></div>';
+            html += '<div class="bk-panel-toolbar"><button class="bk-panel-action" type="button" data-bk-pact="bookmark-toggle">' + (isBookmarked(actPage) ? "移除第 " + actPage + " 页书签" : "书签第 " + actPage + " 页") + '</button></div>';
             if (!pages.length) html += '<div class="bk-panel-empty">还没有书签。翻到想记住的页面，点击上方按钮即可加入书签。</div>';
             else html += pages.map(function (page) {
-                return '<div class="bk-bookmark-item"><button class="bk-bookmark-jump" type="button" data-bk-pact="bookmark-go" data-page="' + page + '"><i class="fa-solid fa-bookmark" style="color:var(--bk-blue)"></i><span>第 ' + page + ' 页</span></button><span class="bk-note-item-time">' + (page === rs.page ? "当前页" : "") + '</span><button class="bk-note-item-del" type="button" data-bk-pact="bookmark-del" data-page="' + page + '" aria-label="移除书签" title="移除书签"><i class="fa-solid fa-xmark"></i></button></div>';
+                return '<div class="bk-bookmark-item"><button class="bk-bookmark-jump" type="button" data-bk-pact="bookmark-go" data-page="' + page + '"><i class="fa-solid fa-bookmark" style="color:var(--bk-blue)"></i><span>第 ' + page + ' 页</span></button><span class="bk-note-item-time">' + (page === actPage ? "当前页" : "") + '</span><button class="bk-note-item-del" type="button" data-bk-pact="bookmark-del" data-page="' + page + '" aria-label="移除书签" title="移除书签"><i class="fa-solid fa-xmark"></i></button></div>';
             }).join("");
         } else if (rs.panelTab === "outline") {
             if (!rs.outlineLoaded) html = '<div class="bk-panel-empty">正在读取目录…</div>';
@@ -1057,8 +1196,9 @@
         if (!rs.open || !rs.panelOpen || rs.panelTab !== "thumbs" || !readerPanelBody) return;
         var items = readerPanelBody.querySelectorAll(".bk-thumb-item");
         var cur = null;
+        var active = activePageNum();
         Array.prototype.forEach.call(items, function (it) {
-            var on = Number(it.getAttribute("data-page")) === rs.page;
+            var on = Number(it.getAttribute("data-page")) === active;
             it.classList.toggle("is-current", on);
             if (on) cur = it;
         });
@@ -1183,7 +1323,7 @@
         });
         if (undoBtn) undoBtn.disabled = disabled || !rs.undoStack.length;
         if (redoBtn) redoBtn.disabled = disabled || !rs.redoStack.length;
-        if (clearBtn) clearBtn.disabled = disabled || !currentSt() || getPageStrokes(rs.page).length === 0;
+        if (clearBtn) clearBtn.disabled = disabled || !currentSt() || getPageStrokes(activePageNum()).length === 0;
     }
     function setTool(tool) {
         var rs = readerState;
@@ -1217,8 +1357,9 @@
         redrawDrawings();
         updateDrawbarUI();
     }
-    function drawOneStroke(ctx, s, w, h) {
+    function drawOneStroke(ctx, s, box) {
         var pts = s.points || []; if (!pts.length) return;
+        var ox = box.x, oy = box.y, w = box.w, h = box.h;
         ctx.save();
         ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = s.color || "#1d1d1f";
         var lw = Math.max(0.8, (Number(s.width) || 0.004) * w);
@@ -1229,17 +1370,18 @@
             ctx.globalAlpha = 1;
         }
         ctx.lineWidth = lw;
+        var xAt = function (p) { return ox + p.x * w; }, yAt = function (p) { return oy + p.y * h; };
         if (pts.length === 1) {
-            ctx.beginPath(); ctx.arc(pts[0].x * w, pts[0].y * h, Math.max(0.7, lw / 2), 0, Math.PI * 2);
+            ctx.beginPath(); ctx.arc(xAt(pts[0]), yAt(pts[0]), Math.max(0.7, lw / 2), 0, Math.PI * 2);
             ctx.fillStyle = s.color || "#1d1d1f"; ctx.fill(); ctx.restore(); return;
         }
-        ctx.beginPath(); ctx.moveTo(pts[0].x * w, pts[0].y * h);
+        ctx.beginPath(); ctx.moveTo(xAt(pts[0]), yAt(pts[0]));
         for (var i = 1; i < pts.length - 1; i++) {
-            var mx = (pts[i].x + pts[i + 1].x) / 2 * w, my = (pts[i].y + pts[i + 1].y) / 2 * h;
-            ctx.quadraticCurveTo(pts[i].x * w, pts[i].y * h, mx, my);
+            var mx = (xAt(pts[i]) + xAt(pts[i + 1])) / 2, my = (yAt(pts[i]) + yAt(pts[i + 1])) / 2;
+            ctx.quadraticCurveTo(xAt(pts[i]), yAt(pts[i]), mx, my);
         }
         var last = pts[pts.length - 1];
-        ctx.lineTo(last.x * w, last.y * h);
+        ctx.lineTo(xAt(last), yAt(last));
         ctx.stroke(); ctx.restore();
     }
     function redrawDrawings(tempStroke) {
@@ -1250,24 +1392,47 @@
         if (!w || !h) return;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
-        if (!rs.open || rs.mode !== "pdfjs") return;
-        var list = getPageStrokes(rs.page);
-        for (var i = 0; i < list.length; i++) drawOneStroke(ctx, list[i], w, h);
-        if (tempStroke) drawOneStroke(ctx, tempStroke, w, h);
+        if (!rs.open || rs.mode !== "pdfjs" || !rs.pageLayout) return;
+        rs.pageLayout.pages.forEach(function (box) {
+            var list = getPageStrokes(box.page);
+            for (var i = 0; i < list.length; i++) drawOneStroke(ctx, list[i], box);
+            if (tempStroke && drawingState.page === box.page) drawOneStroke(ctx, tempStroke, box);
+        });
     }
-    function drawPointFromEvent(e) {
-        var r = drawCanvas.getBoundingClientRect();
+    function pagePointFromEvent(e, rectSource) {
+        var rs = readerState, layout = rs.pageLayout;
+        if (!layout || !layout.pages || !layout.pages.length) return null;
+        var el = rectSource || readerWrap || drawCanvas;
+        var r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return null;
+        var px = (e.clientX - r.left) / r.width * layout.totalW;
+        var py = (e.clientY - r.top) / r.height * layout.totalH;
+        for (var i = 0; i < layout.pages.length; i++) {
+            var b = layout.pages[i];
+            if (px >= b.x && px <= b.x + b.w && py >= b.y - 2 && py <= b.y + b.h + 2) {
+                return { page: b.page, x: Math.max(0, Math.min(1, (px - b.x) / b.w)), y: Math.max(0, Math.min(1, (py - b.y) / b.h)), box: b };
+            }
+        }
+        return null;
+    }
+    function localPointOnBox(e, box) {
+        var rs = readerState, layout = rs.pageLayout;
+        var el = readerWrap || drawCanvas;
+        var r = el.getBoundingClientRect();
         if (r.width < 2 || r.height < 2) return { x: 0.5, y: 0.5 };
+        var px = (e.clientX - r.left) / r.width * layout.totalW;
+        var py = (e.clientY - r.top) / r.height * layout.totalH;
         return {
-            x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
-            y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))
+            x: Math.max(0, Math.min(1, (px - box.x) / box.w)),
+            y: Math.max(0, Math.min(1, (py - box.y) / box.h))
         };
     }
-    function commitDrawChange(before) {
+    function commitDrawChange(before, page) {
         var rs = readerState, st = currentSt();
         if (!st) return;
-        var after = cloneStrokes(getPageStrokes(rs.page));
-        rs.undoStack.push({ page: rs.page, before: before, after: after });
+        page = page || activePageNum();
+        var after = cloneStrokes(getPageStrokes(page));
+        rs.undoStack.push({ page: page, before: before, after: after });
         if (rs.undoStack.length > 80) rs.undoStack.shift();
         rs.redoStack = [];
         st.updatedAt = Date.now();
@@ -1275,14 +1440,19 @@
         redrawDrawings();
         updateDrawbarUI();
     }
+    function pageVisible(page) {
+        var rs = readerState;
+        return !!(rs.pageLayout && rs.pageLayout.pages.some(function (b) { return b.page === page; }));
+    }
     function undoDraw() {
         var rs = readerState; if (!rs.undoStack.length || !rs.open || rs.mode !== "pdfjs") return;
         var entry = rs.undoStack.pop(); var st = currentSt(); if (!st) return;
         st.drawings[entry.page] = cloneStrokes(entry.before);
         rs.redoStack.push(entry);
         st.updatedAt = Date.now(); saveState();
-        if (entry.page !== rs.page) { rs.page = entry.page; renderReaderPage(); }
-        else { redrawDrawings(); updateDrawbarUI(); updateActiveThumb(); }
+        rs.activePage = entry.page;
+        if (!pageVisible(entry.page)) { goPage(entry.page); }
+        else { redrawDrawings(); updateReaderUI(); updateActiveThumb(); updateDrawbarUI(); }
     }
     function redoDraw() {
         var rs = readerState; if (!rs.redoStack.length || !rs.open || rs.mode !== "pdfjs") return;
@@ -1290,16 +1460,18 @@
         st.drawings[entry.page] = cloneStrokes(entry.after);
         rs.undoStack.push(entry);
         st.updatedAt = Date.now(); saveState();
-        if (entry.page !== rs.page) { rs.page = entry.page; renderReaderPage(); }
-        else { redrawDrawings(); updateDrawbarUI(); updateActiveThumb(); }
+        rs.activePage = entry.page;
+        if (!pageVisible(entry.page)) { goPage(entry.page); }
+        else { redrawDrawings(); updateReaderUI(); updateActiveThumb(); updateDrawbarUI(); }
     }
     function clearPageDrawings() {
         var rs = readerState; if (!rs.open || rs.mode !== "pdfjs") return;
-        var before = cloneStrokes(getPageStrokes(rs.page));
+        var page = activePageNum();
+        var before = cloneStrokes(getPageStrokes(page));
         if (!before.length) return;
         var st = currentSt(); if (!st) return;
-        st.drawings[rs.page] = [];
-        commitDrawChange(before);
+        st.drawings[page] = [];
+        commitDrawChange(before, page);
     }
     function strokeHit(s, px, py, w, h, radius) {
         var pts = s.points || []; if (!pts.length) return false;
@@ -1316,16 +1488,16 @@
         }
         return false;
     }
-    function eraseStrokeAt(p) {
-        var rs = readerState, list = getPageStrokes(rs.page);
-        var px = p.x * rs.drawCssW, py = p.y * rs.drawCssH;
+    function eraseStrokeAtPage(page, x, y, box) {
+        var list = getPageStrokes(page);
+        var px = x * box.w, py = y * box.h;
         var kept = [], changed = false;
         for (var i = 0; i < list.length; i++) {
-            if (strokeHit(list[i], px, py, rs.drawCssW, rs.drawCssH, 9)) changed = true;
+            if (strokeHit(list[i], px, py, box.w, box.h, 9)) changed = true;
             else kept.push(list[i]);
         }
         if (changed) {
-            var st = currentSt(); if (st) st.drawings[rs.page] = kept;
+            var st = currentSt(); if (st) st.drawings[page] = kept;
             drawingState.erasedAny = true;
             redrawDrawings();
             updateDrawbarUI();
@@ -1398,14 +1570,15 @@
     }
     if (readerDownload2) readerDownload2.addEventListener("click", function () { if (readerState.book) downloadBookPdf(readerState.book); });
     if (readerRetry) readerRetry.addEventListener("click", retryReader);
-    if (readerPrev) readerPrev.addEventListener("click", function () { goPage(readerState.page - 1); });
-    if (readerNext) readerNext.addEventListener("click", function () { goPage(readerState.page + 1); });
+    if (readerPrev) readerPrev.addEventListener("click", function () { stepPage(-1); });
+    if (readerNext) readerNext.addEventListener("click", function () { stepPage(1); });
     if (readerPageInput) {
         readerPageInput.addEventListener("change", function () { goPage(readerPageInput.value); });
         readerPageInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); goPage(readerPageInput.value); readerPageInput.blur(); } });
     }
     if (readerPanelBtn) readerPanelBtn.addEventListener("click", function () { setPanelOpen(!readerState.panelOpen); });
-    if (readerBookmarkBtn) readerBookmarkBtn.addEventListener("click", function () { toggleBookmark(readerState.page); });
+    if (readerBookmarkBtn) readerBookmarkBtn.addEventListener("click", function () { toggleBookmark(activePageNum()); });
+    if (readerFullBtn) readerFullBtn.addEventListener("click", toggleWebFullscreen);
     toolBtns.forEach(function (b) {
         b.addEventListener("click", function () { setTool(b.getAttribute("data-bk-tool")); });
     });
@@ -1433,23 +1606,26 @@
             if (!(rs.tool === "pen" || rs.tool === "highlighter" || rs.tool === "eraser")) return;
             if (e.pointerType === "mouse" && e.button !== 0) return;
             e.preventDefault();
+            var pt = pagePointFromEvent(e, drawCanvas);
+            if (!pt) return;
             try { drawCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-            var p = drawPointFromEvent(e);
-            var before = cloneStrokes(getPageStrokes(rs.page));
-            drawingState = { active: true, stroke: null, before: before, erasedAny: false };
-            if (rs.tool === "eraser") { eraseStrokeAt(p); return; }
-            drawingState.stroke = { tool: rs.tool, color: rs.drawColor, width: currentWidthNorm(), points: [p] };
+            rs.activePage = pt.page;
+            var before = cloneStrokes(getPageStrokes(pt.page));
+            drawingState = { active: true, stroke: null, before: before, erasedAny: false, page: pt.page, box: pt.box };
+            updateReaderUI();
+            if (rs.tool === "eraser") { eraseStrokeAtPage(pt.page, pt.x, pt.y, pt.box); return; }
+            drawingState.stroke = { tool: rs.tool, color: rs.drawColor, width: currentWidthNorm(), points: [{ x: pt.x, y: pt.y }] };
             redrawDrawings(drawingState.stroke);
         });
         drawCanvas.addEventListener("pointermove", function (e) {
             if (!drawingState.active) return;
-            var rs = readerState; if (!rs.open || rs.mode !== "pdfjs") return;
+            var rs = readerState; if (!rs.open || rs.mode !== "pdfjs" || !drawingState.box) return;
             e.preventDefault();
-            var p = drawPointFromEvent(e);
-            if (rs.tool === "eraser") { eraseStrokeAt(p); return; }
+            var p = localPointOnBox(e, drawingState.box);
+            if (rs.tool === "eraser") { eraseStrokeAtPage(drawingState.page, p.x, p.y, drawingState.box); return; }
             var s = drawingState.stroke; if (!s) return;
             var last = s.points[s.points.length - 1];
-            var dx = (p.x - last.x) * (rs.drawCssW || 600), dy = (p.y - last.y) * (rs.drawCssH || 800);
+            var dx = (p.x - last.x) * drawingState.box.w, dy = (p.y - last.y) * drawingState.box.h;
             if (dx * dx + dy * dy < 2.2) return;
             s.points.push(p);
             redrawDrawings(s);
@@ -1460,11 +1636,11 @@
             var rs = readerState;
             if (cancelled) { drawingState.stroke = null; redrawDrawings(); return; }
             if (rs.tool === "eraser") {
-                if (drawingState.erasedAny) commitDrawChange(drawingState.before);
+                if (drawingState.erasedAny) commitDrawChange(drawingState.before, drawingState.page);
                 else { redrawDrawings(); updateDrawbarUI(); }
             } else {
                 var s = drawingState.stroke;
-                if (s) { getPageStrokes(rs.page).push(s); commitDrawChange(drawingState.before); }
+                if (s) { getPageStrokes(drawingState.page).push(s); commitDrawChange(drawingState.before, drawingState.page); }
             }
             drawingState.stroke = null;
             try { if (e && e.pointerId !== undefined && drawCanvas.hasPointerCapture && drawCanvas.hasPointerCapture(e.pointerId)) drawCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
@@ -1487,7 +1663,7 @@
         if (act === "note-edit") { var a2 = findAnnotation(btn.getAttribute("data-note-id")); if (a2) { if (a2.page !== rs.page) goPage(a2.page); openNoteEditor(a2.id); } return; }
         if (act === "note-del") { if (confirm("删除这条批注吗？")) deleteAnnotation(btn.getAttribute("data-note-id")); return; }
         if (act === "thumb-go") { var tp = Number(btn.getAttribute("data-page")); if (tp > 0) goPage(tp); return; }
-        if (act === "bookmark-toggle") { toggleBookmark(rs.page); return; }
+        if (act === "bookmark-toggle") { toggleBookmark(activePageNum()); return; }
         if (act === "bookmark-go") { goPage(Number(btn.getAttribute("data-page"))); if (rs.panelOpen && rs.panelTab === "bookmarks") renderPanel(); return; }
         if (act === "bookmark-del") { removeBookmark(Number(btn.getAttribute("data-page"))); return; }
         if (act === "outline-go") { var p = Number(btn.getAttribute("data-page")); if (p > 0) goPage(p); return; }
@@ -1498,10 +1674,10 @@
         var pin = e.target.closest ? e.target.closest(".bk-pin") : null;
         if (pin) { e.stopPropagation(); openNoteEditor(pin.getAttribute("data-note-id")); return; }
         if (!rs.annotating) return;
-        var r = readerWrap.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
-        var x = Math.max(0.015, Math.min(0.985, (e.clientX - r.left) / r.width));
-        var y = Math.max(0.015, Math.min(0.985, (e.clientY - r.top) / r.height));
-        openNoteEditor(null, { page: rs.page, x: x, y: y });
+        var pt = pagePointFromEvent(e, readerWrap); if (!pt) return;
+        rs.activePage = pt.page;
+        updateReaderUI();
+        openNoteEditor(null, { page: pt.page, x: Math.max(0.015, Math.min(0.985, pt.x)), y: Math.max(0.015, Math.min(0.985, pt.y)) });
     });
     if (noteColors) noteColors.addEventListener("click", function (e) {
         var b = e.target.closest("[data-note-color]"); if (b) setNoteColor(b.getAttribute("data-note-color"));
@@ -1529,19 +1705,21 @@
                 e.preventDefault();
                 if (readerState.annotating || readerState.tool === "note") { setTool("pointer"); return; }
                 if (readerState.tool !== "pointer") { setTool("pointer"); return; }
+                if (readerState.webFull) { toggleWebFullscreen(); return; }
                 if (readerState.panelOpen) { setPanelOpen(false); return; }
                 closeReader(); return;
             }
             if (readerState.mode === "pdfjs" && !isTypingTarget(e.target)) {
-                if (readerState.tool === "pointer" && (e.key === "ArrowLeft" || e.key === "PageUp")) { e.preventDefault(); goPage(readerState.page - 1); }
-                else if (readerState.tool === "pointer" && (e.key === "ArrowRight" || e.key === "PageDown")) { e.preventDefault(); goPage(readerState.page + 1); }
+                if (readerState.tool === "pointer" && (e.key === "ArrowLeft" || e.key === "PageUp")) { e.preventDefault(); stepPage(-1); }
+                else if (readerState.tool === "pointer" && (e.key === "ArrowRight" || e.key === "PageDown")) { e.preventDefault(); stepPage(1); }
                 else if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(readerState.zoom + ZOOM_STEP); }
                 else if (e.key === "-" || e.key === "_") { e.preventDefault(); setZoom(readerState.zoom - ZOOM_STEP); }
                 else if (e.key === "0") { e.preventDefault(); setZoom(1); }
-                else if (e.key === "b" || e.key === "B") { e.preventDefault(); toggleBookmark(readerState.page); }
+                else if (e.key === "b" || e.key === "B") { e.preventDefault(); toggleBookmark(activePageNum()); }
                 else if (e.key === "p" || e.key === "P") { e.preventDefault(); setTool(readerState.tool === "pen" ? "pointer" : "pen"); }
                 else if (e.key === "h" || e.key === "H") { e.preventDefault(); setTool(readerState.tool === "highlighter" ? "pointer" : "highlighter"); }
                 else if (e.key === "e" || e.key === "E") { e.preventDefault(); setTool(readerState.tool === "eraser" ? "pointer" : "eraser"); }
+                else if (e.key === "f" || e.key === "F") { e.preventDefault(); toggleWebFullscreen(); }
             }
             return;
         }
