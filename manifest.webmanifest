@@ -25,8 +25,8 @@
   ],
   "shortcuts": [
     {
-      "name": "软件分享",
-      "short_name": "软件分享",
+      "name": "Che's App Store",
+      "short_name": "App Store",
       "url": "/software/",
       "icons": [
         {

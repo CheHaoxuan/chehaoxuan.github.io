@@ -3,18 +3,18 @@
 <html lang="zh" data-theme="light">
 <head>
     <meta charset="utf-8" />
-    <title>软件分享 | Che&#39;s Terminal</title>
+    <title>Che&#39;s App Store | Che&#39;s Terminal</title>
     <meta name="author" content="CheHaoxuan" />
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD17.3" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD17.3" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD18.13" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD18.13" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD17.3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD18.13" />
     <script>
 (function () {
     try {
@@ -29,9 +29,9 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD17.3" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD18.13" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD17.3" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD18.13" />
 
 
 
@@ -60,7 +60,7 @@
             
             <li><a href="/categories/" class="">书签页</a></li>
             
-            <li><a href="/software/" class="active">软件分享</a></li>
+            <li><a href="/software/" class="active">Che&#39;s App Store</a></li>
             
             <li><a href="/tools/" class="">工具箱</a></li>
             
@@ -96,7 +96,7 @@
                 
                 <li><a href="/categories/">书签页</a></li>
                 
-                <li><a href="/software/">软件分享</a></li>
+                <li><a href="/software/">Che&#39;s App Store</a></li>
                 
                 <li><a href="/tools/">工具箱</a></li>
                 
@@ -232,7 +232,7 @@
                     <div class="as-date-eyebrow" id="as-date-eyebrow">EXPLORE · CHE'S APP STORE</div>
                     <h1 class="as-page-title" id="as-page-title">探索</h1>
                 </div>
-                <span class="as-meta-pill">原创应用与客户端 · 共 8 款</span>
+                <span class="as-meta-pill">原创应用与客户端</span>
             </header>
 
             
@@ -652,11 +652,18 @@
     <div id="as-detail-page" class="as-dp" hidden role="dialog" aria-modal="true" aria-labelledby="as-dp-title">
         <header class="as-dp-topbar" id="as-dp-topbar">
             <button id="as-dp-back" class="as-dp-back" type="button" aria-label="返回应用列表"><i class="fa-solid fa-chevron-left"></i></button>
-            <button id="as-dp-top-center" class="as-dp-topbar-center" type="button" aria-label="回到顶部">
+            <button id="as-dp-top-center" class="as-dp-topbar-center" type="button" aria-label="应用选项" aria-haspopup="menu" aria-expanded="false" aria-controls="as-dp-top-menu">
                 <img id="as-dp-top-icon" class="as-dp-top-icon" src="" alt="" />
                 <span class="as-dp-top-name" id="as-dp-top-name"></span>
                 <i class="fa-solid fa-chevron-down as-dp-top-caret"></i>
             </button>
+            <div class="as-dp-top-menu" id="as-dp-top-menu" role="menu" aria-label="应用选项" hidden>
+                <button type="button" class="as-dp-menu-item" role="menuitem" data-dp-menu="write"><i class="fa-regular fa-pen-to-square"></i><span>撰写评论</span></button>
+                <button type="button" class="as-dp-menu-item" role="menuitem" data-dp-menu="share"><i class="fa-solid fa-arrow-up-from-bracket"></i><span>复制链接</span></button>
+                <button type="button" class="as-dp-menu-item" role="menuitem" data-dp-menu="top"><i class="fa-solid fa-arrow-up"></i><span>回到顶部</span></button>
+                <div class="as-dp-menu-sep" role="separator"></div>
+                <button type="button" class="as-dp-menu-item" role="menuitem" data-dp-menu="back"><i class="fa-solid fa-chevron-left"></i><span>返回全部应用</span></button>
+            </div>
             <div class="as-dp-topbar-actions">
                 <a id="as-dp-top-get" class="as-dp-get as-dp-get-sm" href="#" download>获取</a>
                 <button id="as-dp-share" class="as-dp-icon-btn" type="button" aria-label="复制链接" title="复制链接"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
@@ -710,14 +717,56 @@
                 </aside>
             </section>
 
-            <section class="as-dp-section">
-                <div class="as-dp-section-head"><h2>评分及评论</h2></div>
-                <p class="as-dp-empty-note">此 App 尚未收到足够的评分或评论，无法显示整体评分。</p>
-                <div class="as-dp-rate-row">
-                    <span class="as-dp-rate-label">点按以评价：</span>
-                    <span class="as-dp-stars" aria-hidden="true"><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></span>
-                    <a class="as-dp-rate-link" href="/about/"><i class="fa-regular fa-pen-to-square"></i> 撰写评论</a>
+            <section class="as-dp-section as-dp-reviews" id="as-dp-reviews-section" aria-labelledby="as-dp-reviews-title">
+                <div class="as-dp-section-head">
+                    <h2 id="as-dp-reviews-title">评分及评论</h2>
+                    <button class="as-review-write" id="as-dp-review-write" type="button" aria-expanded="false" aria-controls="as-dp-review-form"><i class="fa-regular fa-pen-to-square"></i> 撰写评论</button>
                 </div>
+                <div class="as-review-summary" id="as-dp-review-summary" aria-live="polite">
+                    <p class="as-review-loading">正在加载评分与评论…</p>
+                </div>
+                <form class="as-review-form" id="as-dp-review-form" hidden novalidate>
+                    <div class="as-review-form-head">
+                        <div>
+                            <h3>撰写评论</h3>
+                            <p class="as-review-form-app" id="as-dp-review-app"></p>
+                        </div>
+                        <button class="as-review-form-close" id="as-dp-review-cancel-top" type="button" aria-label="关闭评论表单"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="as-review-field">
+                        <span class="as-review-label" id="as-dp-review-rate-label">你的评分 <em>*</em></span>
+                        <div class="as-review-star-picker" id="as-dp-review-star-picker" role="radiogroup" aria-labelledby="as-dp-review-rate-label">
+                            <button type="button" class="as-review-star-btn" data-star="1" role="radio" aria-checked="false" aria-label="1 星" tabindex="0"><i class="fa-regular fa-star"></i></button>
+                            <button type="button" class="as-review-star-btn" data-star="2" role="radio" aria-checked="false" aria-label="2 星" tabindex="-1"><i class="fa-regular fa-star"></i></button>
+                            <button type="button" class="as-review-star-btn" data-star="3" role="radio" aria-checked="false" aria-label="3 星" tabindex="-1"><i class="fa-regular fa-star"></i></button>
+                            <button type="button" class="as-review-star-btn" data-star="4" role="radio" aria-checked="false" aria-label="4 星" tabindex="-1"><i class="fa-regular fa-star"></i></button>
+                            <button type="button" class="as-review-star-btn" data-star="5" role="radio" aria-checked="false" aria-label="5 星" tabindex="-1"><i class="fa-regular fa-star"></i></button>
+                        </div>
+                        <span class="as-review-rate-hint" id="as-dp-review-rate-hint">点按星星选择评分</span>
+                    </div>
+                    <div class="as-review-row">
+                        <label class="as-review-field">
+                            <span class="as-review-label">昵称 <em>*</em></span>
+                            <input id="as-dp-review-nick" class="as-review-input" type="text" maxlength="24" autocomplete="nickname" placeholder="怎么称呼你" />
+                        </label>
+                        <label class="as-review-field">
+                            <span class="as-review-label">邮箱或 QQ 号 <span class="as-review-opt">选填 · 仅用于头像</span></span>
+                            <input id="as-dp-review-mail" class="as-review-input" type="text" maxlength="64" inputmode="email" autocomplete="email" placeholder="不会公开显示" />
+                        </label>
+                    </div>
+                    <label class="as-review-field">
+                        <span class="as-review-label">评论内容 <em>*</em></span>
+                        <textarea id="as-dp-review-content" class="as-review-textarea" rows="4" maxlength="493" placeholder="说说你的使用体验…"></textarea>
+                        <span class="as-review-counter" id="as-dp-review-counter">0 / 493</span>
+                    </label>
+                    <div class="as-review-cap-host" id="as-dp-review-cap" aria-live="polite"></div>
+                    <p class="as-review-form-msg" id="as-dp-review-msg" role="alert" hidden></p>
+                    <div class="as-review-form-actions">
+                        <button type="button" class="as-review-btn-ghost" id="as-dp-review-cancel">取消</button>
+                        <button type="submit" class="as-review-btn-primary" id="as-dp-review-submit">提交评论</button>
+                    </div>
+                </form>
+                <div class="as-review-list" id="as-dp-review-list"></div>
             </section>
 
             <section class="as-dp-section">
@@ -765,10 +814,10 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD17.3"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD17.3" defer></script>
+    <script src="/js/main.js?v=V.26UD18.13"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD18.13" defer></script>
     
-    <script src="/js/appstore.js?v=V.26UD17.3"></script>
+    <script src="/js/appstore.js?v=V.26UD18.13"></script>
     
     
     

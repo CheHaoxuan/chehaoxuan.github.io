@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD17.3" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD17.3" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD18.13" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD18.13" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD17.3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD18.13" />
     <script>
 (function () {
     try {
@@ -29,13 +29,13 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD17.3" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD18.13" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD17.3" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD18.13" />
 
 
 
-<link rel="stylesheet" href="/css/ai.css?v=V.26UD17.3" />
+<link rel="stylesheet" href="/css/ai.css?v=V.26UD18.13" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -62,7 +62,7 @@
             
             <li><a href="/categories/" class="">书签页</a></li>
             
-            <li><a href="/software/" class="">软件分享</a></li>
+            <li><a href="/software/" class="">Che&#39;s App Store</a></li>
             
             <li><a href="/tools/" class="">工具箱</a></li>
             
@@ -98,7 +98,7 @@
                 
                 <li><a href="/categories/">书签页</a></li>
                 
-                <li><a href="/software/">软件分享</a></li>
+                <li><a href="/software/">Che&#39;s App Store</a></li>
                 
                 <li><a href="/tools/">工具箱</a></li>
                 
@@ -219,34 +219,35 @@
                         <button id="ai-img-btn" class="ai-img-btn" type="button" title="上传图片或文档（PDF / Word / PPT / Excel / 文本 / 截图）" aria-label="上传图片或文档">
                             <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 8.6l-5.9 5.9a3.2 3.2 0 0 1-4.5-4.5l6.6-6.6a2.1 2.1 0 1 1 3 3L7.5 13a1 1 0 0 1-1.5-1.4l5.6-5.6"/></svg>
                         </button>
+                        <button id="ai-web-btn" class="ai-web-btn" type="button" aria-pressed="false" title="联网检索：回答前搜索网页并标注来源">
+                            <svg class="as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><ellipse cx="10" cy="10" rx="3.2" ry="7"/><path d="M3.4 10h13.2"/></svg>
+                            <span>联网检索</span>
+                        </button>
                         <span id="ai-status-hint" class="ai-status-hint">支持图片、PDF、Word 等文档，记录仅存本地</span>
                     </div>
                     <div class="ai-composer-right">
                         <div class="ai-picker" id="ai-mode-picker">
-                            <button id="ai-mode-btn" class="ai-mode-pill" type="button" aria-haspopup="true" aria-expanded="false" title="切换模式或模型">
+                            <button id="ai-mode-btn" class="ai-mode-pill" type="button" aria-haspopup="dialog" aria-expanded="false" title="切换模式或模型">
+                                <span class="ai-mode-dot" aria-hidden="true"></span>
                                 <span id="ai-mode-label">自动</span>
                                 <i class="fa-solid fa-chevron-down ai-mode-caret"></i>
                             </button>
-                            <div id="ai-mode-menu" class="ai-mode-menu" hidden role="menu">
-                                <div id="ai-pane-modes" class="ai-menu-pane">
-                                    <div id="ai-mode-list"></div>
-                                    <div class="ai-menu-sep"></div>
-                                    <button type="button" class="ai-menu-subbtn" data-open-pane="think">
-                                        <span>思考等级</span>
-                                        <span class="ai-menu-val"><em id="ai-think-val">高</em><i class="fa-solid fa-chevron-right"></i></span>
-                                    </button>
-                                    <button type="button" class="ai-menu-subbtn" data-open-pane="models">
-                                        <span>指定具体模型</span>
-                                        <span class="ai-menu-val"><em id="ai-model-count"></em><i class="fa-solid fa-chevron-right"></i></span>
-                                    </button>
+                            <div id="ai-mode-menu" class="ai-mode-menu ai-palette" hidden role="dialog" aria-label="选择模式与模型">
+                                <div class="ai-pal-searchwrap">
+                                    <i class="fa-solid fa-magnifying-glass ai-pal-searchico" aria-hidden="true"></i>
+                                    <input id="ai-pal-search" class="ai-pal-search" type="text" placeholder="搜索模型或模式…" autocomplete="off" spellcheck="false" aria-label="搜索模型或模式" />
+                                    <kbd class="ai-pal-esc">Esc</kbd>
                                 </div>
-                                <div id="ai-pane-think" class="ai-menu-pane" hidden>
-                                    <button type="button" class="ai-menu-back" data-open-pane="modes"><i class="fa-solid fa-chevron-left"></i><span>思考等级</span></button>
-                                    <div id="ai-think-list"></div>
-                                </div>
-                                <div id="ai-pane-models" class="ai-menu-pane" hidden>
-                                    <button type="button" class="ai-menu-back" data-open-pane="modes"><i class="fa-solid fa-chevron-left"></i><span>指定具体模型</span></button>
-                                    <div id="ai-manual-list" class="ai-manual-list"></div>
+                                <div id="ai-pal-modes" class="ai-pal-modes" role="group" aria-label="模式"></div>
+                                <div id="ai-pal-list" class="ai-pal-list" role="listbox" aria-label="模式与模型"></div>
+                                <div class="ai-pal-foot">
+                                    <div class="ai-pal-think" role="group" aria-label="思考等级">
+                                        <span class="ai-pal-think-lbl"><i class="fa-solid fa-bolt" aria-hidden="true"></i>思考</span>
+                                        <button type="button" class="ai-pal-think-btn" data-pick-think="low">低</button>
+                                        <button type="button" class="ai-pal-think-btn" data-pick-think="medium">中</button>
+                                        <button type="button" class="ai-pal-think-btn" data-pick-think="high">高</button>
+                                    </div>
+                                    <div class="ai-pal-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 确认</span></div>
                                 </div>
                             </div>
                         </div>
@@ -296,13 +297,13 @@
                             <label>快捷选择平台（自动填地址与模型）</label>
                             <div class="ai-prov-grid" id="ai-prov-grid">
                                 <button type="button" class="ai-prov-btn" data-prov="modelscope">魔搭社区</button>
-                                <button type="button" class="ai-prov-btn" data-prov="gemini">Gemini</button>
+                                <button type="button" class="ai-prov-btn" data-prov="deepseek">DeepSeek</button>
                                 <button type="button" class="ai-prov-btn" data-prov="zhipu">智谱免费</button>
                                 <button type="button" class="ai-prov-btn" data-prov="zhipuv">智谱识图</button>
                                 <button type="button" class="ai-prov-btn" data-prov="groq">Groq 极速</button>
                                 <button type="button" class="ai-prov-btn" data-prov="openrouter">OpenRouter</button>
                                 <button type="button" class="ai-prov-btn" data-prov="siliconflow">硅基流动</button>
-                                <button type="button" class="ai-prov-btn" data-prov="deepseek">DeepSeek</button>
+                                <button type="button" class="ai-prov-btn" data-prov="gemini">Gemini</button>
                             </div>
                         </div>
                         <div class="ai-set-field">
@@ -404,7 +405,7 @@
                     <button id="ai-prev-close" class="as-modal-close ai-prev-x" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <iframe id="ai-preview-frame" class="ai-preview-frame" sandbox="allow-scripts" title="代码实时运行预览"></iframe>
+            <iframe id="ai-preview-frame" class="ai-preview-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock" title="代码实时运行预览"></iframe>
         </div>
     </div>
 </div>
@@ -415,13 +416,13 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD17.3"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD17.3" defer></script>
+    <script src="/js/main.js?v=V.26UD18.13"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD18.13" defer></script>
     
     
     
-    <script src="/js/ai-docs.js?v=V.26UD17.3"></script>
-    <script src="/js/ai.js?v=V.26UD17.3"></script>
+    <script src="/js/ai-docs.js?v=V.26UD18.13"></script>
+    <script src="/js/ai.js?v=V.26UD18.13"></script>
     
     
     
