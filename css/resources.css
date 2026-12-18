@@ -370,11 +370,13 @@ html[data-theme="dark"] .bk-ring-bg { stroke: rgba(255, 255, 255, 0.14); }
 .bk-reader-progress { color: var(--bk-text-2); font-size: 12px; font-variant-numeric: tabular-nums; margin-right: 6px; }
 .bk-reader-body { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
 .bk-reader-stage {
-    align-items: center; background: #e8e8ed; display: flex; flex: 1; justify-content: center; min-height: 0; min-width: 0;
+    background: #e8e8ed; display: block; flex: 1; min-height: 0; min-width: 0;
     overflow: auto; padding: 22px; position: relative;
 }
 html[data-theme="dark"] .bk-reader-stage { background: #1b1b1d; }
-.bk-canvas-wrap { flex-shrink: 0; line-height: 0; margin: auto; position: relative; }
+.bk-reader-stage.is-pannable { cursor: grab; }
+.bk-reader-stage.is-panning, .bk-reader-stage.is-panning * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.bk-canvas-wrap { flex-shrink: 0; line-height: 0; margin: 0 auto; position: relative; }
 .bk-canvas-wrap[hidden] { display: none; }
 .bk-reader-canvas { background: #ffffff; display: block; max-width: none; }
 .bk-draw-canvas { height: 100%; inset: 0; pointer-events: none; position: absolute; touch-action: none; width: 100%; z-index: 2; }

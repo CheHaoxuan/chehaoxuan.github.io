@@ -512,10 +512,11 @@
         editingNoteId: "", pendingPos: null, noteColor: "#ffd60a", activeNoteId: "",
         tool: "pointer", drawColor: "#1d1d1f", drawWidth: 1, drawCssW: 0, drawCssH: 0,
         undoStack: [], redoStack: [], thumbs: {}, thumbToken: 0, thumbObserver: null, thumbQueue: [], thumbBusy: false, thumbActiveToken: 0,
-        webFull: false, activePage: 1, pageLayout: null, spread: false, renderedKey: ""
+        webFull: false, activePage: 1, pageLayout: null, spread: false, renderedKey: "", zoomFocus: null
     };
     var PEN_WIDTHS = [0.0022, 0.004, 0.0068], HL_WIDTHS = [0.02, 0.032, 0.046];
     var drawingState = { active: false, stroke: null, before: null, erasedAny: false };
+    var zoomWheelTimer = null, zoomWheelPoint = null, stagePan = null;
 
     function loadPdfJs() {
         if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -602,6 +603,7 @@
         updateFullscreenBtn();
         if (rs.mode === "pdfjs") {
             rs.renderedKey = "";
+            rs.zoomFocus = null;
             rs.activePage = activePageNum();
             renderReaderPage();
         }
@@ -619,7 +621,8 @@
         rs.activePage = rs.page;
         rs.total = Math.max(0, Number(st.total) || 0);
         rs.zoom = 1; rs.outline = null; rs.outlineLoaded = false; rs.annotating = false; rs.editingNoteId = ""; rs.pendingPos = null; rs.activeNoteId = ""; rs.noteColor = "#ffd60a";
-        rs.webFull = false; rs.pageLayout = null; rs.spread = false; rs.renderedKey = "";
+        rs.webFull = false; rs.pageLayout = null; rs.spread = false; rs.renderedKey = ""; rs.zoomFocus = null;
+        if (zoomWheelTimer) { clearTimeout(zoomWheelTimer); zoomWheelTimer = null; zoomWheelPoint = null; }
         updateFullscreenBtn();
         if (spreadBadge) spreadBadge.hidden = true;
         rs.panelTab = "thumbs"; rs.tool = "pointer"; rs.drawColor = "#1d1d1f"; rs.drawWidth = 1;
@@ -736,12 +739,22 @@
         if (token !== rs.renderToken || !rs.open) return;
         if (readerWrap) readerWrap.hidden = false;
         if (readerLoading) readerLoading.hidden = true;
-        readerStage.scrollTop = 0;
-        readerStage.scrollLeft = 0;
         rs.renderedKey = renderedKey;
         setupDrawCanvas();
         renderPins();
         updateActiveThumb();
+        var zf = rs.zoomFocus; rs.zoomFocus = null;
+        if (zf) {
+            var srect = readerStage.getBoundingClientRect(), wrect = readerWrap.getBoundingClientRect();
+            var contentLeft = (wrect.left - srect.left) + readerStage.scrollLeft;
+            var contentTop = (wrect.top - srect.top) + readerStage.scrollTop;
+            readerStage.scrollLeft = Math.max(0, contentLeft + zf.u * wrect.width - (zf.cx - srect.left));
+            readerStage.scrollTop = Math.max(0, contentTop + zf.v * wrect.height - (zf.cy - srect.top));
+        } else {
+            readerStage.scrollTop = 0;
+            readerStage.scrollLeft = 0;
+        }
+        readerStage.classList.toggle("is-pannable", (readerStage.scrollWidth > readerStage.clientWidth + 2 || readerStage.scrollHeight > readerStage.clientHeight + 2) && rs.tool === "pointer");
         var act = activePageNum();
         var spread = isSpreadMode();
         var visibleEnd = spread ? Math.min(rs.total, rs.page + 1) : act;
@@ -855,6 +868,7 @@
             return;
         }
         rs.page = start;
+        rs.zoomFocus = null;
         renderReaderPage();
     }
     function stepPage(dir) {
@@ -943,10 +957,46 @@
         if (zoomOutBtn) zoomOutBtn.disabled = (readerState.zoom || 1) <= ZOOM_MIN + 0.001;
         if (zoomInBtn) zoomInBtn.disabled = (readerState.zoom || 1) >= ZOOM_MAX - 0.001;
     }
-    function setZoom(z) {
-        readerState.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(z * 100) / 100));
+    function zoomFocusFromPoint(cx, cy) {
+        var r = readerWrap ? readerWrap.getBoundingClientRect() : null;
+        if (!r || r.width < 2 || r.height < 2) return null;
+        return {
+            u: Math.max(0, Math.min(1, (cx - r.left) / r.width)),
+            v: Math.max(0, Math.min(1, (cy - r.top) / r.height)),
+            cx: cx, cy: cy
+        };
+    }
+    function setZoom(z, cx, cy) {
+        var rs = readerState;
+        if (zoomWheelTimer) { clearTimeout(zoomWheelTimer); zoomWheelTimer = null; zoomWheelPoint = null; }
+        var next = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(z * 100) / 100));
+        if (next === rs.zoom) { updateZoomUI(); return; }
+        var sr = readerStage.getBoundingClientRect();
+        if (cx === undefined || cy === undefined) { cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2; }
+        rs.zoomFocus = zoomFocusFromPoint(cx, cy);
+        rs.zoom = next;
         updateZoomUI();
-        if (readerState.open && readerState.mode === "pdfjs") renderReaderPage();
+        if (rs.open && rs.mode === "pdfjs") { rs.renderedKey = ""; renderReaderPage(); }
+    }
+    function queueWheelZoom(z, cx, cy) {
+        var rs = readerState;
+        if (!rs.open || rs.mode !== "pdfjs") return;
+        var next = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(z * 100) / 100));
+        rs.zoom = next;
+        updateZoomUI();
+        zoomWheelPoint = { cx: cx, cy: cy };
+        if (zoomWheelTimer) clearTimeout(zoomWheelTimer);
+        zoomWheelTimer = setTimeout(function () {
+            zoomWheelTimer = null;
+            var r2 = readerState;
+            if (!r2.open || r2.mode !== "pdfjs") { zoomWheelPoint = null; return; }
+            var sr = readerStage.getBoundingClientRect();
+            var p = zoomWheelPoint || { cx: sr.left + sr.width / 2, cy: sr.top + sr.height / 2 };
+            zoomWheelPoint = null;
+            r2.zoomFocus = zoomFocusFromPoint(p.cx, p.cy);
+            r2.renderedKey = "";
+            renderReaderPage();
+        }, 70);
     }
     function renderPins() {
         if (!readerPins) return;
@@ -1304,6 +1354,8 @@
         st.classList.toggle("tool-pen", drawing && rs.tool === "pen");
         st.classList.toggle("tool-highlighter", drawing && rs.tool === "highlighter");
         st.classList.toggle("tool-eraser", drawing && rs.tool === "eraser");
+        var canPan = rs.open && rs.mode === "pdfjs" && !drawing && !rs.annotating && rs.tool === "pointer" && (st.scrollWidth > st.clientWidth + 2 || st.scrollHeight > st.clientHeight + 2);
+        st.classList.toggle("is-pannable", canPan);
     }
     function updateDrawbarUI() {
         var rs = readerState;
@@ -1695,8 +1747,52 @@
     if (zoomOutBtn) zoomOutBtn.addEventListener("click", function () { setZoom(readerState.zoom - ZOOM_STEP); });
     if (zoomInBtn) zoomInBtn.addEventListener("click", function () { setZoom(readerState.zoom + ZOOM_STEP); });
     if (zoomFitBtn) zoomFitBtn.addEventListener("click", function () { setZoom(1); });
+    if (reader) reader.addEventListener("wheel", function (e) {
+        var rs = readerState;
+        if (!rs.open || rs.mode !== "pdfjs") return;
+        if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            var delta = Number(e.deltaY) || 0;
+            if (!delta) return;
+            var stepSize = Math.min(0.25, Math.max(0.06, Math.abs(delta) / 420));
+            queueWheelZoom(rs.zoom + (delta < 0 ? stepSize : -stepSize), e.clientX, e.clientY);
+        }
+    }, { passive: false });
+    if (readerStage) {
+        readerStage.addEventListener("pointerdown", function (e) {
+            var rs = readerState;
+            if (!rs.open || rs.mode !== "pdfjs" || rs.tool !== "pointer" || rs.annotating) return;
+            if (e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
+            if (e.target.closest && e.target.closest(".bk-pin")) return;
+            var canScroll = readerStage.scrollWidth > readerStage.clientWidth + 2 || readerStage.scrollHeight > readerStage.clientHeight + 2;
+            if (!canScroll) return;
+            stagePan = { id: e.pointerId, x: e.clientX, y: e.clientY, left: readerStage.scrollLeft, top: readerStage.scrollTop };
+            try { readerStage.setPointerCapture(e.pointerId); } catch (err) {}
+            readerStage.classList.add("is-panning");
+            e.preventDefault();
+        });
+        readerStage.addEventListener("pointermove", function (e) {
+            if (!stagePan || e.pointerId !== stagePan.id) return;
+            e.preventDefault();
+            readerStage.scrollLeft = stagePan.left - (e.clientX - stagePan.x);
+            readerStage.scrollTop = stagePan.top - (e.clientY - stagePan.y);
+        });
+        function endStagePan(e) {
+            if (!stagePan) return;
+            try { if (readerStage.hasPointerCapture && readerStage.hasPointerCapture(stagePan.id)) readerStage.releasePointerCapture(stagePan.id); } catch (err) {}
+            stagePan = null;
+            readerStage.classList.remove("is-panning");
+        }
+        readerStage.addEventListener("pointerup", endStagePan);
+        readerStage.addEventListener("pointercancel", endStagePan);
+    }
     document.addEventListener("keydown", function (e) {
         if (readerState.open) {
+            if ((e.metaKey || e.ctrlKey) && !e.altKey && readerState.mode === "pdfjs") {
+                if (e.key === "+" || e.key === "=") { e.preventDefault(); e.stopPropagation(); setZoom(readerState.zoom + ZOOM_STEP); return; }
+                if (e.key === "-" || e.key === "_") { e.preventDefault(); e.stopPropagation(); setZoom(readerState.zoom - ZOOM_STEP); return; }
+                if (e.key === "0") { e.preventDefault(); e.stopPropagation(); setZoom(1); return; }
+            }
             if (noteEditor && !noteEditor.hidden) {
                 if (e.key === "Escape") { e.preventDefault(); closeNoteEditor(); }
                 return;
