@@ -147,7 +147,11 @@
                     autoCovers[id] = url;
                     try { localStorage.setItem("che-book-auto-cover:" + id, url); } catch (e) {}
                     var imgs = document.querySelectorAll('img[data-cover-book="' + id + '"]');
-                    Array.prototype.forEach.call(imgs, function (img) { img.src = url; img.hidden = false; });
+                    Array.prototype.forEach.call(imgs, function (img) {
+                        img.style.opacity = "0";
+                        img.src = url; img.hidden = false;
+                        requestAnimationFrame(function () { requestAnimationFrame(function () { img.style.opacity = "1"; }); });
+                    });
                     try { doc.destroy(); } catch (e) {}
                 });
             });
@@ -459,7 +463,7 @@
         var st = getBookState(book.id);
         if (action === "read") {
             closeSheet(true);
-            openReader(book);
+            openReader(book, findBookTrigger(book.id));
             return;
         }
         if (action === "want") {
@@ -487,6 +491,7 @@
     });
 
     /* ---------- PDF reader ---------- */
+    var goalModal = $("bk-goal-modal"), goalInput = $("bk-goal-input"), goalRange = $("bk-goal-range"), goalPresets = $("bk-goal-presets");
     var reader = $("bk-reader"), readerScrim = $("bk-reader-scrim"), readerStage = $("bk-reader-stage");
     var readerWrap = $("bk-reader-wrap"), readerPins = $("bk-reader-pins");
     var readerCanvas = $("bk-reader-canvas"), readerLoading = $("bk-reader-loading"), readerLoadingText = $("bk-reader-loading-text");
@@ -517,6 +522,8 @@
     var PEN_WIDTHS = [0.0022, 0.004, 0.0068], HL_WIDTHS = [0.02, 0.032, 0.046];
     var drawingState = { active: false, stroke: null, before: null, erasedAny: false };
     var zoomWheelTimer = null, zoomWheelPoint = null, stagePan = null;
+    var readerOpenAnim = null, readerCloseAnim = null, readerCloseFade = null, readerClosing = false, readerPanelRect = null;
+    var goalDraft = 30;
 
     function loadPdfJs() {
         if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -609,11 +616,121 @@
         }
     }
 
-    function openReader(bookOrId) {
+    function goalModalOpen() { return !!(goalModal && !goalModal.hidden); }
+    function clampGoal(v) {
+        v = Number(v);
+        if (!Number.isFinite(v)) v = 30;
+        v = Math.round(v / 5) * 5 || 5;
+        return Math.max(5, Math.min(300, v));
+    }
+    function syncGoalDraftUI(fromInput) {
+        goalDraft = clampGoal(goalDraft);
+        if (goalInput) {
+            if (fromInput) {
+                var raw = Number(goalInput.value);
+                if (Number.isFinite(raw)) goalDraft = Math.max(5, Math.min(300, Math.round(raw / 5) * 5 || 5));
+            } else {
+                goalInput.value = String(goalDraft);
+            }
+        }
+        if (goalRange) goalRange.value = String(goalDraft);
+        if (goalPresets) Array.prototype.forEach.call(goalPresets.querySelectorAll("[data-goal-preset]"), function (b) {
+            b.classList.toggle("is-active", Number(b.getAttribute("data-goal-preset")) === goalDraft);
+        });
+    }
+    function openGoalModal() {
+        if (!goalModal) return;
+        closeSheet();
+        goalDraft = clampGoal(state.goal || 30);
+        syncGoalDraftUI(false);
+        goalModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        setTimeout(function () {
+            if (goalInput && goalModalOpen()) {
+                try { goalInput.focus({ preventScroll: true }); goalInput.select(); } catch (e) { try { goalInput.focus(); } catch (e2) {} }
+            }
+        }, 60);
+    }
+    function closeGoalModal() {
+        if (!goalModalOpen()) return;
+        goalModal.hidden = true;
+        if (!sheetOpen() && !readerState.open) document.body.style.overflow = "";
+    }
+    function saveGoalModal() {
+        if (!goalModalOpen()) return;
+        var raw = goalInput ? goalInput.value.trim() : "";
+        var val = Number(raw);
+        if (!raw || !Number.isFinite(val) || val < 5 || val > 300) {
+            if (goalInput) {
+                goalInput.classList.remove("is-error"); void goalInput.offsetWidth; goalInput.classList.add("is-error");
+                setTimeout(function () { goalInput.classList.remove("is-error"); }, 700);
+                try { goalInput.focus(); } catch (e) {}
+            }
+            return;
+        }
+        state.goal = clampGoal(val);
+        saveState();
+        closeGoalModal();
+        renderHome();
+    }
+    function flipTriggerFrom(el) {
+        if (!el) return null;
+        var target = el;
+        if (el.closest) {
+            var book = el.closest(".bk-book");
+            if (book) { var cv = book.querySelector(".bk-cover"); if (cv) target = cv; }
+            else {
+                var cont = el.closest(".bk-cont-card");
+                if (cont) { var cc = cont.querySelector(".bk-cont-cover"); if (cc) target = cc; }
+            }
+        }
+        var r = target.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return null;
+        var rad = 10;
+        try { rad = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 10; } catch (e) {}
+        rad = Math.max(8, Math.min(22, rad || 10));
+        return { left: r.left, top: r.top, width: r.width, height: r.height, radius: rad };
+    }
+    function findBookTrigger(id) {
+        var els = document.querySelectorAll('[data-bk-open="' + id + '"]');
+        var first = null;
+        for (var i = 0; i < els.length; i++) {
+            var el = els[i];
+            if (el.offsetParent !== null) {
+                var r = el.getBoundingClientRect();
+                if (r.width > 2 && r.height > 2) return el;
+                if (!first) first = el;
+            }
+        }
+        return first;
+    }
+    function rectToTransform(rect, panel) {
+        var sx = Math.max(0.001, rect.width / panel.width), sy = Math.max(0.001, rect.height / panel.height);
+        var tx = rect.left - panel.left, ty = rect.top - panel.top;
+        return { transform: "translate(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px) scale(" + sx.toFixed(5) + ", " + sy.toFixed(5) + ")" };
+    }
+    function clearReaderAnimStyles() {
+        if (!reader) return;
+        reader.style.transform = ""; reader.style.opacity = ""; reader.style.borderRadius = ""; reader.style.boxShadow = "";
+        reader.classList.remove("is-transform-anim");
+    }
+    function prefersReducedMotion() {
+        try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
+    }
+
+    function openReader(bookOrId, trigger) {
         var book = typeof bookOrId === "string" ? bookById[bookOrId] : bookOrId;
-        if (!book || readerState.open) return;
+        if (!book || readerState.open || readerClosing) return;
         closeSheet(true);
         var rs = readerState;
+        if (readerOpenAnim) { var oa0 = readerOpenAnim; readerOpenAnim = null; try { oa0.cancel(); } catch (e) {} }
+        if (readerCloseAnim) { var ca0 = readerCloseAnim; readerCloseAnim = null; try { ca0.cancel(); } catch (e) {} }
+        if (readerCloseFade) { var cf0 = readerCloseFade; readerCloseFade = null; try { cf0.cancel(); } catch (e) {} }
+        clearReaderAnimStyles();
+        if (goalModalOpen()) closeGoalModal();
+        trigger = trigger || findBookTrigger(book.id);
+        rs.readerTrigger = trigger || null;
+        rs.readerReturnRect = flipTriggerFrom(trigger);
         rs.open = true; rs.book = book; rs.doc = null; rs.page = 1; rs.total = 0; rs.mode = "";
         var token = ++rs.token; rs.renderToken++;
         var st = getBookState(book.id);
@@ -622,6 +739,7 @@
         rs.total = Math.max(0, Number(st.total) || 0);
         rs.zoom = 1; rs.outline = null; rs.outlineLoaded = false; rs.annotating = false; rs.editingNoteId = ""; rs.pendingPos = null; rs.activeNoteId = ""; rs.noteColor = "#ffd60a";
         rs.webFull = false; rs.pageLayout = null; rs.spread = false; rs.renderedKey = ""; rs.zoomFocus = null;
+        readerClosing = false;
         if (zoomWheelTimer) { clearTimeout(zoomWheelTimer); zoomWheelTimer = null; zoomWheelPoint = null; }
         updateFullscreenBtn();
         if (spreadBadge) spreadBadge.hidden = true;
@@ -647,11 +765,45 @@
         updateZoomUI();
         updateBookmarkBtn();
         readerLoadingShow("正在打开 PDF…");
-        reader.hidden = false; readerScrim.hidden = false;
+        reader.hidden = false;
+        if (readerScrim) {
+            readerScrim.hidden = false;
+            readerScrim.classList.remove("is-open");
+            void readerScrim.offsetWidth;
+            readerScrim.classList.add("is-open");
+        }
+        shell.classList.add("bk-reader-open");
         document.body.style.overflow = "hidden";
         readerStage.scrollTop = 0;
         setPanelOpen(window.innerWidth > 900);
         updateDrawbarUI();
+        var finalRadius = 16, finalShadow = "0 30px 100px rgba(0, 0, 0, 0.5)";
+        try {
+            var rcs = getComputedStyle(reader);
+            finalRadius = parseFloat(rcs.borderTopLeftRadius) || 16;
+            if (rcs.boxShadow && rcs.boxShadow !== "none") finalShadow = rcs.boxShadow;
+        } catch (e) {}
+        var pr = reader.getBoundingClientRect();
+        readerPanelRect = { left: pr.left, top: pr.top, width: pr.width, height: pr.height };
+        if (rs.readerReturnRect && reader.animate && !prefersReducedMotion() && pr.width > 0 && pr.height > 0) {
+            var sr = rs.readerReturnRect, stT = rectToTransform(sr, readerPanelRect);
+            reader.style.transform = stT.transform;
+            reader.style.opacity = "0.32";
+            reader.style.borderRadius = sr.radius + "px";
+            reader.classList.add("is-transform-anim");
+            var openA = reader.animate([
+                { transform: stT.transform, opacity: 0.42, borderRadius: sr.radius + "px", boxShadow: "0 24px 76px rgba(0, 0, 0, 0.42)" },
+                { transform: "translate(0px, 0px) scale(1, 1)", opacity: 1, borderRadius: finalRadius + "px", boxShadow: finalShadow }
+            ], { duration: 880, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "both" });
+            readerOpenAnim = openA;
+            openA.onfinish = function () {
+                if (readerOpenAnim !== openA) return;
+                readerOpenAnim = null;
+                try { openA.cancel(); } catch (e) {}
+                clearReaderAnimStyles();
+            };
+            openA.oncancel = function () { if (readerOpenAnim === openA) readerOpenAnim = null; };
+        }
         startReaderTimer();
         st.updatedAt = Date.now();
         if (st.want) st.want = false;
@@ -770,7 +922,7 @@
     }
     function renderReaderPage() {
         var rs = readerState;
-        if (!rs.open || rs.mode !== "pdfjs" || !rs.doc) return;
+        if (!rs.open || readerClosing || rs.mode !== "pdfjs" || !rs.doc) return;
         var spread = isSpreadMode();
         rs.spread = spread;
         var act = activePageNum();
@@ -887,29 +1039,110 @@
     }
     function closeReader() {
         var rs = readerState;
-        if (!rs.open) return;
-        rs.open = false; rs.token++; rs.renderToken++;
-        stopReaderTimer();
-        saveState();
-        readerState.timer = null; readerState.ticks = 0;
+        if (!rs.open || readerClosing) return;
+        readerClosing = true;
+        var wasWebFull = !!rs.webFull;
+        var startTransform = "", startOpacity = "1", startRadius = 16, startShadow = "";
+        try {
+            var cs0 = getComputedStyle(reader);
+            if (cs0.transform && cs0.transform !== "none") startTransform = cs0.transform;
+            if (cs0.opacity) startOpacity = cs0.opacity;
+            var rr0 = parseFloat(cs0.borderTopLeftRadius); if (rr0) startRadius = rr0;
+            if (cs0.boxShadow && cs0.boxShadow !== "none") startShadow = cs0.boxShadow;
+        } catch (e) {}
+        if (readerOpenAnim) { var oa0 = readerOpenAnim; readerOpenAnim = null; try { oa0.cancel(); } catch (e) {} }
+        if (readerCloseAnim) { var ca0 = readerCloseAnim; readerCloseAnim = null; try { ca0.cancel(); } catch (e) {} }
+        if (readerCloseFade) { var cf0 = readerCloseFade; readerCloseFade = null; try { cf0.cancel(); } catch (e) {} }
+        clearReaderAnimStyles();
+        var panelRect;
+        try {
+            var pr = reader.getBoundingClientRect();
+            panelRect = { left: pr.left, top: pr.top, width: pr.width, height: pr.height };
+        } catch (e) { panelRect = readerPanelRect || { left: 0, top: 0, width: 0, height: 0 }; }
+        if (shell) shell.classList.remove("bk-reader-open");
+        if (readerScrim) readerScrim.classList.remove("is-open");
+        rs.open = false; rs.token++; rs.renderToken++; rs.webFull = false;
+        stopReaderTimer(); saveState(); readerState.timer = null; readerState.ticks = 0;
         rs.annotating = false; rs.tool = "pointer"; rs.thumbToken++;
-        rs.webFull = false; updateFullscreenBtn(); rs.pageLayout = null; rs.renderedKey = ""; rs.activePage = 1;
+        rs.pageLayout = null; rs.renderedKey = ""; rs.zoomFocus = null;
         disconnectThumbObserver();
         closeNoteEditor(true);
-        setPanelOpen(false);
-        try { if (rs.doc && rs.doc.destroy) rs.doc.destroy(); } catch (e) {}
-        rs.doc = null; rs.book = null; rs.mode = ""; rs.total = 0; rs.page = 1; rs.outline = null; rs.outlineLoaded = false; rs.zoom = 1;
-        rs.undoStack = []; rs.redoStack = []; rs.thumbs = {}; rs.drawCssW = 0; rs.drawCssH = 0;
-        drawingState = { active: false, stroke: null, before: null, erasedAny: false };
-        if (reader) reader.hidden = true;
-        if (readerScrim) readerScrim.hidden = true;
-        if (readerError) readerError.hidden = true;
-        if (readerWrap) readerWrap.hidden = true;
-        if (readerPins) readerPins.innerHTML = "";
-        if (drawCanvas) { try { drawCanvas.getContext("2d").clearRect(0, 0, drawCanvas.width, drawCanvas.height); } catch (e) {} }
-        if (readerFoot) readerFoot.hidden = true;
-        document.body.style.overflow = "";
-        renderAll();
+        if (annotateTip) annotateTip.hidden = true;
+        if (zoomWheelTimer) { clearTimeout(zoomWheelTimer); zoomWheelTimer = null; zoomWheelPoint = null; }
+        var endRect = rs.readerReturnRect;
+        var fadeStart = parseFloat(startOpacity) || 1;
+        var finishClose = function () {
+            clearReaderAnimStyles();
+            if (reader) { reader.hidden = true; reader.classList.remove("is-webfull"); }
+            if (readerScrim) { readerScrim.hidden = true; readerScrim.classList.remove("is-open"); }
+            if (readerPanel) { readerPanel.hidden = true; readerPanelBody.innerHTML = ""; }
+            if (readerPanelBtn) { readerPanelBtn.classList.remove("is-on"); readerPanelBtn.setAttribute("aria-pressed", "false"); }
+            try { if (rs.doc && rs.doc.destroy) rs.doc.destroy(); } catch (e) {}
+            rs.doc = null; rs.book = null; rs.mode = ""; rs.total = 0; rs.page = 1; rs.activePage = 1; rs.outline = null; rs.outlineLoaded = false; rs.zoom = 1;
+            rs.undoStack = []; rs.redoStack = []; rs.thumbs = {}; rs.drawCssW = 0; rs.drawCssH = 0; rs.spread = false; rs.pageLayout = null;
+            rs.readerReturnRect = null; rs.readerTrigger = null; rs.panelOpen = false;
+            drawingState = { active: false, stroke: null, before: null, erasedAny: false };
+            if (readerError) readerError.hidden = true;
+            if (readerWrap) readerWrap.hidden = true;
+            if (readerPins) readerPins.innerHTML = "";
+            if (drawCanvas) { try { drawCanvas.getContext("2d").clearRect(0, 0, drawCanvas.width, drawCanvas.height); } catch (e) {} }
+            if (readerFoot) readerFoot.hidden = true;
+            if (spreadBadge) spreadBadge.hidden = true;
+            if (drawbar) drawbar.classList.remove("is-disabled");
+            updateFullscreenBtn();
+            if (readerStage) readerStage.classList.remove("is-annotating", "is-drawing", "tool-pen", "tool-highlighter", "tool-eraser", "is-pannable", "is-panning");
+            document.body.style.overflow = "";
+            readerClosing = false;
+            stagePan = null;
+            renderAll();
+        };
+        if (reader.animate && !prefersReducedMotion()) {
+            if (endRect && panelRect.width > 0 && panelRect.height > 0) {
+                var endT = rectToTransform(endRect, panelRect);
+                var total = 640;
+                var moveFrames = [
+                    { transform: startTransform || "translate(0px, 0px) scale(1, 1)", borderRadius: startRadius + "px", boxShadow: startShadow || (wasWebFull ? "0 0 0 rgba(0, 0, 0, 0)" : "0 30px 100px rgba(0, 0, 0, 0.5)") },
+                    { transform: endT.transform, borderRadius: endRect.radius + "px", boxShadow: "0 24px 76px rgba(0, 0, 0, 0.42)" }
+                ];
+                var fadeFrames = [
+                    { opacity: fadeStart, offset: 0 },
+                    { opacity: fadeStart, offset: 0.72 },
+                    { opacity: 0, offset: 1 }
+                ];
+                reader.classList.add("is-transform-anim");
+                var clA = reader.animate(moveFrames, { duration: total, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both" });
+                readerCloseAnim = clA;
+                var clF = reader.animate(fadeFrames, { duration: total, easing: "linear", fill: "both" });
+                readerCloseFade = clF;
+                clA.onfinish = function () {
+                    if (readerCloseAnim !== clA) return;
+                    readerCloseAnim = null;
+                    if (readerCloseFade === clF) readerCloseFade = null;
+                    try { clA.cancel(); } catch (e) {}
+                    try { clF.cancel(); } catch (e) {}
+                    finishClose();
+                };
+                clA.oncancel = function () { if (readerCloseAnim === clA) readerCloseAnim = null; };
+                clF.onfinish = function () { if (readerCloseFade === clF) readerCloseFade = null; };
+                clF.oncancel = function () { if (readerCloseFade === clF) readerCloseFade = null; };
+            } else {
+                reader.classList.add("is-transform-anim");
+                var cl2 = reader.animate([
+                    { transform: startTransform || "translate(0px, 0px) scale(1, 1)", opacity: fadeStart },
+                    { transform: "translate(0px, 12px) scale(0.96, 0.96)", opacity: 0 }
+                ], { duration: 220, easing: "ease", fill: "both" });
+                readerCloseAnim = cl2;
+                cl2.onfinish = function () {
+                    if (readerCloseAnim !== cl2) return;
+                    readerCloseAnim = null;
+                    try { cl2.cancel(); } catch (e) {}
+                    finishClose();
+                };
+                cl2.oncancel = function () { if (readerCloseAnim === cl2) readerCloseAnim = null; };
+            }
+        } else {
+            finishClose();
+        }
     }
 
     /* ---------- Bookmarks, annotations, drawings, outline, zoom ---------- */
@@ -1133,7 +1366,7 @@
         if (next) renderPanel();
         else { rs.thumbToken++; disconnectThumbObserver(); }
         if (changed && rs.open && rs.mode === "pdfjs" && rs.total) {
-            setTimeout(function () { if (readerState.open && readerState.mode === "pdfjs") renderReaderPage(); }, 40);
+            setTimeout(function () { if (readerState.open && !readerClosing && readerState.mode === "pdfjs") renderReaderPage(); }, 40);
         }
     }
     function setPanelTab(tab) {
@@ -1149,9 +1382,16 @@
         var st = currentSt();
         if (!st) { readerPanelBody.innerHTML = '<div class="bk-panel-empty">请先打开一本 PDF 书籍。</div>'; return; }
         var html = "";
+        function pulsePanel() {
+            if (!readerPanelBody) return;
+            readerPanelBody.classList.remove("bk-panel-anim");
+            void readerPanelBody.offsetWidth;
+            readerPanelBody.classList.add("bk-panel-anim");
+        }
         if (rs.panelTab === "thumbs") {
             if (rs.mode !== "pdfjs" || !rs.doc || !rs.total) {
                 readerPanelBody.innerHTML = '<div class="bk-panel-empty">正在载入页面缩略图…</div>';
+                pulsePanel();
                 return;
             }
             var token = ++rs.thumbToken;
@@ -1163,6 +1403,7 @@
                     '</span><span class="bk-thumb-num">' + p + '</span></button>');
             }
             readerPanelBody.innerHTML = '<div class="bk-thumb-list">' + items.join("") + '</div>';
+            pulsePanel();
             observeThumbnails(token);
             return;
         }
@@ -1196,6 +1437,7 @@
             }).join("");
         }
         readerPanelBody.innerHTML = html;
+        pulsePanel();
     }
     async function resolveOutlinePage(doc, dest) {
         try {
@@ -1563,7 +1805,7 @@
     document.addEventListener("click", function (e) {
         if (!e.target || !e.target.closest) return;
         var open = e.target.closest("[data-bk-open]");
-        if (open) { openReader(open.getAttribute("data-bk-open")); return; }
+        if (open) { openReader(open.getAttribute("data-bk-open"), open); return; }
         var menu = e.target.closest("[data-bk-menu]");
         if (menu) { openSheet(menu.getAttribute("data-bk-menu")); return; }
         var goto = e.target.closest("[data-bk-goto]");
@@ -1602,15 +1844,39 @@
         });
     }
     if ($("bk-goal-edit")) {
-        $("bk-goal-edit").addEventListener("click", function () {
-            var cur = state.goal || 30;
-            var input = window.prompt("每天阅读目标（分钟，5 ~ 600）：", String(cur));
-            if (input === null) return;
-            var n = Math.round(Number(input));
-            if (!Number.isFinite(n) || n < 5 || n > 600) { alert("请输入 5 ~ 600 之间的分钟数"); return; }
-            state.goal = n; saveState();
-            if (readerState.open) { /* goal shown on home; refresh on close */ } else renderHome();
+        $("bk-goal-edit").addEventListener("click", openGoalModal);
+    }
+    if (goalModal) {
+        goalModal.addEventListener("click", function (e) {
+            if (e.target.closest && e.target.closest("[data-goal-close]")) closeGoalModal();
         });
+        Array.prototype.forEach.call(goalModal.querySelectorAll("[data-goal-preset]"), function (b) {
+            b.addEventListener("click", function () { goalDraft = Number(b.getAttribute("data-goal-preset")) || 30; syncGoalDraftUI(false); });
+        });
+        Array.prototype.forEach.call(goalModal.querySelectorAll("[data-goal-step]"), function (b) {
+            b.addEventListener("click", function () { goalDraft = clampGoal(goalDraft + Number(b.getAttribute("data-goal-step") || 0)); syncGoalDraftUI(false); });
+        });
+        if (goalInput) {
+            goalInput.addEventListener("input", function () {
+                var raw = goalInput.value.trim();
+                if (raw === "") return;
+                var n = Number(raw);
+                if (!Number.isFinite(n)) return;
+                goalDraft = Math.max(5, Math.min(300, Math.round(n / 5) * 5 || 5));
+                if (goalRange) goalRange.value = String(goalDraft);
+                if (goalPresets) Array.prototype.forEach.call(goalPresets.querySelectorAll("[data-goal-preset]"), function (b) {
+                    b.classList.toggle("is-active", Number(b.getAttribute("data-goal-preset")) === goalDraft);
+                });
+            });
+            goalInput.addEventListener("blur", function () {
+                if (goalInput.value.trim() === "" || !Number.isFinite(Number(goalInput.value))) { syncGoalDraftUI(false); return; }
+                goalDraft = clampGoal(Number(goalInput.value)); syncGoalDraftUI(false);
+            });
+        }
+        if (goalRange) goalRange.addEventListener("input", function () { goalDraft = clampGoal(goalRange.value); syncGoalDraftUI(false); });
+        if ($("bk-goal-save")) $("bk-goal-save").addEventListener("click", saveGoalModal);
+        if ($("bk-goal-cancel")) $("bk-goal-cancel").addEventListener("click", closeGoalModal);
+        if ($("bk-goal-close")) $("bk-goal-close").addEventListener("click", closeGoalModal);
     }
     if ($("bk-reader-back")) $("bk-reader-back").addEventListener("click", closeReader);
     if ($("bk-reader-close")) $("bk-reader-close").addEventListener("click", closeReader);
@@ -1787,6 +2053,11 @@
         readerStage.addEventListener("pointercancel", endStagePan);
     }
     document.addEventListener("keydown", function (e) {
+        if (goalModalOpen()) {
+            if (e.key === "Escape") { e.preventDefault(); closeGoalModal(); return; }
+            if (e.key === "Enter" && e.target === goalInput) { e.preventDefault(); saveGoalModal(); return; }
+            return;
+        }
         if (readerState.open) {
             if ((e.metaKey || e.ctrlKey) && !e.altKey && readerState.mode === "pdfjs") {
                 if (e.key === "+" || e.key === "=") { e.preventDefault(); e.stopPropagation(); setZoom(readerState.zoom + ZOOM_STEP); return; }
