@@ -326,7 +326,9 @@
             { transform: "scale(1)", opacity: 1, borderRadius: "30px" }
         ], { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" });
         moreOpenAnim = anim;
-        anim.onfinish = function () { if (moreOpenAnim === anim) moreOpenAnim = null; };
+        anim.onfinish = function () {
+            if (moreOpenAnim === anim) { moreOpenAnim = null; try { anim.cancel(); } catch (e) {} }
+        };
         anim.oncancel = function () { if (moreOpenAnim === anim) moreOpenAnim = null; };
     }
     function closeMoreSheet(immediate) {
@@ -334,14 +336,17 @@
         if (moreCloseAnim) return;
         if (dockMoreBtn) { dockMoreBtn.classList.remove("is-open"); dockMoreBtn.setAttribute("aria-expanded", "false"); }
         var finish = function () {
+            var closing = moreCloseAnim;
             moreCloseAnim = null;
             moreSheet.hidden = true;
             if (moreBackdrop) moreBackdrop.hidden = true;
             moreSheet.style.transform = ""; moreSheet.style.opacity = ""; moreSheet.style.transformOrigin = "";
+            if (closing) { try { closing.cancel(); } catch (e) {} }
             if (!sheetOpen() && !goalModalOpen() && !readerState.open) document.body.style.overflow = "";
         };
         if (moreOpenAnim) { var prevOpen = moreOpenAnim; moreOpenAnim = null; try { prevOpen.cancel(); } catch (e) {} }
-        if (immediate || dockReduced || !moreSheet.animate) { finish(); return; }
+        if (moreSheet.getAnimations) { var leftover = moreSheet.getAnimations(); for (var li = 0; li < leftover.length; li++) { try { leftover[li].cancel(); } catch (e) {} } }
+        if (immediate === true || dockReduced || !moreSheet.animate) { finish(); return; }
         var o = moreOrigin || moreOriginFromDock();
         moreSheet.style.transformOrigin = o.x.toFixed(1) + "px " + o.y.toFixed(1) + "px";
         var anim = moreSheet.animate([
@@ -2482,8 +2487,8 @@
             else closeMoreSheet();
         });
     }
-    if (moreBackdrop) moreBackdrop.addEventListener("click", closeMoreSheet);
-    if (moreCloseBtn) moreCloseBtn.addEventListener("click", closeMoreSheet);
+    if (moreBackdrop) moreBackdrop.addEventListener("click", function () { closeMoreSheet(); });
+    if (moreCloseBtn) moreCloseBtn.addEventListener("click", function () { closeMoreSheet(); });
     if ($("bk-goal-edit")) {
         $("bk-goal-edit").addEventListener("click", openGoalModal);
     }

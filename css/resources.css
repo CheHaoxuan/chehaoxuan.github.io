@@ -1693,3 +1693,10 @@ html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(46
     .bk-lg-refract.bk-more-sheet, html[data-theme="light"] .bk-lg-refract.bk-more-sheet { background-color: rgba(255, 255, 255, 0.56) !important; }
     html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(46, 50, 60, 0.64) !important; }
 }
+
+/* ================= Liquid Glass v7: kill continuous repaint animations on SVG-filtered surfaces (heat / jank fix) ================= */
+.bk-goal-card, .bk-lg-refract.bk-goal-card {
+    animation: none !important;
+    background-position: 0 0, 0 0, 46% 0 !important;
+}
+.bk-status-dot.is-active { animation: none !important; }
