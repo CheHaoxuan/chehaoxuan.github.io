@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.65" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.65" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.68" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.68" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.65" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.68" />
     <script>
 (function () {
     try {
@@ -29,14 +29,14 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.65" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.68" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.65" />
-
-
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.68" />
 
 
-<link rel="stylesheet" href="/css/ai.css?v=V.26UD19.65" />
+
+
+<link rel="stylesheet" href="/css/ai.css?v=V.26UD19.68" />
 
 
 
@@ -235,24 +235,6 @@
                                 <span id="ai-mode-label">自动</span>
                                 <i class="fa-solid fa-chevron-down ai-mode-caret"></i>
                             </button>
-                            <div id="ai-mode-menu" class="ai-mode-menu ai-palette ai-lg ai-lg-picker" hidden role="dialog" aria-label="选择模式与模型">
-                                <div class="ai-pal-searchwrap">
-                                    <i class="fa-solid fa-magnifying-glass ai-pal-searchico" aria-hidden="true"></i>
-                                    <input id="ai-pal-search" class="ai-pal-search" type="text" placeholder="搜索模型或模式…" autocomplete="off" spellcheck="false" aria-label="搜索模型或模式" />
-                                    <kbd class="ai-pal-esc">Esc</kbd>
-                                </div>
-                                <div id="ai-pal-modes" class="ai-pal-modes" role="group" aria-label="模式"></div>
-                                <div id="ai-pal-list" class="ai-pal-list" role="listbox" aria-label="模式与模型"></div>
-                                <div class="ai-pal-foot">
-                                    <div class="ai-pal-think" role="group" aria-label="思考等级">
-                                        <span class="ai-pal-think-lbl"><i class="fa-solid fa-bolt" aria-hidden="true"></i>思考</span>
-                                        <button type="button" class="ai-pal-think-btn" data-pick-think="low">低</button>
-                                        <button type="button" class="ai-pal-think-btn" data-pick-think="medium">中</button>
-                                        <button type="button" class="ai-pal-think-btn" data-pick-think="high">高</button>
-                                    </div>
-                                    <div class="ai-pal-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 确认</span></div>
-                                </div>
-                            </div>
                         </div>
                         <button id="ai-stop-btn" class="ai-stop-btn" type="button" hidden>停止</button>
                         <button id="ai-send-btn" class="ai-send-btn" type="button" aria-label="发送消息">
@@ -263,6 +245,25 @@
             </div>
         </div>
     </div>
+
+                    <div id="ai-mode-menu" class="ai-mode-menu ai-palette ai-lg ai-lg-picker" hidden role="dialog" aria-label="选择模式与模型">
+                        <div class="ai-pal-searchwrap">
+                            <i class="fa-solid fa-magnifying-glass ai-pal-searchico" aria-hidden="true"></i>
+                            <input id="ai-pal-search" class="ai-pal-search" type="text" placeholder="搜索模型或模式…" autocomplete="off" spellcheck="false" aria-label="搜索模型或模式" />
+                            <kbd class="ai-pal-esc">Esc</kbd>
+                        </div>
+                        <div id="ai-pal-modes" class="ai-pal-modes" role="group" aria-label="模式"></div>
+                        <div id="ai-pal-list" class="ai-pal-list" role="listbox" aria-label="模式与模型"></div>
+                        <div class="ai-pal-foot">
+                            <div class="ai-pal-think" role="group" aria-label="思考等级">
+                                <span class="ai-pal-think-lbl"><i class="fa-solid fa-bolt" aria-hidden="true"></i>思考</span>
+                                <button type="button" class="ai-pal-think-btn" data-pick-think="low">低</button>
+                                <button type="button" class="ai-pal-think-btn" data-pick-think="medium">中</button>
+                                <button type="button" class="ai-pal-think-btn" data-pick-think="high">高</button>
+                            </div>
+                            <div class="ai-pal-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 确认</span></div>
+                        </div>
+                    </div>
 
     <div id="ai-side-backdrop" class="ai-side-backdrop" hidden></div>
 
@@ -424,14 +425,14 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.65"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.65" defer></script>
+    <script src="/js/main.js?v=V.26UD19.68"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.68" defer></script>
     
     
     
     
-    <script src="/js/ai-docs.js?v=V.26UD19.65"></script>
-    <script src="/js/ai.js?v=V.26UD19.65"></script>
+    <script src="/js/ai-docs.js?v=V.26UD19.68"></script>
+    <script src="/js/ai.js?v=V.26UD19.68"></script>
     
     
     
