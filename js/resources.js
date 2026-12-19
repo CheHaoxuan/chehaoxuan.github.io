@@ -727,7 +727,6 @@
         { sel: ".bk-pill", opts: { bezel: 8, blur: 0.15, specOpacity: 0.18, filter: "saturate(1.1)" } },
         { sel: ".bk-cont-card", opts: { bezel: 16, blur: 0.3, specOpacity: 0.2, filter: "saturate(1.12)" } },
         { sel: ".bk-small-btn", opts: { bezel: 9, blur: 0.15, specOpacity: 0.2, filter: "saturate(1.12)" } },
-        { sel: ".bk-goal-dialog", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-sheet", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-more-sheet", opts: { bezel: 24, blur: 2.2, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-mobile-search-box", opts: { bezel: 16, blur: 0.35, specOpacity: 0.22, filter: "saturate(1.1)" } },
@@ -1120,6 +1119,7 @@
 
     /* ---------- PDF reader ---------- */
     var goalModal = $("bk-goal-modal"), goalInput = $("bk-goal-input"), goalRange = $("bk-goal-range"), goalPresets = $("bk-goal-presets");
+    var goalDialog = goalModal ? goalModal.querySelector(".bk-goal-dialog") : null, goalBackdropEl = goalModal ? goalModal.querySelector(".bk-goal-backdrop") : null;
     var reader = $("bk-reader"), readerScrim = $("bk-reader-scrim"), readerStage = $("bk-reader-stage");
     var readerWrap = $("bk-reader-wrap"), readerPins = $("bk-reader-pins");
     var readerCanvas = $("bk-reader-canvas"), readerLoading = $("bk-reader-loading"), readerLoadingText = $("bk-reader-loading-text");
@@ -1271,16 +1271,54 @@
             b.classList.toggle("is-active", Number(b.getAttribute("data-goal-preset")) === goalDraft);
         });
     }
+    var goalOpenAnim = null, goalCloseAnim = null, goalScrimAnim = null, goalOrigin = null;
+    function goalOriginFromTrigger() {
+        if (!goalDialog) return { x: 0, y: 0 };
+        var dr = goalDialog.getBoundingClientRect();
+        var btn = $("bk-goal-edit"), tr = btn ? btn.getBoundingClientRect() : null;
+        var cx = tr && tr.width > 0 ? tr.left + tr.width / 2 : window.innerWidth / 2;
+        var cy = tr && tr.height > 0 ? tr.top + tr.height / 2 : window.innerHeight / 2;
+        return { x: cx - dr.left, y: cy - dr.top };
+    }
+    function cancelGoalAnims() {
+        if (goalOpenAnim) { var a = goalOpenAnim; goalOpenAnim = null; try { a.cancel(); } catch (e) {} }
+        if (goalCloseAnim) { var b = goalCloseAnim; goalCloseAnim = null; try { b.cancel(); } catch (e) {} }
+        if (goalScrimAnim) { var c = goalScrimAnim; goalScrimAnim = null; try { c.cancel(); } catch (e) {} }
+        if (goalDialog && goalDialog.getAnimations) {
+            var list = goalDialog.getAnimations();
+            for (var i = 0; i < list.length; i++) { try { list[i].cancel(); } catch (e) {} }
+        }
+    }
     function openGoalModal() {
-        if (!goalModal) return;
+        if (!goalModal || !goalDialog) return;
         closeSheet();
         closeMoreSheet();
         if (mobileSearchWrap && !mobileSearchWrap.hidden) closeMobileSearch(false);
+        cancelGoalAnims();
         goalDraft = clampGoal(state.goal || 30);
         syncGoalDraftUI(false);
         goalModal.hidden = false;
+        goalDialog.style.transform = ""; goalDialog.style.opacity = "";
+        if (goalBackdropEl) goalBackdropEl.style.opacity = "";
         document.body.style.overflow = "hidden";
-        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
+        var o = goalOriginFromTrigger();
+        goalOrigin = o;
+        goalDialog.style.transformOrigin = o.x.toFixed(1) + "px " + o.y.toFixed(1) + "px";
+        if (!dockReduced && goalDialog.animate) {
+            var anim = goalDialog.animate([
+                { transform: "scale(0.08)", opacity: 0 },
+                { transform: "scale(1)", opacity: 1 }
+            ], { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" });
+            goalOpenAnim = anim;
+            anim.onfinish = function () { if (goalOpenAnim === anim) { goalOpenAnim = null; try { anim.cancel(); } catch (e) {} } };
+            anim.oncancel = function () { if (goalOpenAnim === anim) goalOpenAnim = null; };
+            if (goalBackdropEl && goalBackdropEl.animate) {
+                var sa = goalBackdropEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out", fill: "both" });
+                goalScrimAnim = sa;
+                sa.onfinish = function () { if (goalScrimAnim === sa) { goalScrimAnim = null; try { sa.cancel(); } catch (e) {} } };
+                sa.oncancel = function () { if (goalScrimAnim === sa) goalScrimAnim = null; };
+            }
+        }
         setTimeout(function () {
             if (goalInput && goalModalOpen()) {
                 try { goalInput.focus({ preventScroll: true }); goalInput.select(); } catch (e) { try { goalInput.focus(); } catch (e2) {} }
@@ -1288,12 +1326,43 @@
         }, 60);
     }
     function closeGoalModal() {
-        if (!goalModalOpen()) return;
+        if (!goalModalOpen() || !goalDialog || goalCloseAnim) return;
         if (goalModal.contains(document.activeElement)) {
             try { document.activeElement.blur(); } catch (e) {}
         }
-        goalModal.hidden = true;
-        if (!sheetOpen() && !readerState.open) document.body.style.overflow = "";
+        var finish = function () {
+            var closing = goalCloseAnim;
+            goalCloseAnim = null;
+            var scrim = goalScrimAnim;
+            goalScrimAnim = null;
+            goalModal.hidden = true;
+            goalDialog.style.transform = ""; goalDialog.style.opacity = ""; goalDialog.style.transformOrigin = "";
+            if (closing) { try { closing.cancel(); } catch (e) {} }
+            if (scrim) { try { scrim.cancel(); } catch (e) {} }
+            if (goalBackdropEl) goalBackdropEl.style.opacity = "";
+            if (!sheetOpen() && !readerState.open) document.body.style.overflow = "";
+        };
+        if (goalOpenAnim) { var po = goalOpenAnim; goalOpenAnim = null; try { po.cancel(); } catch (e) {} }
+        if (goalScrimAnim) { var ps = goalScrimAnim; goalScrimAnim = null; try { ps.cancel(); } catch (e) {} }
+        if (goalDialog.getAnimations) {
+            var leftover = goalDialog.getAnimations();
+            for (var li = 0; li < leftover.length; li++) { if (leftover[li].playState !== "running") { try { leftover[li].cancel(); } catch (e) {} } }
+        }
+        if (dockReduced || !goalDialog.animate) { finish(); return; }
+        var o = goalOrigin || goalOriginFromTrigger();
+        goalDialog.style.transformOrigin = o.x.toFixed(1) + "px " + o.y.toFixed(1) + "px";
+        var anim = goalDialog.animate([
+            { transform: "scale(1)", opacity: 1 },
+            { transform: "scale(0.08)", opacity: 0 }
+        ], { duration: 180, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both" });
+        goalCloseAnim = anim;
+        anim.onfinish = function () { if (goalCloseAnim === anim) finish(); };
+        setTimeout(function () { if (goalCloseAnim === anim) finish(); }, 260);
+        if (goalBackdropEl && goalBackdropEl.animate) {
+            var sa = goalBackdropEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in", fill: "both" });
+            goalScrimAnim = sa;
+            sa.onfinish = function () { if (goalScrimAnim === sa) { goalScrimAnim = null; try { sa.cancel(); } catch (e) {} } };
+        }
     }
     function saveGoalModal() {
         if (!goalModalOpen()) return;
