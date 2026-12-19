@@ -782,6 +782,7 @@
 
     var lgDefsEl = document.querySelector(".bk-dock-filter-svg defs");
     var lgCanRefract = isChromiumEngine() && !!lgDefsEl;
+    function bkGlassBlurMode() { return !!(window.CheGlass && window.CheGlass.isBlur()); }
     var lgSeq = 0, lgRaf = 0, lgQueue = [];
     var lgTargets = [
         { sel: ".bk-goal-card", opts: { bezel: 34, blur: 0.5, scale: 1.0, res: 0.5, specOpacity: 0.24, filter: "saturate(1.12)" } },
@@ -804,7 +805,7 @@
         return null;
     }
     function lgApply(el) {
-        if (!lgCanRefract || !el) return;
+        if (!lgCanRefract || bkGlassBlurMode() || !el) return;
         var opts = lgOptsFor(el); if (!opts) return;
         var w = el.offsetWidth, h = el.offsetHeight;
         if (w < 6 || h < 6) return;
@@ -840,7 +841,7 @@
         for (var i = 0; i < entries.length; i++) lgSchedule(entries[i].target);
     }) : null);
     function scanLiquidGlass() {
-        if (!lgCanRefract) return;
+        if (!lgCanRefract || bkGlassBlurMode()) return;
         for (var i = 0; i < lgTargets.length; i++) {
             var t = lgTargets[i];
             var els = document.querySelectorAll(t.sel);
@@ -855,6 +856,7 @@
     }
     function updateDockRefraction() {
         if (!dockNav) return;
+        if (bkGlassBlurMode()) { try { shell.classList.remove("bk-dock-refract"); } catch (e) {} if (dockPill) dockPill.style.removeProperty("--bk-pill-filter"); return; }
         var filter = document.getElementById("bkDockFilter"); if (!filter) return;
         if (!isChromiumEngine()) return;
         var w = dockNav.offsetWidth, h = dockNav.offsetHeight;
@@ -3077,6 +3079,15 @@
         });
         dockResizeObserver.observe(dockNav);
     }
+    document.addEventListener("che-glass-change", function (e) {
+        var blur = !!(e.detail && e.detail.blur);
+        if (blur) {
+            var refr = document.querySelectorAll(".bk-lg-refract");
+            for (var i = 0; i < refr.length; i++) { refr[i].classList.remove("bk-lg-refract"); refr[i].style.removeProperty("--bk-lg-filter"); refr[i].dataset.bkLgKey = ""; }
+            try { shell.classList.remove("bk-dock-refract"); } catch (e2) {}
+            if (dockPill) dockPill.style.removeProperty("--bk-pill-filter");
+        } else { scanLiquidGlass(); updateDockRefraction(); }
+    });
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
         document.fonts.ready.then(function () { updateDockRefraction(); syncDockPill(false); });
     }

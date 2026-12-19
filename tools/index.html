@@ -8,18 +8,19 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.31" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.31" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.34" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.34" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.31" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.34" />
     <script>
 (function () {
     try {
         var t = localStorage.getItem("che-site-theme") || localStorage.getItem("as-store-theme") || "light";
         document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+        if (localStorage.getItem("che-glass-blur") === "1") document.documentElement.classList.add("che-glass-blur");
     } catch (e) {}
 })();
 </script>
@@ -29,13 +30,13 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.31" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.34" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD20.31" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD20.34" />
 
 
 
-<link rel="stylesheet" href="/css/tools.css?v=V.26UD20.31" />
+<link rel="stylesheet" href="/css/tools.css?v=V.26UD20.34" />
 
 
 
@@ -85,6 +86,9 @@
         <div class="ap-nav-actions">
             <button id="ap-theme-toggle" class="ap-icon-btn" type="button" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
                 <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="ap-settings-btn" class="ap-icon-btn" type="button" title="全站设置" aria-label="全站设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="ap-settings-panel">
+                <i class="fa-solid fa-gear"></i>
             </button>
             <button id="ap-burger" class="ap-burger" type="button" aria-expanded="false" aria-controls="ap-flyout" aria-label="展开导航菜单">
                 <span></span><span></span>
@@ -147,6 +151,22 @@
     </div>
 </div>
 <div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
+<div id="ap-settings-backdrop" class="ap-settings-backdrop" hidden></div>
+<div id="ap-settings-panel" class="ap-settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ap-settings-title">
+    <div class="ap-settings-head">
+        <h2 id="ap-settings-title">设置</h2>
+        <button id="ap-settings-close" class="ap-settings-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ap-settings-group">
+        <div class="ap-settings-row">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">液态玻璃折射</span>
+                <span class="ap-settings-sub">关闭后改用普通高斯模糊，更省性能</span>
+            </div>
+            <button id="ap-glass-switch" class="ap-ios-switch" type="button" role="switch" aria-checked="true" aria-label="液态玻璃折射"><span class="ap-ios-knob"></span></button>
+        </div>
+    </div>
+</div>
 
     <main id="ap-main">
         
@@ -1337,12 +1357,12 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.31"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.31" defer></script>
+    <script src="/js/main.js?v=V.26UD20.34"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.34" defer></script>
     
     
     
-    <script src="/js/tools.js?v=V.26UD20.31"></script>
+    <script src="/js/tools.js?v=V.26UD20.34"></script>
     
     
     
