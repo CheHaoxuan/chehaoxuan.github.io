@@ -299,21 +299,61 @@
         if (mobileSearchInput) { try { mobileSearchInput.blur(); } catch (e) {} }
         if (clear) performSearch("");
     }
+    var moreOpenAnim = null, moreCloseAnim = null, moreOrigin = null;
+    function moreOriginFromDock() {
+        if (!moreSheet) return { x: 0, y: 0 };
+        var mr = moreSheet.getBoundingClientRect();
+        var br = dockMoreBtn ? dockMoreBtn.getBoundingClientRect() : { left: window.innerWidth / 2 - 20, top: window.innerHeight - 44, width: 40, height: 40 };
+        return { x: (br.left + br.width / 2) - mr.left, y: (br.top + br.height / 2) - mr.top };
+    }
     function openMoreSheet() {
         if (!moreSheet) return;
+        if (!moreSheet.hidden && !moreCloseAnim) return;
         closeMobileSearch(false);
+        if (moreCloseAnim) { var prevClose = moreCloseAnim; moreCloseAnim = null; try { prevClose.cancel(); } catch (e) {} }
         moreSheet.hidden = false;
         if (moreBackdrop) moreBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
         if (typeof scanLiquidGlass === "function") scanLiquidGlass();
         if (dockMoreBtn) { dockMoreBtn.classList.add("is-open"); dockMoreBtn.setAttribute("aria-expanded", "true"); }
-        document.body.style.overflow = "hidden";
+        var o = moreOriginFromDock();
+        moreOrigin = o;
+        moreSheet.style.transformOrigin = o.x.toFixed(1) + "px " + o.y.toFixed(1) + "px";
+        if (moreOpenAnim) { var prevOpen = moreOpenAnim; moreOpenAnim = null; try { prevOpen.cancel(); } catch (e) {} }
+        if (dockReduced || !moreSheet.animate) { moreSheet.style.transform = "none"; moreSheet.style.opacity = "1"; return; }
+        var anim = moreSheet.animate([
+            { transform: "scale(0.06)", opacity: 0, borderRadius: "999px" },
+            { transform: "scale(1.06)", opacity: 1, borderRadius: "30px", offset: 0.56 },
+            { transform: "scale(0.972)", offset: 0.74 },
+            { transform: "scale(1.018)", offset: 0.86 },
+            { transform: "scale(1)", opacity: 1, borderRadius: "30px" }
+        ], { duration: 660, easing: "cubic-bezier(0.22, 0.9, 0.32, 1)", fill: "both" });
+        moreOpenAnim = anim;
+        anim.onfinish = function () { if (moreOpenAnim === anim) moreOpenAnim = null; };
+        anim.oncancel = function () { if (moreOpenAnim === anim) moreOpenAnim = null; };
     }
-    function closeMoreSheet() {
+    function closeMoreSheet(immediate) {
         if (!moreSheet || moreSheet.hidden) return;
-        moreSheet.hidden = true;
-        if (moreBackdrop) moreBackdrop.hidden = true;
+        if (moreCloseAnim) return;
         if (dockMoreBtn) { dockMoreBtn.classList.remove("is-open"); dockMoreBtn.setAttribute("aria-expanded", "false"); }
-        if (!sheetOpen() && !goalModalOpen() && !readerState.open) document.body.style.overflow = "";
+        var finish = function () {
+            moreCloseAnim = null;
+            moreSheet.hidden = true;
+            if (moreBackdrop) moreBackdrop.hidden = true;
+            moreSheet.style.transform = ""; moreSheet.style.opacity = ""; moreSheet.style.transformOrigin = "";
+            if (!sheetOpen() && !goalModalOpen() && !readerState.open) document.body.style.overflow = "";
+        };
+        if (moreOpenAnim) { var prevOpen = moreOpenAnim; moreOpenAnim = null; try { prevOpen.cancel(); } catch (e) {} }
+        if (immediate || dockReduced || !moreSheet.animate) { finish(); return; }
+        var o = moreOrigin || moreOriginFromDock();
+        moreSheet.style.transformOrigin = o.x.toFixed(1) + "px " + o.y.toFixed(1) + "px";
+        var anim = moreSheet.animate([
+            { transform: "scale(1)", opacity: 1, borderRadius: "30px" },
+            { transform: "scale(0.08)", opacity: 0, borderRadius: "999px" }
+        ], { duration: 240, easing: "cubic-bezier(0.4, 0, 0.75, 0.2)", fill: "both" });
+        moreCloseAnim = anim;
+        anim.onfinish = function () { if (moreCloseAnim === anim) finish(); };
+        setTimeout(function () { if (moreCloseAnim === anim) finish(); }, 330);
     }
     function navigate(nav) {
         setSearchFieldValue("");
@@ -687,7 +727,7 @@
         { sel: ".bk-small-btn", opts: { bezel: 9, blur: 0.15, specOpacity: 0.2, filter: "saturate(1.12)" } },
         { sel: ".bk-goal-dialog", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-sheet", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
-        { sel: ".bk-more-sheet", opts: { bezel: 24, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
+        { sel: ".bk-more-sheet", opts: { bezel: 24, blur: 2.2, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-mobile-search-box", opts: { bezel: 16, blur: 0.35, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-dock-search-btn", opts: { bezel: 12, blur: 0.3, specOpacity: 0.24, radius: "h", filter: "saturate(1.12)" } },
         { sel: ".bk-btn", opts: { bezel: 8, blur: 0.15, specOpacity: 0.18, filter: "saturate(1.1)" } }

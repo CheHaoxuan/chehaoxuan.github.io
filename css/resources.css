@@ -1642,3 +1642,54 @@ html[data-theme="dark"] .bk-dock-refract .bk-mobile-dock::after { background: rg
 html[data-theme="dark"] .bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.09) 100%) !important; }
 html[data-theme="dark"] .bk-dock-search-btn, html[data-theme="dark"] .bk-dock-search-btn.bk-lg-refract { background-color: rgba(42, 46, 56, 0.42) !important; }
 html[data-theme="dark"] .bk-mobile-dock { border-color: rgba(255, 255, 255, 0.13) !important; }
+
+/* ================= Liquid Glass v6: More popover springs out of the ellipsis dot, no page-wide blur ================= */
+.bk-more-backdrop, html[data-theme="dark"] .bk-more-backdrop {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; animation: none !important;
+}
+.bk-goal-backdrop, html[data-theme="dark"] .bk-goal-backdrop {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    background: rgba(16, 20, 28, 0.16) !important;
+}
+html[data-theme="dark"] .bk-goal-backdrop { background: rgba(0, 0, 0, 0.34) !important; }
+.bk-more-sheet {
+    animation: none !important;
+    border-radius: 30px;
+    bottom: calc(102px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: 400px !important;
+    max-height: calc(100vh - 156px) !important;
+    overflow: hidden auto;
+    padding: 14px 12px 12px !important;
+    will-change: transform, opacity, border-radius;
+}
+html[data-theme="light"] .bk-more-sheet { border-radius: 30px; }
+.bk-more-handle { display: none !important; }
+.bk-more-head { padding: 2px 6px 10px 10px !important; }
+.bk-more-head h3 { font-size: 18px !important; letter-spacing: -0.02em; }
+.bk-more-list { gap: 4px !important; }
+.bk-more-item { border-radius: 18px !important; gap: 13px !important; padding: 11px 12px !important; }
+.bk-more-ico { border-radius: 50% !important; height: 42px !important; width: 42px !important; }
+.bk-more-svg { height: 20px !important; width: 20px !important; }
+.bk-more-text strong { font-size: 15px !important; }
+.bk-more-text small { font-size: 12px !important; }
+.bk-more-count { font-size: 13px !important; }
+.bk-lg-refract.bk-more-sheet, html[data-theme="light"] .bk-lg-refract.bk-more-sheet { background-color: rgba(255, 255, 255, 0.5) !important; }
+html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(46, 50, 60, 0.62) !important; }
+@keyframes bkMoreItemIn { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+.bk-more-sheet:not([hidden]) .bk-more-item { animation: bkMoreItemIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(1) { animation-delay: 0.08s; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(2) { animation-delay: 0.12s; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(3) { animation-delay: 0.16s; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(4) { animation-delay: 0.2s; }
+@media (max-width: 900px) {
+    .bk-more-sheet { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bk-more-sheet:not([hidden]) .bk-more-item { animation: none !important; }
+}
+
+/* Liquid Glass v6.1: mobile popover stays readable over page text */
+@media (max-width: 900px) {
+    .bk-lg-refract.bk-more-sheet, html[data-theme="light"] .bk-lg-refract.bk-more-sheet { background-color: rgba(255, 255, 255, 0.56) !important; }
+    html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(46, 50, 60, 0.64) !important; }
+}
