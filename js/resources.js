@@ -323,11 +323,8 @@
         if (dockReduced || !moreSheet.animate) { moreSheet.style.transform = "none"; moreSheet.style.opacity = "1"; return; }
         var anim = moreSheet.animate([
             { transform: "scale(0.06)", opacity: 0, borderRadius: "999px" },
-            { transform: "scale(1.06)", opacity: 1, borderRadius: "30px", offset: 0.56 },
-            { transform: "scale(0.972)", offset: 0.74 },
-            { transform: "scale(1.018)", offset: 0.86 },
             { transform: "scale(1)", opacity: 1, borderRadius: "30px" }
-        ], { duration: 660, easing: "cubic-bezier(0.22, 0.9, 0.32, 1)", fill: "both" });
+        ], { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" });
         moreOpenAnim = anim;
         anim.onfinish = function () { if (moreOpenAnim === anim) moreOpenAnim = null; };
         anim.oncancel = function () { if (moreOpenAnim === anim) moreOpenAnim = null; };
@@ -350,10 +347,10 @@
         var anim = moreSheet.animate([
             { transform: "scale(1)", opacity: 1, borderRadius: "30px" },
             { transform: "scale(0.08)", opacity: 0, borderRadius: "999px" }
-        ], { duration: 240, easing: "cubic-bezier(0.4, 0, 0.75, 0.2)", fill: "both" });
+        ], { duration: 180, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both" });
         moreCloseAnim = anim;
         anim.onfinish = function () { if (moreCloseAnim === anim) finish(); };
-        setTimeout(function () { if (moreCloseAnim === anim) finish(); }, 330);
+        setTimeout(function () { if (moreCloseAnim === anim) finish(); }, 260);
     }
     function navigate(nav) {
         setSearchFieldValue("");

@@ -1676,11 +1676,11 @@ html[data-theme="light"] .bk-more-sheet { border-radius: 30px; }
 .bk-lg-refract.bk-more-sheet, html[data-theme="light"] .bk-lg-refract.bk-more-sheet { background-color: rgba(255, 255, 255, 0.5) !important; }
 html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(46, 50, 60, 0.62) !important; }
 @keyframes bkMoreItemIn { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-.bk-more-sheet:not([hidden]) .bk-more-item { animation: bkMoreItemIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(1) { animation-delay: 0.08s; }
-.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(2) { animation-delay: 0.12s; }
-.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(3) { animation-delay: 0.16s; }
-.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(4) { animation-delay: 0.2s; }
+.bk-more-sheet:not([hidden]) .bk-more-item { animation: bkMoreItemIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(1) { animation-delay: 0.05s; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(2) { animation-delay: 0.08s; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(3) { animation-delay: 0.11s; }
+.bk-more-sheet:not([hidden]) .bk-more-item:nth-child(4) { animation-delay: 0.14s; }
 @media (max-width: 900px) {
     .bk-more-sheet { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
 }
