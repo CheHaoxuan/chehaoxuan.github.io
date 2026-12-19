@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.89" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.89" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.93" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.93" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.89" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.93" />
     <script>
 (function () {
     try {
@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.89" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.93" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.89" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD19.93" />
 
 
-<link rel="stylesheet" href="/css/resources.css?v=V.26UD19.89" />
+<link rel="stylesheet" href="/css/resources.css?v=V.26UD19.93" />
 
 
 
@@ -121,13 +121,13 @@
             <h4>原创应用与客户端</h4>
             <ul class="ap-flyout-list small">
                 
-                <li><a href="/software/?platform=macos"><i class="fa-brands fa-apple fa-fw"></i> macOS <span style="color:var(--ap-ink-3);font-weight:400;">5 款</span></a></li>
+                <li><a href="/software/?platform=macos"><i class="fa-brands fa-apple fa-fw"></i> macOS <span style="color:var(--ap-ink-3);font-weight:400;">6 款</span></a></li>
                 
                 <li><a href="/software/?platform=windows"><i class="fa-brands fa-windows fa-fw"></i> Windows <span style="color:var(--ap-ink-3);font-weight:400;">1 款</span></a></li>
                 
                 <li><a href="/software/?platform=android"><i class="fa-brands fa-android fa-fw"></i> Android <span style="color:var(--ap-ink-3);font-weight:400;">2 款</span></a></li>
                 
-                <li><a href="/software/"><i class="fa-solid fa-table-cells-large fa-fw"></i> 全部应用 <span style="color:var(--ap-ink-3);font-weight:400;">共 8 款</span></a></li>
+                <li><a href="/software/"><i class="fa-solid fa-table-cells-large fa-fw"></i> 全部应用 <span style="color:var(--ap-ink-3);font-weight:400;">共 9 款</span></a></li>
             </ul>
         </div>
         <div class="ap-flyout-col">
@@ -192,10 +192,6 @@
             </nav>
         </div>
         <div class="bk-sidebar-foot">
-            <a class="bk-account" href="/about/">
-                <img class="bk-account-avatar" src="/images/avatar.jpg?v=20261214d" alt="CheHaoxuan" />
-                <span class="bk-account-name">CheHaoxuan</span>
-            </a>
             <button id="bk-theme-toggle" class="bk-icon-btn" type="button" title="切换浅色 / 深色外观" aria-label="切换外观">
                 <i class="fa-solid fa-moon"></i>
             </button>
@@ -297,9 +293,19 @@
                 <span class="bk-dock-label">更多</span>
             </button>
         </nav>
-        <button class="bk-dock-search-btn" id="bk-dock-search-btn" type="button" aria-label="搜索书籍" aria-expanded="false" aria-controls="bk-mobile-search-wrap">
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
+        <div class="bk-dock-search" id="bk-dock-search">
+            <button class="bk-dock-search-btn" id="bk-dock-search-btn" type="button" aria-label="搜索书籍" aria-expanded="false" aria-controls="bk-mobile-search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <div class="bk-mobile-search-wrap" id="bk-mobile-search-wrap" hidden>
+                <div class="bk-mobile-search-box" role="search">
+                    <i class="fa-solid fa-magnifying-glass bk-mobile-search-ico"></i>
+                    <input id="bk-mobile-search-input" type="text" placeholder="搜索书名、作者或标签" autocomplete="off" aria-label="搜索书籍" />
+                    <button id="bk-mobile-search-clear" class="bk-mobile-search-clear" type="button" aria-label="清空搜索" hidden><i class="fa-solid fa-circle-xmark"></i></button>
+                    <button id="bk-mobile-search-close" class="bk-mobile-search-close" type="button" aria-label="关闭搜索" title="关闭搜索"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <svg class="bk-dock-filter-svg" width="0" height="0" aria-hidden="true" focusable="false" color-interpolation-filters="sRGB">
@@ -307,15 +313,6 @@
             <filter id="bkDockFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
         </defs>
     </svg>
-
-    <div class="bk-mobile-search-wrap" id="bk-mobile-search-wrap" hidden>
-        <div class="bk-mobile-search-box" role="search">
-            <i class="fa-solid fa-magnifying-glass bk-mobile-search-ico"></i>
-            <input id="bk-mobile-search-input" type="text" placeholder="搜索书名、作者或标签" autocomplete="off" aria-label="搜索书籍" />
-            <button id="bk-mobile-search-clear" class="bk-mobile-search-clear" type="button" aria-label="清空搜索" hidden><i class="fa-solid fa-circle-xmark"></i></button>
-            <button id="bk-mobile-search-close" class="bk-mobile-search-close" type="button">取消</button>
-        </div>
-    </div>
 
     <div class="bk-more-backdrop" id="bk-more-backdrop" hidden></div>
     <div class="bk-more-sheet" id="bk-more-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="bk-more-title">
@@ -515,14 +512,14 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.89"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.89" defer></script>
+    <script src="/js/main.js?v=V.26UD19.93"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.93" defer></script>
     
     
     
     
     
-    <script src="/js/resources.js?v=V.26UD19.89"></script>
+    <script src="/js/resources.js?v=V.26UD19.93"></script>
     
     
     

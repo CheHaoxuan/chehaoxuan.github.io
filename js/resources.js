@@ -243,6 +243,9 @@
     var mobileSearchClear = $("bk-mobile-search-clear");
     var mobileSearchBtn = $("bk-dock-search-btn");
     var mobileSearchClose = $("bk-mobile-search-close");
+    var dockSearchEl = $("bk-dock-search");
+    var dockWrapEl = $("bk-mobile-dock");
+    var mobileSearchCloseAnim = null;
     var moreSheet = $("bk-more-sheet");
     var moreBackdrop = $("bk-more-backdrop");
     var dockMoreBtn = $("bk-dock-more");
@@ -281,23 +284,80 @@
     function openMobileSearch() {
         if (!mobileSearchWrap) return;
         closeMoreSheet();
+        if (mobileSearchCloseAnim) { var ca = mobileSearchCloseAnim; mobileSearchCloseAnim = null; try { ca.cancel(); } catch (e) {} }
+        if (mobileSearchWrap._searchOpenAnim) { var oa = mobileSearchWrap._searchOpenAnim; mobileSearchWrap._searchOpenAnim = null; try { oa.cancel(); } catch (e) {} }
+        mobileSearchWrap.style.width = ""; mobileSearchWrap.style.opacity = "";
         mobileSearchWrap.hidden = false;
-        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
+        // Desktop: anchor the dock where it currently sits so the search button expands purely rightwards.
+        if (dockWrapEl && dockNav && window.innerWidth > 900) {
+            var dockLeft = dockNav.getBoundingClientRect().left;
+            dockWrapEl.style.justifyContent = "flex-start";
+            dockWrapEl.style.paddingLeft = Math.max(0, dockLeft).toFixed(1) + "px";
+        }
+        if (dockSearchEl) dockSearchEl.classList.add("is-open");
+        if (dockWrapEl) dockWrapEl.classList.add("is-searching");
         if (mobileSearchBtn) { mobileSearchBtn.classList.add("is-active"); mobileSearchBtn.setAttribute("aria-expanded", "true"); }
         if (mobileSearchInput && searchInput) mobileSearchInput.value = searchInput.value;
         if (mobileSearchClear && mobileSearchInput) mobileSearchClear.hidden = !mobileSearchInput.value;
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
+        if (typeof syncDockPill === "function") syncDockPill(false);
+        if (mobileSearchWrap.animate && !dockReduced) {
+            var targetW = mobileSearchWrap.getBoundingClientRect().width;
+            if (targetW > 1) {
+                var anim = mobileSearchWrap.animate([
+                    { width: "54px", opacity: 0 },
+                    { width: targetW + "px", opacity: 1 }
+                ], { duration: 340, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+                mobileSearchWrap._searchOpenAnim = anim;
+                anim.onfinish = function () {
+                    if (mobileSearchWrap._searchOpenAnim === anim) { mobileSearchWrap._searchOpenAnim = null; try { anim.cancel(); } catch (e) {} }
+                };
+            }
+        }
+        requestAnimationFrame(function () { if (typeof syncDockPill === "function") syncDockPill(false); });
+        setTimeout(function () { if (typeof syncDockPill === "function") syncDockPill(false); }, 360);
         setTimeout(function () {
             if (mobileSearchInput && mobileSearchWrap && !mobileSearchWrap.hidden) {
                 try { mobileSearchInput.focus({ preventScroll: true }); mobileSearchInput.select(); } catch (e) { try { mobileSearchInput.focus(); } catch (e2) {} }
             }
-        }, 50);
+        }, 60);
     }
     function closeMobileSearch(clear) {
-        if (!mobileSearchWrap) return;
-        mobileSearchWrap.hidden = true;
+        if (!mobileSearchWrap || mobileSearchWrap.hidden) return;
         if (mobileSearchBtn) { mobileSearchBtn.classList.remove("is-active"); mobileSearchBtn.setAttribute("aria-expanded", "false"); }
         if (mobileSearchInput) { try { mobileSearchInput.blur(); } catch (e) {} }
-        if (clear) performSearch("");
+        if (clear && (searchQuery || (mobileSearchInput && mobileSearchInput.value))) performSearch("");
+        if (mobileSearchWrap._searchOpenAnim) { var oa = mobileSearchWrap._searchOpenAnim; mobileSearchWrap._searchOpenAnim = null; try { oa.cancel(); } catch (e) {} }
+        if (mobileSearchCloseAnim) { var prev = mobileSearchCloseAnim; mobileSearchCloseAnim = null; try { prev.cancel(); } catch (e) {} }
+        var finish = function () {
+            mobileSearchWrap.hidden = true;
+            mobileSearchWrap.style.width = ""; mobileSearchWrap.style.opacity = "";
+            if (dockSearchEl) dockSearchEl.classList.remove("is-open");
+            if (dockWrapEl) {
+                dockWrapEl.classList.remove("is-searching");
+                dockWrapEl.style.justifyContent = "";
+                dockWrapEl.style.paddingLeft = "";
+            }
+            if (typeof syncDockPill === "function") syncDockPill(false);
+        };
+        var curW = mobileSearchWrap.getBoundingClientRect().width;
+        if (mobileSearchWrap.animate && !dockReduced && curW > 1) {
+            var a = mobileSearchWrap.animate([
+                { width: curW + "px", opacity: 1 },
+                { width: "54px", opacity: 0 }
+            ], { duration: 190, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+            mobileSearchCloseAnim = a;
+            var done = function () {
+                if (mobileSearchCloseAnim !== a) return;
+                mobileSearchCloseAnim = null;
+                try { a.cancel(); } catch (e) {}
+                finish();
+            };
+            a.onfinish = done;
+            setTimeout(done, 240);
+        } else {
+            finish();
+        }
     }
     var moreOpenAnim = null, moreCloseAnim = null, moreOrigin = null;
     function moreOriginFromDock() {
@@ -912,7 +972,7 @@
         if ($("bk-ring-goal")) $("bk-ring-goal").textContent = "目标 " + goalMin + " 分钟";
     }
 
-    function renderHome() {
+    function renderHome(silent) {
         renderHomeStats();
         var cont = $("bk-continue"), row = $("bk-continue-row");
         var recent = books.filter(function (b) { return getBookState(b.id).updatedAt > 0; })
@@ -920,7 +980,7 @@
         if (cont && row) {
             if (recent.length) {
                 cont.hidden = false;
-                row.classList.remove("bk-silent-anim");
+                row.classList.toggle("bk-silent-anim", Boolean(silent));
                 row.innerHTML = recent.slice(0, 8).map(continueCardHTML).join("");
                 if ($("bk-continue-note")) $("bk-continue-note").textContent = "共 " + recent.length + " 本";
             } else {
@@ -930,7 +990,7 @@
         }
         var grid = $("bk-home-grid"), empty = $("bk-home-empty");
         if (grid) {
-            grid.classList.remove("bk-silent-anim");
+            grid.classList.toggle("bk-silent-anim", Boolean(silent));
             grid.innerHTML = books.slice(0, 8).map(bookCardHTML).join("");
         }
         if (empty) {
@@ -1018,27 +1078,41 @@
         updateCounts();
         var titleEl = $("bk-page-title"), homeView = $("bk-view-home"), colView = $("bk-view-collection"), pill = $("bk-total-pill");
         var isSearch = Boolean(searchQuery);
+        var fromSearch = lastViewMarker === "search";
         if (isSearch) {
-            if (homeView) homeView.hidden = true;
+            if (homeView) { homeView.hidden = true; homeView.classList.remove("bk-view-enter"); }
             if (colView) colView.hidden = false;
             if (pill) pill.hidden = false;
-            renderCollection(null, true);
-            playViewEnter(colView, "search");
+            renderCollection(null, true, true);
+            if (!fromSearch) playViewEnter(colView, "search");
             return;
         }
         if (currentNav === "home") {
+            if (colView) { colView.hidden = true; colView.classList.remove("bk-view-enter"); }
             if (homeView) homeView.hidden = false;
-            if (colView) colView.hidden = true;
             if (titleEl) titleEl.textContent = "主页";
             if (pill) pill.hidden = false;
-            renderHome();
-            playViewEnter(homeView, "home");
+            if (fromSearch) {
+                // Closing search returns to the page that was already rendered underneath: no entrance replay / flicker.
+                lastViewMarker = "home";
+                if (homeView) homeView.classList.remove("bk-view-enter");
+                renderHome(true);
+            } else {
+                renderHome(false);
+                playViewEnter(homeView, "home");
+            }
         } else {
-            if (homeView) homeView.hidden = true;
+            if (homeView) { homeView.hidden = true; homeView.classList.remove("bk-view-enter"); }
             if (colView) colView.hidden = false;
             if (pill) pill.hidden = false;
-            renderCollection(currentNav, false);
-            playViewEnter(colView, "nav:" + currentNav);
+            if (fromSearch) {
+                lastViewMarker = "nav:" + currentNav;
+                if (colView) colView.classList.remove("bk-view-enter");
+                renderCollection(currentNav, false, true);
+            } else {
+                renderCollection(currentNav, false);
+                playViewEnter(colView, "nav:" + currentNav);
+            }
         }
     }
 
