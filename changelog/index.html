@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.6" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.6" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.7" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.7" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.7" />
     <script>
 (function () {
     try {
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.6" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.7" />
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.6" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.7" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -154,14 +154,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.6</span>
-            <span class="cl-count">共 11 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.7</span>
+            <span class="cl-count">共 12 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.7</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>联网检索接入服务端源与版本过滤</h2>
+                <p class="cl-summary">检索新增 Cloudflare Worker 服务端抓取（Bing / DuckDuckGo，KV 缓存 10 分钟），并为带版本号的查询加上版本不匹配过滤。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">联网检索</span><span class="cl-tag">Cloudflare Worker</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        新增
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>Worker 新增 /api/websearch：服务端抓取 Bing（不足时补 DuckDuckGo）并缓存结果 10 分钟，前端与 SearX 并行调用作为稳定来源。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>修复带版本号查询的错配：搜索「原神 7.2 版本」时标题写明 7.3 / 4.4 版本的页面会被过滤，7.1 至 7.3 这类范围标题会正确保留。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -191,7 +232,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -232,7 +273,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -656,8 +697,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.6"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.6" defer></script>
+    <script src="/js/main.js?v=V.26UD20.7"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.7" defer></script>
     
     
     
