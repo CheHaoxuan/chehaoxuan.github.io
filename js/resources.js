@@ -254,6 +254,7 @@
     function setNavActive(nav) {
         navButtons.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-bk-nav") === nav); });
         if (dockMoreBtn) dockMoreBtn.classList.toggle("active", !!MORE_NAVS[nav]);
+        if (typeof syncDockPill === "function") syncDockPill(true);
     }
     function setSearchFieldValue(v) {
         var val = String(v == null ? "" : v);
@@ -281,6 +282,7 @@
         if (!mobileSearchWrap) return;
         closeMoreSheet();
         mobileSearchWrap.hidden = false;
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
         if (mobileSearchBtn) { mobileSearchBtn.classList.add("is-active"); mobileSearchBtn.setAttribute("aria-expanded", "true"); }
         if (mobileSearchInput && searchInput) mobileSearchInput.value = searchInput.value;
         if (mobileSearchClear && mobileSearchInput) mobileSearchClear.hidden = !mobileSearchInput.value;
@@ -302,6 +304,7 @@
         closeMobileSearch(false);
         moreSheet.hidden = false;
         if (moreBackdrop) moreBackdrop.hidden = false;
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
         if (dockMoreBtn) { dockMoreBtn.classList.add("is-open"); dockMoreBtn.setAttribute("aria-expanded", "true"); }
         document.body.style.overflow = "hidden";
     }
@@ -322,6 +325,405 @@
         setNavActive(currentNav);
         renderAll();
         try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    /* ---------- Liquid glass dock: spring pill, press-drag, SVG refraction ---------- */
+    var dockNav = document.querySelector(".bk-mobile-dock");
+    var dockPill = $("bk-dock-pill");
+    var dockItems = dockNav ? Array.prototype.slice.call(dockNav.querySelectorAll(".bk-dock-item")) : [];
+    var dockReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var dockPillState = {
+        visible: false, placed: false, w: 0, h: 0, x: 0, y: 0, vx: 0, lift: 0, vlift: 0, sx: 1, vsx: 0, sy: 1, vsy: 0,
+        homeX: 0, homeY: 0, raf: 0, last: 0, pressing: false, dragging: false, pointerId: null, pressItem: null, dropItem: null,
+        startX: 0, startY: 0, dragX: 0, pressLift: 7, suppressClick: false
+    };
+    var dockRefractRaf = 0;
+
+    function dockActiveItem() {
+        if (!dockItems.length) return null;
+        for (var i = 0; i < dockItems.length; i++) {
+            if (dockItems[i].classList.contains("active")) return dockItems[i];
+        }
+        return null;
+    }
+    function measureDockPill() {
+        var item = dockActiveItem(); if (!item || !dockNav || !dockPill) return null;
+        var w = item.offsetWidth, h = item.offsetHeight;
+        if (w < 2 || h < 2) return null;
+        return { x: item.offsetLeft, y: item.offsetTop, w: w, h: h, item: item };
+    }
+    function applyDockPill() {
+        if (!dockPill) return;
+        var s = dockPillState; if (!s.w || !s.h) return;
+        dockPill.style.width = s.w + "px";
+        dockPill.style.height = s.h + "px";
+        dockPill.style.transform = "translate3d(" + s.x.toFixed(2) + "px," + (s.y + s.lift).toFixed(2) + "px,0) scale(" + s.sx.toFixed(4) + "," + s.sy.toFixed(4) + ")";
+    }
+    function dockSpringStep(cur, vel, target, k, d, h) {
+        var a = -k * (cur - target) - d * vel;
+        vel += a * h;
+        cur += vel * h;
+        return [cur, vel];
+    }
+    function dockPillSettle() {
+        var s = dockPillState;
+        return !s.pressing && !s.dragging &&
+            Math.abs(s.x - s.homeX) < 0.12 && Math.abs(s.vx) < 0.8 &&
+            Math.abs(s.lift) < 0.12 && Math.abs(s.vlift) < 0.8 &&
+            Math.abs(s.sx - 1) < 0.0015 && Math.abs(s.vsx) < 0.02 &&
+            Math.abs(s.sy - 1) < 0.0015 && Math.abs(s.vsy) < 0.02;
+    }
+    function dockPillSnap() {
+        var s = dockPillState;
+        s.x = s.homeX; s.vx = 0; s.lift = 0; s.vlift = 0; s.sx = 1; s.vsx = 0; s.sy = 1; s.vsy = 0;
+        applyDockPill();
+        if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; }
+        s.last = 0;
+    }
+    function dockPillTick(now) {
+        var s = dockPillState;
+        if (!s.visible) { s.raf = 0; s.last = 0; return; }
+        if (dockPillSettle()) {
+            s.raf = 0; s.last = 0;
+            s.x = s.homeX; s.vx = 0; s.lift = 0; s.vlift = 0; s.sx = 1; s.vsx = 0; s.sy = 1; s.vsy = 0;
+            applyDockPill(); return;
+        }
+        var dt = s.last ? Math.min(0.032, Math.max(0.001, (now - s.last) / 1000)) : 0.016;
+        s.last = now;
+        var steps = Math.max(1, Math.ceil(dt / 0.005)), h = dt / steps;
+        for (var i = 0; i < steps; i++) {
+            var tx = s.homeX, tlift = 0, tsx = 1, tsy = 1, kx = 440, dx = 24, ks = 340, ds = 15;
+            if (s.dragging) {
+                tx = s.dragX; tlift = -s.pressLift; kx = 680; dx = 33;
+                var stretch = Math.min(0.14, Math.abs(s.vx) * 0.00032);
+                tsx = 1.14 + stretch; tsy = 1.2 - stretch * 0.35; ks = 420; ds = 22;
+            } else if (s.pressing) {
+                tlift = -s.pressLift; tsx = 1.13; tsy = 1.2;
+            }
+            var r = dockSpringStep(s.x, s.vx, tx, kx, dx, h); s.x = r[0]; s.vx = r[1];
+            r = dockSpringStep(s.lift, s.vlift, tlift, 330, 14, h); s.lift = r[0]; s.vlift = r[1];
+            r = dockSpringStep(s.sx, s.vsx, tsx, ks, ds, h); s.sx = r[0]; s.vsx = r[1];
+            r = dockSpringStep(s.sy, s.vsy, tsy, ks, ds, h); s.sy = r[0]; s.vsy = r[1];
+        }
+        applyDockPill();
+        s.raf = requestAnimationFrame(dockPillTick);
+    }
+    function startDockPillLoop() {
+        var s = dockPillState;
+        if (!s.visible || !dockPill) return;
+        if (dockReduced) { dockPillSnap(); return; }
+        if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(dockPillTick); }
+    }
+    function syncDockPill(bounce) {
+        if (!dockPill || !dockNav) return;
+        var s = dockPillState;
+        var m = measureDockPill();
+        if (!m) {
+            s.visible = false; dockPill.classList.remove("is-ready");
+            if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; s.last = 0; }
+            return;
+        }
+        var sizeChanged = s.w !== m.w || s.h !== m.h;
+        s.w = m.w; s.h = m.h; s.y = m.y; s.homeX = m.x; s.homeY = m.y; s.pressLift = 0;
+        if (!s.visible) {
+            s.visible = true;
+            s.x = m.x; s.vx = 0; s.lift = 0; s.vlift = 0; s.sx = 1; s.vsx = 0; s.sy = 1; s.vsy = 0;
+            dockPill.classList.add("is-ready");
+            applyDockPill();
+            if (s.placed && !dockReduced) {
+                s.vsx = 0.7; s.vsy = 0.7; s.vlift = -22; startDockPillLoop();
+            }
+            s.placed = true;
+            return;
+        }
+        if (s.dragging || s.pressing) { applyDockPill(); return; }
+        if (sizeChanged && !bounce) {
+            s.x = m.x; s.vx = 0; dockPillSnap(); return;
+        }
+        if (bounce && !dockReduced) {
+            var dir = m.x >= s.x ? 1 : -1;
+            s.vx += dir * 130;
+            s.vsx += 1.85; s.vsy += 1.85; s.vlift -= 46;
+        }
+        if (sizeChanged) { s.x = m.x; s.vx = 0; }
+        startDockPillLoop();
+    }
+    function setDockDropHighlight(target) {
+        var s = dockPillState;
+        s.dropItem = target && target !== s.pressItem ? target : null;
+        dockItems.forEach(function (it) {
+            var on = it === s.dropItem;
+            it.classList.toggle("is-drop", on);
+            it.classList.toggle("is-pill-over", on);
+        });
+    }
+    function setDockDragX(clientX) {
+        var s = dockPillState; if (!dockNav) return;
+        var r = dockNav.getBoundingClientRect();
+        var bx = parseFloat(getComputedStyle(dockNav).borderLeftWidth) || 0;
+        var maxX = Math.max(0, r.width - bx * 2 - s.w);
+        s.dragX = Math.max(0, Math.min(maxX, clientX - r.left - bx - s.w / 2));
+    }
+    function nearestDockItem(clientX) {
+        var best = null, bestD = Infinity;
+        dockItems.forEach(function (it) {
+            var r = it.getBoundingClientRect();
+            var d = Math.abs(clientX - (r.left + r.width / 2));
+            if (d < bestD) { bestD = d; best = it; }
+        });
+        return best;
+    }
+    function endDockPointer(e, cancelled) {
+        var s = dockPillState;
+        if (!s.pressing || (e && e.pointerId !== undefined && s.pointerId !== null && e.pointerId !== s.pointerId)) return;
+        var wasDragging = s.dragging, dropItem = s.dropItem, pressItem = s.pressItem, pid = s.pointerId;
+        if (wasDragging && !cancelled && e && dockNav) {
+            var dr = dockNav.getBoundingClientRect();
+            if (e.clientY < dr.top - 36 || e.clientY > dr.bottom + 36 || e.clientX < dr.left - 24 || e.clientX > dr.right + 24) dropItem = null;
+        }
+        s.pressing = false; s.dragging = false; s.pointerId = null; s.pressItem = null; s.dropItem = null;
+        if (dockPill) dockPill.classList.remove("is-pressed", "is-dragging");
+        if (dockNav) dockNav.classList.remove("is-dragging");
+        dockItems.forEach(function (it) { it.classList.remove("is-drop", "is-pill-over"); });
+        if (pressItem && pid !== null) { try { pressItem.releasePointerCapture(pid); } catch (err) {} }
+        if (wasDragging && !cancelled) {
+            s.suppressClick = true;
+            setTimeout(function () { s.suppressClick = false; }, 420);
+            if (dropItem && dropItem !== pressItem) {
+                if (dropItem === dockMoreBtn) {
+                    syncDockPill(false);
+                    setTimeout(function () { openMoreSheet(); }, 10);
+                } else {
+                    var nav = dropItem.getAttribute("data-bk-nav");
+                    if (nav) navigate(nav); else syncDockPill(false);
+                }
+            } else {
+                syncDockPill(false);
+            }
+        } else {
+            syncDockPill(false);
+        }
+        startDockPillLoop();
+    }
+    function bindDockPointer() {
+        if (!dockNav || !dockPill) return;
+        dockNav.addEventListener("click", function (e) {
+            if (!dockPillState.suppressClick) return;
+            e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+            dockPillState.suppressClick = false;
+        }, true);
+        dockNav.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            var item = e.target && e.target.closest ? e.target.closest(".bk-dock-item") : null;
+            if (!item || !dockNav.contains(item)) return;
+            if (!item.classList.contains("active")) return;
+            var s = dockPillState;
+            if (s.pressing || s.dragging) return;
+            if (!s.visible) syncDockPill(false);
+            s.pressing = true; s.dragging = false; s.pointerId = e.pointerId; s.pressItem = item; s.dropItem = null;
+            s.startX = e.clientX; s.startY = e.clientY; s.dragX = s.homeX;
+            dockPill.classList.add("is-pressed");
+            try { item.setPointerCapture(e.pointerId); } catch (err) {}
+            startDockPillLoop();
+        });
+        window.addEventListener("pointermove", function (e) {
+            var s = dockPillState;
+            if (!s.pressing || e.pointerId !== s.pointerId) return;
+            var moved = Math.abs(e.clientX - s.startX) > 5 || Math.abs(e.clientY - s.startY) > 5;
+            if (!s.dragging && moved) {
+                s.dragging = true;
+                dockPill.classList.add("is-dragging");
+                dockNav.classList.add("is-dragging");
+            }
+            if (!s.dragging) return;
+            if (e.cancelable) e.preventDefault();
+            setDockDragX(e.clientX);
+            setDockDropHighlight(nearestDockItem(e.clientX));
+            startDockPillLoop();
+        }, { passive: false });
+        window.addEventListener("pointerup", function (e) { endDockPointer(e, false); });
+        window.addEventListener("pointercancel", function (e) { endDockPointer(e, true); });
+        window.addEventListener("blur", function () { if (dockPillState.pressing) endDockPointer(null, true); });
+    }
+
+    function dockSvgEl(name, attrs) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", name);
+        Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+        return el;
+    }
+    function dockRefractionProfile(thickness, bezel, ior, samples) {
+        var eta = 1 / ior, profile = new Float64Array(samples);
+        function surface(x) { return Math.pow(1 - Math.pow(1 - x, 4), 0.25); }
+        for (var i = 0; i < samples; i++) {
+            var x = i / samples, y = surface(x);
+            var dx = x < 1 ? 0.0001 : -0.0001;
+            var deriv = (surface(x + dx) - y) / dx;
+            var mag = Math.sqrt(deriv * deriv + 1);
+            var nx = -deriv / mag, ny = -1 / mag;
+            var dot = ny, k = 1 - eta * eta * (1 - dot * dot);
+            if (k < 0) { profile[i] = 0; continue; }
+            var sq = Math.sqrt(k);
+            var rx = -(eta * dot + sq) * nx, ry = eta - (eta * dot + sq) * ny;
+            profile[i] = ry === 0 ? 0 : rx * ((y * bezel + thickness) / ry);
+        }
+        return profile;
+    }
+    function dockDisplacementMap(w, h, radius, bezel, profile, maxDisp, res) {
+        res = res || 1;
+        var mw = Math.max(8, Math.round(w * res)), mh = Math.max(8, Math.round(h * res));
+        var c = document.createElement("canvas"); c.width = mw; c.height = mh;
+        var ctx = c.getContext("2d"); var img = ctx.createImageData(mw, mh); var d = img.data;
+        for (var i = 0; i < d.length; i += 4) { d[i] = 128; d[i + 1] = 128; d[i + 3] = 255; }
+        var r = radius, rSq = r * r, r1Sq = (r + 1) * (r + 1), rBSq = Math.max(r - bezel, 0) * Math.max(r - bezel, 0);
+        var wB = w - r * 2, hB = h - r * 2, S = profile.length;
+        for (var y1 = 0; y1 < mh; y1++) {
+            for (var x1 = 0; x1 < mw; x1++) {
+                var px = (x1 + 0.5) / res, py = (y1 + 0.5) / res;
+                var x = px < r ? px - r : px >= w - r ? px - r - wB : 0;
+                var y = py < r ? py - r : py >= h - r ? py - r - hB : 0;
+                var dSq = x * x + y * y;
+                if (dSq > r1Sq || dSq < rBSq) continue;
+                var dist = Math.sqrt(dSq);
+                var fromSide = r - dist;
+                var op = dSq < rSq ? 1 : 1 - (dist - Math.sqrt(rSq)) / (Math.sqrt(r1Sq) - Math.sqrt(rSq));
+                if (op <= 0 || dist === 0) continue;
+                var bi = Math.min(typeof fromSide === "number" ? ((fromSide / bezel) * S) | 0 : 0, S - 1);
+                if (bi < 0) bi = 0;
+                var disp = profile[bi] || 0;
+                var idx = (y1 * mw + x1) * 4;
+                d[idx] = Math.max(0, Math.min(255, (128 + (-(x / dist) * disp / maxDisp) * 127 * op + 0.5) | 0));
+                d[idx + 1] = Math.max(0, Math.min(255, (128 + (-(y / dist) * disp / maxDisp) * 127 * op + 0.5) | 0));
+            }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL();
+    }
+    function isChromiumEngine() {
+        var ua = navigator.userAgent || "";
+        return /Chrome|Chromium|Edg\//.test(ua) && !/CriOS|FxiOS|Firefox/.test(ua);
+    }
+    function lgBuildFilter(filterEl, w, h, radius, opts) {
+        opts = opts || {};
+        var half = Math.min(w, h) / 2;
+        var bezel = opts.bezel != null ? opts.bezel : Math.round(Math.min(w, h) * 0.16);
+        bezel = Math.max(1, Math.min(bezel, Math.max(1, radius - 1), Math.max(1, half - 1)));
+        var thickness = opts.thickness || bezel * 1.35;
+        var profile = dockRefractionProfile(thickness, bezel, opts.ior || 1.5, 96);
+        var maxDisp = 1;
+        for (var i = 0; i < profile.length; i++) maxDisp = Math.max(maxDisp, Math.abs(profile[i]));
+        var res = opts.res || Math.max(0.4, Math.min(1, 520 / Math.max(w, h)));
+        var mapUrl = dockDisplacementMap(w, h, radius, bezel, profile, maxDisp, res);
+        filterEl.setAttribute("x", "0"); filterEl.setAttribute("y", "0");
+        filterEl.setAttribute("width", String(w)); filterEl.setAttribute("height", String(h));
+        filterEl.setAttribute("filterUnits", "userSpaceOnUse");
+        filterEl.setAttribute("color-interpolation-filters", "sRGB");
+        while (filterEl.firstChild) filterEl.removeChild(filterEl.firstChild);
+        filterEl.appendChild(dockSvgEl("feGaussianBlur", { "in": "SourceGraphic", stdDeviation: String(opts.blur != null ? opts.blur : 4), result: "blurred" }));
+        filterEl.appendChild(dockSvgEl("feImage", { href: mapUrl, x: "0", y: "0", width: String(w), height: String(h), preserveAspectRatio: "none", result: "map" }));
+        filterEl.appendChild(dockSvgEl("feDisplacementMap", { "in": "blurred", in2: "map", scale: (maxDisp * (opts.scale || 0.85)).toFixed(2), xChannelSelector: "R", yChannelSelector: "G" }));
+    }
+
+    var lgDefsEl = document.querySelector(".bk-dock-filter-svg defs");
+    var lgCanRefract = isChromiumEngine() && !!lgDefsEl;
+    var lgSeq = 0, lgRaf = 0, lgQueue = [];
+    var lgTargets = [
+        { sel: ".bk-goal-card", opts: { bezel: 30, blur: 7, scale: 1.05, res: 0.46, filter: "saturate(1.2) brightness(1.03)" } },
+        { sel: ".bk-ring-center", opts: { bezel: 16, blur: 3, scale: 1.0, filter: "saturate(1.2) brightness(1.03)" } },
+        { sel: ".bk-status", opts: { bezel: 11, blur: 4, filter: "saturate(1.16)" } },
+        { sel: ".bk-pill", opts: { bezel: 8, blur: 3, filter: "saturate(1.16)" } },
+        { sel: ".bk-cont-card", opts: { bezel: 14, blur: 5, filter: "saturate(1.18)" } },
+        { sel: ".bk-small-btn", opts: { bezel: 9, blur: 3, filter: "saturate(1.2)" } },
+        { sel: ".bk-goal-dialog", opts: { bezel: 20, blur: 9, filter: "saturate(1.16)" } },
+        { sel: ".bk-sheet", opts: { bezel: 20, blur: 9, filter: "saturate(1.16)" } },
+        { sel: ".bk-more-sheet", opts: { bezel: 22, blur: 9, filter: "saturate(1.16)" } },
+        { sel: ".bk-mobile-search-box", opts: { bezel: 14, blur: 6, filter: "saturate(1.16)" } },
+        { sel: ".bk-dock-search-btn", opts: { bezel: 11, blur: 4, radius: "h", filter: "saturate(1.18)" } },
+        { sel: ".bk-btn", opts: { bezel: 8, blur: 3, filter: "saturate(1.14)" } }
+    ];
+    function lgOptsFor(el) {
+        for (var i = 0; i < lgTargets.length; i++) {
+            var t = lgTargets[i];
+            if (el.matches && el.matches(t.sel)) return t.opts;
+        }
+        return null;
+    }
+    function lgApply(el) {
+        if (!lgCanRefract || !el) return;
+        var opts = lgOptsFor(el); if (!opts) return;
+        var w = el.offsetWidth, h = el.offsetHeight;
+        if (w < 6 || h < 6) return;
+        var cs = getComputedStyle(el);
+        var radius;
+        if (opts.radius === "h") radius = h / 2;
+        else {
+            var br = cs.borderTopLeftRadius || "0px";
+            radius = br.indexOf("%") >= 0 ? Math.min(w, h) * (parseFloat(br) / 100) : (parseFloat(br) || 0);
+        }
+        radius = Math.max(0, Math.min(radius, w / 2, h / 2));
+        if (radius < 2) return;
+        var key = w + "x" + h + "r" + Math.round(radius);
+        if (el.dataset.bkLgKey === key && el.style.getPropertyValue("--bk-lg-filter")) return;
+        var id = el.dataset.bkLgId;
+        if (!id) { id = "bkLgFilter" + (++lgSeq); el.dataset.bkLgId = id; }
+        var filter = document.getElementById(id);
+        if (!filter) { filter = dockSvgEl("filter", { id: id }); lgDefsEl.appendChild(filter); }
+        lgBuildFilter(filter, w, h, radius, opts);
+        el.dataset.bkLgKey = key;
+        el.style.setProperty("--bk-lg-filter", 'url("#' + id + '") ' + (opts.filter || "saturate(1.16)"));
+        el.classList.add("bk-lg-refract");
+    }
+    function lgFlush() {
+        lgRaf = 0; var q = lgQueue; lgQueue = [];
+        for (var i = 0; i < q.length; i++) lgApply(q[i]);
+    }
+    function lgSchedule(el) {
+        if (lgQueue.indexOf(el) === -1) lgQueue.push(el);
+        if (!lgRaf) lgRaf = requestAnimationFrame(lgFlush);
+    }
+    var lgObserver = (window.ResizeObserver ? new ResizeObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) lgSchedule(entries[i].target);
+    }) : null);
+    function scanLiquidGlass() {
+        if (!lgCanRefract) return;
+        for (var i = 0; i < lgTargets.length; i++) {
+            var t = lgTargets[i];
+            var els = document.querySelectorAll(t.sel);
+            for (var j = 0; j < els.length; j++) {
+                var el = els[j];
+                if (el.dataset.bkLgBound) continue;
+                el.dataset.bkLgBound = "1";
+                if (lgObserver) lgObserver.observe(el);
+                lgApply(el);
+            }
+        }
+    }
+    function updateDockRefraction() {
+        if (!dockNav) return;
+        var filter = document.getElementById("bkDockFilter"); if (!filter) return;
+        if (!isChromiumEngine()) return;
+        var w = dockNav.offsetWidth, h = dockNav.offsetHeight;
+        if (w < 20 || h < 10) return;
+        var key = w + "x" + h;
+        if (filter.getAttribute("data-size") !== key) {
+            var bezel = Math.max(4, Math.min(18, Math.round(h * 0.18)));
+            lgBuildFilter(filter, w, h, Math.floor(h / 2), { bezel: bezel, thickness: bezel * 1.35, ior: 1.5, blur: 3, scale: 0.85, res: Math.min(1, 480 / Math.max(w, h)) });
+            filter.setAttribute("data-size", key);
+        }
+        shell.classList.add("bk-dock-refract");
+        if (dockPill && lgDefsEl) {
+            var m = measureDockPill();
+            if (m) {
+                var pf = document.getElementById("bkPillFilter");
+                if (!pf) { pf = dockSvgEl("filter", { id: "bkPillFilter" }); lgDefsEl.appendChild(pf); }
+                var pkey = m.w + "x" + m.h;
+                if (pf.getAttribute("data-size") !== pkey) {
+                    var pb = Math.max(7, Math.min(15, Math.round(m.h * 0.25)));
+                    lgBuildFilter(pf, m.w, m.h, Math.floor(m.h / 2), { bezel: pb, thickness: pb * 1.7, ior: 1.75, blur: 1.4, scale: 1.35, res: 1 });
+                    pf.setAttribute("data-size", pkey);
+                }
+                dockPill.style.setProperty("--bk-pill-filter", 'url("#bkPillFilter") saturate(1.22) brightness(1.04)');
+            }
+        }
     }
 
     function matchesSearch(book, q) {
@@ -445,6 +847,7 @@
                 else empty.innerHTML = bookIcon + '<p>书库正在整理中，来投稿第一本书吧。</p><a class="bk-retry" href="/submit-book/">投稿书籍</a>';
             }
         }
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
     }
 
     function renderCollection(nav, isSearch, silent) {
@@ -476,6 +879,7 @@
             empty.hidden = list.length > 0;
             emptyText.textContent = emptyMsg;
         }
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
     }
     function refreshAfterReader() {
         updateCounts();
@@ -502,8 +906,18 @@
         renderHomeStats();
         if (searchQuery) renderCollection(null, true, true);
         else if (currentNav !== "home") renderCollection(currentNav, false, true);
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
     }
 
+    var lastViewMarker = "";
+    function playViewEnter(viewEl, marker) {
+        if (!viewEl) return;
+        if (lastViewMarker === marker) return;
+        lastViewMarker = marker;
+        viewEl.classList.remove("bk-view-enter");
+        void viewEl.offsetWidth;
+        viewEl.classList.add("bk-view-enter");
+    }
     function renderAll() {
         updateCounts();
         var titleEl = $("bk-page-title"), homeView = $("bk-view-home"), colView = $("bk-view-collection"), pill = $("bk-total-pill");
@@ -513,6 +927,7 @@
             if (colView) colView.hidden = false;
             if (pill) pill.hidden = false;
             renderCollection(null, true);
+            playViewEnter(colView, "search");
             return;
         }
         if (currentNav === "home") {
@@ -521,11 +936,13 @@
             if (titleEl) titleEl.textContent = "主页";
             if (pill) pill.hidden = false;
             renderHome();
+            playViewEnter(homeView, "home");
         } else {
             if (homeView) homeView.hidden = true;
             if (colView) colView.hidden = false;
             if (pill) pill.hidden = false;
             renderCollection(currentNav, false);
+            playViewEnter(colView, "nav:" + currentNav);
         }
     }
 
@@ -563,6 +980,7 @@
             '</div></div></div>';
         sheetScrim.hidden = false; sheet.hidden = false;
         document.body.style.overflow = "hidden";
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
         var closeBtn = $("bk-sheet-close"); if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
     }
     function closeSheet(keepOverflow) {
@@ -764,6 +1182,7 @@
         syncGoalDraftUI(false);
         goalModal.hidden = false;
         document.body.style.overflow = "hidden";
+        if (typeof scanLiquidGlass === "function") scanLiquidGlass();
         setTimeout(function () {
             if (goalInput && goalModalOpen()) {
                 try { goalInput.focus({ preventScroll: true }); goalInput.select(); } catch (e) { try { goalInput.focus(); } catch (e2) {} }
@@ -2304,7 +2723,32 @@
     window.addEventListener("beforeunload", function () { if (readerState.open) saveState(); });
     document.addEventListener("visibilitychange", function () { if (document.hidden) saveState(); });
 
+    bindDockPointer();
     setNavActive("home");
     renderAll();
+    scanLiquidGlass();
     loadBooks();
+    updateDockRefraction();
+    window.addEventListener("load", function () { updateDockRefraction(); syncDockPill(false); scanLiquidGlass(); });
+    window.addEventListener("resize", function () {
+        if (dockRefractRaf) cancelAnimationFrame(dockRefractRaf);
+        dockRefractRaf = requestAnimationFrame(function () {
+            dockRefractRaf = 0; updateDockRefraction(); scanLiquidGlass();
+            if (!dockPillState.pressing && !dockPillState.dragging) syncDockPill(false);
+        });
+    });
+    if (window.ResizeObserver && dockNav) {
+        var dockResizeObserver = new ResizeObserver(function () {
+            if (dockRefractRaf) cancelAnimationFrame(dockRefractRaf);
+            dockRefractRaf = requestAnimationFrame(function () {
+                dockRefractRaf = 0;
+                if (!dockPillState.pressing && !dockPillState.dragging) syncDockPill(false);
+                updateDockRefraction();
+            });
+        });
+        dockResizeObserver.observe(dockNav);
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { updateDockRefraction(); syncDockPill(false); });
+    }
 })();
