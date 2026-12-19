@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.10" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.10" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.11" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.11" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.10" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.11" />
     <script>
 (function () {
     try {
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.10" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.11" />
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.10" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.11" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -154,14 +154,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.10</span>
-            <span class="cl-count">共 14 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.11</span>
+            <span class="cl-count">共 15 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.11</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>联网检索改为 Worker 端多引擎扇出</h2>
+                <p class="cl-summary">Worker 侧改为 DuckDuckGo 优先、SearXNG 多实例扇出、Bing 兜底；前端改用去掉泛词的核心检索词，修复贴出垃圾来源的问题。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">联网检索</span><span class="cl-tag">Cloudflare Worker</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>修复联网检索给出漫画站、小说站、IE 漏洞等垃圾来源的问题：Worker 端 DuckDuckGo 被限流时自动扇出 10 个 SearXNG 实例（Cloudflare 出口可访问），Bing 降为最后兜底。</li><li>前端调用 Worker 搜索改用去掉「具体 / 内容 / 教程」等泛词的核心检索词，结果更准。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        优化
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>Worker 搜索响应带各引擎耗时便于排查；Worker 搜索超时放宽到 9 秒，联网检索总预算放宽到 18 秒。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -202,7 +243,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -243,7 +284,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -779,8 +820,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.10"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.10" defer></script>
+    <script src="/js/main.js?v=V.26UD20.11"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.11" defer></script>
     
     
     
