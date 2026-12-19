@@ -314,6 +314,8 @@
         moreSheet.hidden = false;
         if (moreBackdrop) moreBackdrop.hidden = false;
         document.body.style.overflow = "hidden";
+        // Rebuild the hidden sheet's refraction filter synchronously so it always matches the current theme (spec/blur) from the first frame
+        if (typeof lgApply === "function") lgApply(moreSheet);
         if (typeof scanLiquidGlass === "function") scanLiquidGlass();
         if (dockMoreBtn) { dockMoreBtn.classList.add("is-open"); dockMoreBtn.setAttribute("aria-expanded", "true"); }
         var o = moreOriginFromDock();
@@ -710,7 +712,8 @@
         filterEl.appendChild(dockSvgEl("feDisplacementMap", { "in": source, in2: "map", scale: (maxDisp * (opts.scale || 1)).toFixed(2), xChannelSelector: "R", yChannelSelector: "G", result: "refracted" }));
         filterEl.appendChild(dockSvgEl("feImage", { href: specUrl, x: "0", y: "0", width: String(w), height: String(h), preserveAspectRatio: "none", result: "spec" }));
         var darkTheme = document.documentElement.getAttribute("data-theme") === "dark";
-        var specFactor = darkTheme ? 0.72 : 1;
+        // Dark mode: no white specular arc at all (keeps the same filter graph so theme switches stay cheap)
+        var specFactor = darkTheme ? 0 : 1;
         var transfer = dockSvgEl("feComponentTransfer", { "in": "spec", result: "spec_faded" });
         transfer.appendChild(dockSvgEl("feFuncA", { type: "linear", slope: String((opts.specOpacity != null ? opts.specOpacity : 0.24) * specFactor) }));
         filterEl.appendChild(transfer);
@@ -728,7 +731,7 @@
         { sel: ".bk-cont-card", opts: { bezel: 16, blur: 0.3, specOpacity: 0.2, filter: "saturate(1.12)" } },
         { sel: ".bk-small-btn", opts: { bezel: 9, blur: 0.15, specOpacity: 0.2, filter: "saturate(1.12)" } },
         { sel: ".bk-sheet", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
-        { sel: ".bk-more-sheet", opts: { bezel: 24, blur: 2.2, specOpacity: 0.22, filter: "saturate(1.1)" } },
+        { sel: ".bk-more-sheet", opts: { bezel: 24, blur: 20, specOpacity: 0.22, filter: "saturate(1.25)" } },
         { sel: ".bk-mobile-search-box", opts: { bezel: 16, blur: 0.35, specOpacity: 0.22, filter: "saturate(1.1)" } },
         { sel: ".bk-dock-search-btn", opts: { bezel: 12, blur: 0.3, specOpacity: 0.24, radius: "h", filter: "saturate(1.12)" } },
         { sel: ".bk-btn", opts: { bezel: 8, blur: 0.15, specOpacity: 0.18, filter: "saturate(1.1)" } }
@@ -1067,7 +1070,7 @@
             '<p class="bk-sheet-desc">' + esc(book.description || "暂无简介。") + '</p>' +
             '<div class="bk-sheet-actions">' +
             '<button class="bk-btn bk-btn-pri" type="button" data-bk-action="read"><i class="fa-solid fa-book-open"></i> ' + readLabel + '</button>' +
-            '<button class="bk-btn' + (wantOn ? " is-on" : "") + '" type="button" data-bk-action="want" aria-pressed="' + (wantOn ? "true" : "false") + '"><i class="fa-regular fa-clock"></i> ' + (wantOn ? "移出欲读清单" : "加入欲读清单") + '</button>' +
+            '<button class="bk-btn' + (wantOn ? " is-on" : "") + '" type="button" data-bk-action="want" aria-pressed="' + (wantOn ? "true" : "false") + '"><i class="fa-solid fa-clock"></i> ' + (wantOn ? "移出欲读清单" : "加入欲读清单") + '</button>' +
             '<button class="bk-btn' + (st.finished ? " is-on" : "") + '" type="button" data-bk-action="finished" aria-pressed="' + (st.finished ? "true" : "false") + '"><i class="fa-solid fa-check"></i> ' + (st.finished ? "标记为未读完" : "标记已读完") + '</button>' +
             '<button class="bk-btn" type="button" data-bk-action="download"><i class="fa-solid fa-arrow-down"></i> 下载 PDF</button>' +
             '</div></div></div>';
@@ -1877,7 +1880,7 @@
         readerBookmarkBtn.classList.toggle("is-on", on);
         readerBookmarkBtn.setAttribute("aria-pressed", on ? "true" : "false");
         readerBookmarkBtn.setAttribute("title", on ? "移除当前页书签" : "书签当前页");
-        readerBookmarkBtn.innerHTML = '<i class="' + (on ? "fa-solid" : "fa-regular") + ' fa-bookmark"></i>';
+        readerBookmarkBtn.innerHTML = '<i class="fa-solid fa-bookmark"></i>';
     }
     function toggleBookmark(page) {
         var rs = readerState;
@@ -2145,7 +2148,7 @@
                     '<button class="bk-note-item-page" type="button" data-bk-pact="note-go" data-note-id="' + esc(a.id) + '">第 ' + a.page + ' 页</button>' +
                     '<span class="bk-note-item-time">' + esc(fmtNoteTime(a.createdAt)) + '</span>' +
                     '<button class="bk-note-item-del" type="button" data-bk-pact="note-edit" data-note-id="' + esc(a.id) + '" aria-label="编辑批注" title="编辑"><i class="fa-solid fa-pen"></i></button>' +
-                    '<button class="bk-note-item-del" type="button" data-bk-pact="note-del" data-note-id="' + esc(a.id) + '" aria-label="删除批注" title="删除"><i class="fa-regular fa-trash-can"></i></button>' +
+                    '<button class="bk-note-item-del" type="button" data-bk-pact="note-del" data-note-id="' + esc(a.id) + '" aria-label="删除批注" title="删除"><i class="fa-solid fa-trash-can"></i></button>' +
                     '</div><p class="bk-note-item-text">' + esc(a.text) + '</p></article>';
             }).join("");
         }

@@ -1074,7 +1074,7 @@ html[data-theme="dark"] .bk-dock-pill.is-pressed, html[data-theme="dark"] .bk-do
 .bk-dock-item {
     align-items: center; background: transparent; border: none; border-radius: 999px; color: var(--bk-text-2);
     cursor: pointer; display: flex; flex-direction: column; font: inherit; font-size: 11px; font-weight: 600;
-    gap: 2px; height: 52px; justify-content: center; letter-spacing: 0.01em; min-width: 88px; padding: 4px 12px;
+    gap: 3px; height: 52px; justify-content: flex-start; letter-spacing: 0.01em; min-width: 88px; padding: 10.5px 12px 6.5px;
     position: relative; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none;
     transition: color 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 2;
 }
@@ -1083,6 +1083,7 @@ html[data-theme="dark"] .bk-dock-pill.is-pressed, html[data-theme="dark"] .bk-do
 .bk-dock-item.active:active { transform: none; }
 .bk-dock-item.is-drop { transform: scale(1.07); }
 .bk-dock-ico { height: 21px; width: 21px; transition: color 0.2s ease; }
+i.bk-dock-ico { align-items: center; display: inline-flex; font-size: 19px; justify-content: center; line-height: 1; }
 .bk-dock-more-ico { align-items: center; display: inline-flex; font-size: 19px; height: 21px; justify-content: center; line-height: 1; width: 21px; }
 .bk-dock-label { line-height: 1; white-space: nowrap; }
 .bk-dock-item.active, .bk-dock-item.is-pill-over { color: #0f172a; font-weight: 700; }
@@ -1183,9 +1184,10 @@ html[data-theme="dark"] .bk-more-sheet {
     #books-shell .bk-main { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
     .bk-mobile-dock-wrap { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 0 11px; }
     .bk-mobile-dock { gap: 2px; padding: 5px; }
-    .bk-dock-item { font-size: 10.5px; gap: 1px; height: 44px; min-width: 68px; padding: 2px 8px; }
+    .bk-dock-item { font-size: 10.5px; gap: 2px; height: 44px; min-width: 68px; padding: 8.3px 8px 5.2px; }
     .bk-dock-ico { height: 18px; width: 18px; }
     .bk-dock-more-ico { font-size: 16px; height: 18px; width: 18px; }
+    i.bk-dock-ico { font-size: 17px; }
     .bk-dock-search-btn { font-size: 17px; height: 54px; width: 54px; }
     .bk-mobile-search-wrap { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
     .bk-more-sheet { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
@@ -1193,16 +1195,18 @@ html[data-theme="dark"] .bk-more-sheet {
 @media (max-width: 380px) {
     .bk-mobile-dock-wrap { gap: 7px; padding: 0 9px; }
     .bk-mobile-dock { gap: 1px; padding: 4px; }
-    .bk-dock-item { font-size: 10px; gap: 1px; height: 42px; min-width: 58px; padding: 2px 5px; }
+    .bk-dock-item { font-size: 10px; gap: 2px; height: 42px; min-width: 58px; padding: 8px 5px 5px; }
     .bk-dock-ico { height: 17px; width: 17px; }
     .bk-dock-more-ico { font-size: 15px; height: 17px; width: 17px; }
+    i.bk-dock-ico { font-size: 16px; }
     .bk-dock-search-btn { height: 50px; width: 50px; }
 }
 @media (max-width: 340px) {
     .bk-mobile-dock-wrap { gap: 6px; padding: 0 8px; }
     .bk-mobile-dock { gap: 0; padding: 4px; }
-    .bk-dock-item { font-size: 9.5px; height: 40px; min-width: 52px; padding: 2px 4px; }
+    .bk-dock-item { font-size: 9.5px; gap: 2px; height: 40px; min-width: 52px; padding: 7.7px 4px 4.8px; }
     .bk-dock-ico { height: 16px; width: 16px; }
+    i.bk-dock-ico { font-size: 15px; }
     .bk-dock-search-btn { height: 48px; width: 48px; }
     .bk-mobile-search-wrap { left: 8px; right: 8px; }
     .bk-more-sheet { left: 8px; right: 8px; }
@@ -1670,6 +1674,7 @@ html[data-theme="light"] .bk-more-sheet { border-radius: 30px; }
 .bk-more-item { border-radius: 18px !important; gap: 13px !important; padding: 11px 12px !important; }
 .bk-more-ico { border-radius: 50% !important; height: 42px !important; width: 42px !important; }
 .bk-more-svg { height: 20px !important; width: 20px !important; }
+i.bk-more-svg { align-items: center; display: inline-flex; font-size: 17px; justify-content: center; line-height: 1; }
 .bk-more-text strong { font-size: 15px !important; }
 .bk-more-text small { font-size: 12px !important; }
 .bk-more-count { font-size: 13px !important; }
@@ -1813,4 +1818,133 @@ html[data-theme="dark"] .bk-goal-dialog, html[data-theme="dark"] .bk-lg-refract.
     .bk-goal-clock-rowline { gap: 8px; }
     .bk-goal-presets { gap: 5px; }
     .bk-goal-preset { font-size: 13px !important; height: 28px; min-width: 37px; padding: 0 7px !important; }
+}
+
+/* ================= Liquid Glass v10: calm iOS 26 light + dark — no plastic glow, aurora backdrop that showcases glass ================= */
+/* Light page backdrop: soft pastel daylight aurora + bokeh discs under the quiet dotted paper pattern.
+   The colour fields sit behind the glass panes so white-frost blur & edge refraction read clearly. */
+#books-shell.bk-shell {
+    background-color: #edf2fb;
+    background-image:
+        radial-gradient(46% 42% at 12% 6%, rgba(72, 140, 255, 0.26), rgba(72, 140, 255, 0) 70%),
+        radial-gradient(42% 40% at 88% 10%, rgba(64, 198, 255, 0.24), rgba(64, 198, 255, 0) 70%),
+        radial-gradient(40% 42% at 80% 28%, rgba(160, 120, 255, 0.18), rgba(160, 120, 255, 0) 72%),
+        radial-gradient(44% 42% at 10% 84%, rgba(64, 200, 184, 0.22), rgba(64, 200, 184, 0) 70%),
+        radial-gradient(46% 42% at 88% 84%, rgba(255, 150, 176, 0.20), rgba(255, 150, 176, 0) 70%),
+        radial-gradient(circle 230px at 51% 95%, rgba(80, 168, 255, 0.26), rgba(80, 168, 255, 0.06) 56%, rgba(80, 168, 255, 0) 72%),
+        radial-gradient(circle 150px at 64% 72%, rgba(120, 124, 255, 0.20) 0%, rgba(120, 124, 255, 0.11) 54%, rgba(120, 124, 255, 0) 68%),
+        radial-gradient(circle 120px at 26% 68%, rgba(60, 190, 232, 0.18) 0%, rgba(60, 190, 232, 0.09) 52%, rgba(60, 190, 232, 0) 68%),
+        radial-gradient(circle 210px at 91% 48%, rgba(255, 136, 180, 0.15) 0%, rgba(255, 136, 180, 0.075) 56%, rgba(255, 136, 180, 0) 70%),
+        linear-gradient(122deg, rgba(90, 150, 255, 0) 6%, rgba(90, 150, 255, 0.10) 24%, rgba(90, 150, 255, 0) 42%, rgba(80, 210, 224, 0.10) 62%, rgba(80, 210, 224, 0) 80%),
+        radial-gradient(rgba(20, 34, 58, 0.065) 1px, transparent 1.25px),
+        linear-gradient(180deg, #f2f6fd 0%, #edf2fb 48%, #e8eef9 100%);
+    background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, 22px 22px, auto;
+    background-repeat: repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+/* Dark page backdrop: deep midnight canvas with soft static aurora colour fields + a few bokeh discs.
+   No grid, no neon, no animated repaint — the colour/detail sits behind the glass so blur + edge refraction read clearly. */
+html[data-theme="dark"] #books-shell.bk-shell {
+    background-color: #070a12;
+    background-image:
+        radial-gradient(46% 40% at 14% 6%, rgba(86, 70, 255, 0.30), rgba(86, 70, 255, 0) 70%),
+        radial-gradient(40% 38% at 88% 10%, rgba(0, 176, 255, 0.26), rgba(0, 176, 255, 0) 70%),
+        radial-gradient(38% 44% at 78% 26%, rgba(70, 130, 255, 0.16), rgba(70, 130, 255, 0) 72%),
+        radial-gradient(44% 42% at 10% 86%, rgba(0, 190, 180, 0.20), rgba(0, 190, 180, 0) 70%),
+        radial-gradient(46% 44% at 86% 82%, rgba(170, 72, 255, 0.24), rgba(170, 72, 255, 0) 70%),
+        radial-gradient(circle 230px at 51% 95%, rgba(40, 186, 255, 0.28), rgba(40, 186, 255, 0.06) 56%, rgba(40, 186, 255, 0) 72%),
+        radial-gradient(circle 150px at 64% 72%, rgba(110, 120, 255, 0.20) 0%, rgba(110, 120, 255, 0.12) 54%, rgba(110, 120, 255, 0) 68%),
+        radial-gradient(circle 120px at 26% 68%, rgba(0, 210, 220, 0.16) 0%, rgba(0, 210, 220, 0.08) 52%, rgba(0, 210, 220, 0) 68%),
+        radial-gradient(circle 210px at 91% 48%, rgba(140, 80, 255, 0.14) 0%, rgba(140, 80, 255, 0.07) 56%, rgba(140, 80, 255, 0) 70%),
+        linear-gradient(122deg, rgba(86, 110, 255, 0) 6%, rgba(86, 110, 255, 0.10) 24%, rgba(86, 110, 255, 0) 42%, rgba(0, 200, 220, 0.09) 62%, rgba(0, 200, 220, 0) 80%),
+        linear-gradient(180deg, #0b0e17 0%, #070a12 48%, #05070d 100%);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+@media (max-width: 900px) {
+    html[data-theme="dark"] #books-shell.bk-shell {
+        background-position: center top;
+    }
+}
+/* Reading-goal card: smoky charcoal glass, flat tint only (no radial sheen, gloss streak or specular arc) */
+html[data-theme="dark"] .bk-goal-card,
+html[data-theme="dark"] .bk-lg-refract.bk-goal-card {
+    background-color: rgba(28, 30, 36, 0.6) !important;
+    background-image: none !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.9) !important;
+}
+html[data-theme="dark"] .bk-goal-card::after { display: none !important; }
+/* Ring pad, status pill & continue card: calm flat dark layers */
+html[data-theme="dark"] .bk-ring-center,
+html[data-theme="dark"] .bk-lg-refract.bk-ring-center {
+    background: rgba(40, 43, 50, 0.64) !important;
+    border: none !important;
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.7) !important;
+}
+html[data-theme="dark"] .bk-lg-refract.bk-status,
+html[data-theme="dark"] .bk-lg-refract.bk-cont-card {
+    background-color: rgba(28, 30, 36, 0.62) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.8) !important;
+}
+html[data-theme="dark"] .bk-pill,
+html[data-theme="dark"] .bk-small-btn,
+html[data-theme="dark"] .bk-btn:not(.bk-btn-pri) {
+    background-color: rgba(255, 255, 255, 0.075) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.65) !important;
+}
+/* Dock: smoky charcoal glass; selected pill is a quiet lifted gray (no white gradient or halo) */
+html[data-theme="dark"] .bk-dock-refract .bk-mobile-dock::after { background: rgba(26, 28, 34, 0.62) !important; }
+html[data-theme="dark"] .bk-mobile-dock { border-color: rgba(255, 255, 255, 0.085) !important; box-shadow: 0 22px 54px -20px rgba(0, 0, 0, 0.8) !important; }
+html[data-theme="dark"] .bk-dock-search-btn,
+html[data-theme="dark"] .bk-dock-search-btn.bk-lg-refract {
+    background-color: rgba(26, 28, 34, 0.64) !important;
+    border-color: rgba(255, 255, 255, 0.085) !important;
+    box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.78) !important;
+}
+html[data-theme="dark"] .bk-dock-pill,
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill {
+    background: rgba(255, 255, 255, 0.105) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055), 0 8px 18px -12px rgba(0, 0, 0, 0.7) !important;
+}
+html[data-theme="dark"] .bk-dock-pill.is-pressed,
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill.is-pressed,
+html[data-theme="dark"] .bk-dock-pill.is-dragging,
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill.is-dragging {
+    background: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.075), 0 14px 28px -12px rgba(0, 0, 0, 0.72) !important;
+}
+/* iOS 26-style dark menu glass: deep charcoal, soft refraction/frost, no halo (More popover, sheets, search box) */
+html[data-theme="dark"] .bk-lg-refract.bk-more-sheet {
+    background-color: rgba(35, 37, 43, 0.74) !important;
+    border-color: rgba(255, 255, 255, 0.075) !important;
+    box-shadow: 0 34px 82px -24px rgba(0, 0, 0, 0.86), 0 8px 22px -12px rgba(0, 0, 0, 0.5) !important;
+}
+html[data-theme="dark"] .bk-more-sheet,
+html[data-theme="dark"] .bk-lg-refract.bk-sheet {
+    background-color: rgba(35, 37, 43, 0.74) !important;
+    border-color: rgba(255, 255, 255, 0.075) !important;
+    box-shadow: 0 34px 82px -24px rgba(0, 0, 0, 0.86) !important;
+}
+html[data-theme="dark"] .bk-mobile-search-box {
+    background-color: rgba(35, 37, 43, 0.82) !important;
+    border-color: rgba(255, 255, 255, 0.075) !important;
+}
+@media (max-width: 900px) {
+    html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(37, 39, 45, 0.84) !important; }
+}
+/* Light iOS 26-style menu glass: milky frosted pane, strong blur hides page ghosting while pastel background bleeds through */
+html[data-theme="light"] .bk-more-sheet,
+html[data-theme="light"] .bk-lg-refract.bk-more-sheet {
+    background-color: rgba(248, 250, 255, 0.78) !important;
+    border-color: rgba(255, 255, 255, 0.72) !important;
+}
+@media (max-width: 900px) {
+    html[data-theme="light"] .bk-more-sheet,
+    html[data-theme="light"] .bk-lg-refract.bk-more-sheet { background-color: rgba(247, 249, 255, 0.86) !important; }
 }
