@@ -1,11 +1,16 @@
 (function () {
     var form = document.getElementById("bb-form");
     if (!form) return;
-    var API = (window.CHE_STATS_API || "https://stats.chechehx.cn").replace(/\/+$/, "");
+    var API_DEFAULT = "https://stats.chechehx.cn";
+    var API_FALLBACK = "https://blog-stats.2562676434.workers.dev";
+    var API = (window.CHE_STATS_API || API_DEFAULT).replace(/\/+$/, "");
+    var API_EXPLICIT = !!window.CHE_STATS_API;
     try {
         var qs = new URLSearchParams(location.search);
-        if (qs.get("api") && /^https?:\/\//i.test(qs.get("api"))) API = qs.get("api").replace(/\/+$/, "");
+        if (qs.get("api") && /^https?:\/\//i.test(qs.get("api"))) { API = qs.get("api").replace(/\/+$/, ""); API_EXPLICIT = true; }
     } catch (e) {}
+    // Big binary uploads stall on the custom domain; use the direct workers.dev endpoint first and keep the custom domain as fallback.
+    var API_BASES = API_EXPLICIT ? [API] : (API === API_DEFAULT ? [API_FALLBACK, API] : [API]);
     var $ = function (id) { return document.getElementById(id); };
     var MAX_PDF = 100 * 1024 * 1024;
     var MAX_COVER = 2 * 1024 * 1024;
@@ -96,26 +101,68 @@
         if (which === "cover") { state.cover = null; renderCover(); }
     });
 
-    function postJson(path, payload, headers) {
+    function requestJson(base, path, payload, headers) {
         var h = { "Content-Type": "application/json" };
         if (headers) Object.keys(headers).forEach(function (k) { h[k] = headers[k]; });
-        return fetch(API + path, { method: "POST", headers: h, body: JSON.stringify(payload || {}) }).then(function (r) {
+        return fetch(base + path, { method: "POST", headers: h, body: JSON.stringify(payload || {}) }).then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (d) {
-                if (!r.ok || !d.ok) throw new Error(d.error || "请求失败，请稍后重试");
+                if (!r.ok || !d.ok) {
+                    var err = new Error(d.error || "请求失败，请稍后重试");
+                    err.status = r.status;
+                    throw err;
+                }
                 return d;
             });
         });
     }
-    function uploadChunkWithRetry(subId, idx, blob, token) {
-        var attempts = 0;
+    function postJson(path, payload, headers) {
+        var i = 0;
         function attempt() {
-            attempts++;
-            return fetch(API + "/api/book-submissions/" + encodeURIComponent(subId) + "/chunks/" + idx, {
-                method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Book-Token": token }, body: blob
-            }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || "分片上传失败"); }); })
-            .catch(function (err) { if (attempts < 3) return new Promise(function (res) { setTimeout(res, 500 * attempts); }).then(attempt); throw err; });
+            var base = API_BASES[i % API_BASES.length];
+            return requestJson(base, path, payload, headers).catch(function (err) {
+                i++;
+                if (i < API_BASES.length && (!err.status || err.status >= 500)) return attempt();
+                throw err;
+            });
         }
         return attempt();
+    }
+    function uploadBlobWithRetry(path, blob, contentType, headerName, token, onProgress) {
+        var attempt = 0;
+        function run() {
+            attempt++;
+            var base = API_BASES[(attempt - 1) % API_BASES.length];
+            return new Promise(function (resolve, reject) {
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", base + path, true);
+                xhr.setRequestHeader("Content-Type", contentType || "application/octet-stream");
+                if (headerName) xhr.setRequestHeader(headerName, token || "");
+                xhr.timeout = 180000;
+                if (onProgress && xhr.upload) {
+                    xhr.upload.onprogress = function (ev) {
+                        if (ev && ev.lengthComputable) onProgress(ev.loaded, ev.total);
+                    };
+                }
+                xhr.onload = function () {
+                    var d = {};
+                    try { d = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+                    if (xhr.status >= 200 && xhr.status < 300 && d.ok) { resolve(d); return; }
+                    var err = new Error(d.error || ("上传失败（HTTP " + xhr.status + "）"));
+                    err.status = xhr.status;
+                    reject(err);
+                };
+                xhr.onerror = function () { reject(new Error("网络异常，上传中断")); };
+                xhr.ontimeout = function () { reject(new Error("上传超时，请检查网络后重试")); };
+                xhr.onabort = function () { reject(new Error("上传已取消")); };
+                xhr.send(blob);
+            }).catch(function (err) {
+                if (attempt < 4 && (!err.status || err.status >= 500)) {
+                    return new Promise(function (res) { setTimeout(res, 500 * attempt); }).then(run);
+                }
+                throw err;
+            });
+        }
+        return run();
     }
 
     form.addEventListener("submit", function (e) {
@@ -148,16 +195,26 @@
             function next() {
                 if (idx >= chunks) return Promise.resolve();
                 var blob = state.pdf.slice(idx * chunkSize, Math.min(state.pdf.size, (idx + 1) * chunkSize));
-                setProgress(2 + (idx / chunks) * 86, "正在上传 PDF（" + (idx + 1) + " / " + chunks + " 分片）…");
-                return uploadChunkWithRetry(subId, idx, blob, token).then(function () { idx++; setProgress(2 + (idx / chunks) * 86, "正在上传 PDF（" + idx + " / " + chunks + " 分片）…"); return next(); });
+                var label = "正在上传 PDF（" + (idx + 1) + " / " + chunks + " 分片）…";
+                setProgress(2 + (idx / chunks) * 86, label);
+                return uploadBlobWithRetry("/api/book-submissions/" + encodeURIComponent(subId) + "/chunks/" + idx, blob, "application/octet-stream", "X-Book-Token", token, function (loaded, total) {
+                    var frac = total > 0 ? Math.min(1, loaded / total) : 0;
+                    setProgress(2 + ((idx + frac) / chunks) * 86, label);
+                }).then(function () {
+                    idx++;
+                    setProgress(2 + (idx / chunks) * 86, "正在上传 PDF（" + idx + " / " + chunks + " 分片）…");
+                    return next();
+                });
             }
             return next();
         }).then(function () {
             if (!state.cover) return;
-            setProgress(92, "正在上传封面…");
-            return fetch(API + "/api/book-submissions/" + encodeURIComponent(subId) + "/cover", {
-                method: "POST", headers: { "Content-Type": state.cover.type || "image/jpeg", "X-Book-Token": token }, body: state.cover
-            }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || "封面上传失败"); }); });
+            var coverLabel = "正在上传封面…";
+            setProgress(88, coverLabel);
+            return uploadBlobWithRetry("/api/book-submissions/" + encodeURIComponent(subId) + "/cover", state.cover, state.cover.type || "image/jpeg", "X-Book-Token", token, function (loaded, total) {
+                var frac = total > 0 ? Math.min(1, loaded / total) : 0;
+                setProgress(88 + frac * 4, coverLabel);
+            }).then(function () { setProgress(92, coverLabel); });
         }).then(function () {
             setProgress(97, "正在校验文件…");
             return postJson("/api/book-submissions/" + encodeURIComponent(subId) + "/finish", {}, { "X-Book-Token": token });

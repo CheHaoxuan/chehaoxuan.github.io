@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.60" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.60" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.62" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.62" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.60" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.62" />
     <script>
 (function () {
     try {
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.60" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.62" />
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD19.60" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD19.62" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -154,14 +154,44 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD19.60</span>
-            <span class="cl-count">共 5 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD19.62</span>
+            <span class="cl-count">共 6 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal is-latest" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD19.61 – V.26UD19.62</span>
+                    <span class="cl-date">2026-12-19</span>
+                    <span class="cl-badge">最新</span>
+                </div>
+                <h2>修复书籍投稿上传卡在 2% 的问题</h2>
+                <p class="cl-summary">投稿上传改走更快的直连端点并实时显示分片进度，解决选择 PDF 后进度条停在 2% 不动的问题。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">投稿书籍</span><span class="cl-tag">上传修复</span><span class="cl-tag">进度条</span><span class="cl-tag">Che&#39;s Books</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>修复书籍投稿选择 PDF 后进度条停在 2% 不动：大文件分片上传优先走 workers.dev 直连端点，`stats.chechehx.cn` 自定义域作为自动回退，避免自定义域对大体积 POST 限速导致长时间停滞。</li><li>书籍投稿的 PDF 分片、封面上传改用 XMLHttpRequest 实时上传进度，单个分片内进度条也会平滑推进（不再只在分片完成后跳到下一档）；网络错误、超时或服务端 5xx 会在两条线路间自动重试，并补全超时与网络异常提示。</li><li>软件投稿同步升级为双端点回退与实时上传进度，安装包、图标与预览图上传过程更稳定、进度更直观。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal is-latest" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -202,7 +232,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal is-latest" data-delay="60">
+        <article class="cl-entry ap-reveal is-latest" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -254,7 +284,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -421,8 +451,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.60"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.60" defer></script>
+    <script src="/js/main.js?v=V.26UD19.62"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.62" defer></script>
     
     
     

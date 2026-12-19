@@ -1,7 +1,12 @@
 (function () {
     var form = document.getElementById("sb-form");
     if (!form) return;
-    var API = (window.CHE_STATS_API || "https://stats.chechehx.cn").replace(/\/+$/, "");
+    var API_DEFAULT = "https://stats.chechehx.cn";
+    var API_FALLBACK = "https://blog-stats.2562676434.workers.dev";
+    var API = (window.CHE_STATS_API || API_DEFAULT).replace(/\/+$/, "");
+    var API_EXPLICIT = !!window.CHE_STATS_API;
+    // Big binary uploads stall on the custom domain; use the direct workers.dev endpoint first and keep the custom domain as fallback.
+    var API_BASES = API_EXPLICIT ? [API] : (API === API_DEFAULT ? [API_FALLBACK, API] : [API]);
     var $ = function (id) { return document.getElementById(id); };
     var MAX_PKG = 150 * 1024 * 1024;
     var MAX_ICON = 4 * 1024 * 1024;
@@ -140,33 +145,66 @@
             fr.readAsArrayBuffer(file);
         });
     }
-    function postJson(path, body, headers) {
-        return fetch(API + path, {
+    function requestJson(base, path, body, headers) {
+        return fetch(base + path, {
             method: "POST",
             headers: Object.assign({ "Content-Type": "application/json" }, headers || {}),
             body: JSON.stringify(body)
         }).then(function (r) {
             return r.json().catch(function () { return { ok: false, error: "服务器返回异常（HTTP " + r.status + "）" }; }).then(function (d) {
-                if (!r.ok || !d.ok) throw new Error(d.error || ("请求失败（HTTP " + r.status + "）"));
+                if (!r.ok || !d.ok) {
+                    var err = new Error(d.error || ("请求失败（HTTP " + r.status + "）"));
+                    err.status = r.status;
+                    throw err;
+                }
                 return d;
             });
         });
     }
-    function uploadChunkWithRetry(subId, assetId, idx, blob, token) {
+    function postJson(path, body, headers) {
+        var i = 0;
+        function attempt() {
+            var base = API_BASES[i % API_BASES.length];
+            return requestJson(base, path, body, headers).catch(function (err) {
+                i++;
+                if (i < API_BASES.length && (!err.status || err.status >= 500)) return attempt();
+                throw err;
+            });
+        }
+        return attempt();
+    }
+    function uploadBlobWithRetry(path, blob, contentType, headerName, token, onProgress) {
         var attempt = 0;
         function run() {
             attempt++;
-            return fetch(API + "/api/submissions/" + subId + "/assets/" + assetId + "/chunks/" + idx, {
-                method: "POST",
-                headers: { "Content-Type": "application/octet-stream", "X-Submit-Token": token },
-                body: blob
-            }).then(function (r) {
-                return r.json().catch(function () { return { ok: false, error: "HTTP " + r.status }; }).then(function (d) {
-                    if (!r.ok || !d.ok) throw new Error(d.error || "分片上传失败");
-                    return d;
-                });
+            var base = API_BASES[(attempt - 1) % API_BASES.length];
+            return new Promise(function (resolve, reject) {
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", base + path, true);
+                xhr.setRequestHeader("Content-Type", contentType || "application/octet-stream");
+                if (headerName) xhr.setRequestHeader(headerName, token || "");
+                xhr.timeout = 180000;
+                if (onProgress && xhr.upload) {
+                    xhr.upload.onprogress = function (ev) {
+                        if (ev && ev.lengthComputable) onProgress(ev.loaded, ev.total);
+                    };
+                }
+                xhr.onload = function () {
+                    var d = {};
+                    try { d = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+                    if (xhr.status >= 200 && xhr.status < 300 && d.ok) { resolve(d); return; }
+                    var err = new Error(d.error || ("上传失败（HTTP " + xhr.status + "）"));
+                    err.status = xhr.status;
+                    reject(err);
+                };
+                xhr.onerror = function () { reject(new Error("网络异常，上传中断")); };
+                xhr.ontimeout = function () { reject(new Error("上传超时，请检查网络后重试")); };
+                xhr.onabort = function () { reject(new Error("上传已取消")); };
+                xhr.send(blob);
             }).catch(function (err) {
-                if (attempt < 3) return new Promise(function (res) { setTimeout(res, 500 * attempt); }).then(run);
+                if (attempt < 4 && (!err.status || err.status >= 500)) {
+                    return new Promise(function (res) { setTimeout(res, 500 * attempt); }).then(run);
+                }
                 throw err;
             });
         }
@@ -178,14 +216,15 @@
         var idx = 0;
         function next() {
             if (idx >= chunks) {
-                return fetch(API + "/api/submissions/" + subId + "/assets/" + asset.assetId + "/finish", {
-                    method: "POST", headers: { "X-Submit-Token": token }
-                }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || "文件校验失败"); }); });
+                return postJson("/api/submissions/" + subId + "/assets/" + asset.assetId + "/finish", {}, { "X-Submit-Token": token });
             }
             var start = idx * chunkSize, end = Math.min(file.size, start + chunkSize);
             var blob = file.slice(start, end);
             setProgress(baseTotal ? ((baseDone + start) / baseTotal) * 100 : 0, label);
-            return uploadChunkWithRetry(subId, asset.assetId, idx, blob, token).then(function () {
+            return uploadBlobWithRetry("/api/submissions/" + subId + "/assets/" + asset.assetId + "/chunks/" + idx, blob, "application/octet-stream", "X-Submit-Token", token, function (loaded, total) {
+                var frac = total > 0 ? Math.min(1, loaded / total) : 0;
+                if (baseTotal) setProgress(((baseDone + start + blob.size * frac) / baseTotal) * 100, label);
+            }).then(function () {
                 idx++;
                 return next();
             });
@@ -284,6 +323,7 @@
         var qs = new URLSearchParams(location.search);
         if (qs.get("api") && /^https?:\/\//i.test(qs.get("api"))) {
             API = qs.get("api").replace(/\/+$/, "");
+            API_BASES = [API];
         }
     } catch (e) {}
 })();
