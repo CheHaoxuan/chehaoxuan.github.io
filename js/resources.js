@@ -40,9 +40,12 @@
         return h;
     }
     function isTypingTarget(el) {
-        if (!el) return false;
-        var tag = (el.tagName || "").toLowerCase();
-        return tag === "input" || tag === "textarea" || el.isContentEditable;
+        if (!el || !el.tagName) return false;
+        var tag = el.tagName.toLowerCase();
+        if (tag !== "input" && tag !== "textarea" && !el.isContentEditable) return false;
+        if (el.disabled || el.readOnly) return false;
+        if (el.closest && el.closest("[hidden]")) return false;
+        return true;
     }
 
     /* ---------- Local library state ---------- */
@@ -235,15 +238,85 @@
     var searchQuery = "";
     var searchInput = $("bk-search-input");
     var searchClear = $("bk-search-clear");
+    var mobileSearchWrap = $("bk-mobile-search-wrap");
+    var mobileSearchInput = $("bk-mobile-search-input");
+    var mobileSearchClear = $("bk-mobile-search-clear");
+    var mobileSearchBtn = $("bk-dock-search-btn");
+    var mobileSearchClose = $("bk-mobile-search-close");
+    var moreSheet = $("bk-more-sheet");
+    var moreBackdrop = $("bk-more-backdrop");
+    var dockMoreBtn = $("bk-dock-more");
+    var moreCloseBtn = $("bk-more-close");
     var navButtons = Array.prototype.slice.call(document.querySelectorAll("[data-bk-nav]"));
     var NAV_TITLES = { home: "主页", all: "全部", want: "欲读清单", finished: "已读完", reading: "在读", pdf: "PDF 文档", recent: "最近阅读" };
+    var MORE_NAVS = { want: 1, finished: 1, pdf: 1, recent: 1 };
 
     function setNavActive(nav) {
         navButtons.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-bk-nav") === nav); });
+        if (dockMoreBtn) dockMoreBtn.classList.toggle("active", !!MORE_NAVS[nav]);
+    }
+    function setSearchFieldValue(v) {
+        var val = String(v == null ? "" : v);
+        if (searchInput && searchInput.value !== val) searchInput.value = val;
+        if (mobileSearchInput && mobileSearchInput.value !== val) mobileSearchInput.value = val;
+        if (searchClear) searchClear.hidden = !val;
+        if (mobileSearchClear) mobileSearchClear.hidden = !val;
+    }
+    function performSearch(raw) {
+        var val = String(raw == null ? "" : raw);
+        setSearchFieldValue(val);
+        var q = val.trim().toLowerCase();
+        if (q) {
+            if (!searchQuery) navBeforeSearch = currentNav;
+            searchQuery = q;
+            setNavActive("");
+        } else {
+            searchQuery = "";
+            currentNav = navBeforeSearch || "home";
+            setNavActive(currentNav);
+        }
+        renderAll();
+    }
+    function openMobileSearch() {
+        if (!mobileSearchWrap) return;
+        closeMoreSheet();
+        mobileSearchWrap.hidden = false;
+        if (mobileSearchBtn) { mobileSearchBtn.classList.add("is-active"); mobileSearchBtn.setAttribute("aria-expanded", "true"); }
+        if (mobileSearchInput && searchInput) mobileSearchInput.value = searchInput.value;
+        if (mobileSearchClear && mobileSearchInput) mobileSearchClear.hidden = !mobileSearchInput.value;
+        setTimeout(function () {
+            if (mobileSearchInput && mobileSearchWrap && !mobileSearchWrap.hidden) {
+                try { mobileSearchInput.focus({ preventScroll: true }); mobileSearchInput.select(); } catch (e) { try { mobileSearchInput.focus(); } catch (e2) {} }
+            }
+        }, 50);
+    }
+    function closeMobileSearch(clear) {
+        if (!mobileSearchWrap) return;
+        mobileSearchWrap.hidden = true;
+        if (mobileSearchBtn) { mobileSearchBtn.classList.remove("is-active"); mobileSearchBtn.setAttribute("aria-expanded", "false"); }
+        if (mobileSearchInput) { try { mobileSearchInput.blur(); } catch (e) {} }
+        if (clear) performSearch("");
+    }
+    function openMoreSheet() {
+        if (!moreSheet) return;
+        closeMobileSearch(false);
+        moreSheet.hidden = false;
+        if (moreBackdrop) moreBackdrop.hidden = false;
+        if (dockMoreBtn) { dockMoreBtn.classList.add("is-open"); dockMoreBtn.setAttribute("aria-expanded", "true"); }
+        document.body.style.overflow = "hidden";
+    }
+    function closeMoreSheet() {
+        if (!moreSheet || moreSheet.hidden) return;
+        moreSheet.hidden = true;
+        if (moreBackdrop) moreBackdrop.hidden = true;
+        if (dockMoreBtn) { dockMoreBtn.classList.remove("is-open"); dockMoreBtn.setAttribute("aria-expanded", "false"); }
+        if (!sheetOpen() && !goalModalOpen() && !readerState.open) document.body.style.overflow = "";
     }
     function navigate(nav) {
-        if (searchInput && searchInput.value) { searchInput.value = ""; if (searchClear) searchClear.hidden = true; }
+        setSearchFieldValue("");
         searchQuery = "";
+        closeMoreSheet();
+        if (mobileSearchWrap && !mobileSearchWrap.hidden) closeMobileSearch(false);
         currentNav = nav || "home";
         navBeforeSearch = currentNav;
         setNavActive(currentNav);
@@ -278,16 +351,23 @@
         if ($("bk-count-finished")) $("bk-count-finished").textContent = String(fin);
         if ($("bk-count-reading")) $("bk-count-reading").textContent = String(read);
         if ($("bk-count-pdf")) $("bk-count-pdf").textContent = String(books.length);
+        var counts = { all: books.length, want: want, finished: fin, reading: read, pdf: books.length, recent: recent };
+        Object.keys(counts).forEach(function (key) {
+            Array.prototype.forEach.call(document.querySelectorAll('[data-bk-count="' + key + '"]'), function (el) { el.textContent = String(counts[key]); });
+        });
         if ($("bk-total-pill")) $("bk-total-pill").textContent = "共 " + books.length + " 本书";
     }
 
-    function bookCardHTML(book) {
+    function bookFootHTML(book) {
         var st = getBookState(book.id);
         var pct = Math.round((st.progress || 0) * 100);
         var prog;
         if (st.finished) prog = '<span class="bk-book-done"><i class="fa-solid fa-circle-check"></i> 已读完</span>';
         else if (pct > 0) prog = '<span class="bk-book-progress"><span class="bk-book-bar"><span style="width:' + pct + '%"></span></span><span class="bk-book-progress-text">' + pct + '%</span></span>';
         else prog = '<span class="bk-book-new">新增</span>';
+        return prog + '<button class="bk-book-menu" type="button" data-bk-menu="' + esc(book.id) + '" aria-label="更多操作" title="更多操作">⋯</button>';
+    }
+    function bookCardHTML(book) {
         var metaSub = esc(book.author || "佚名") + (book.category ? ' · ' + esc(book.category) : "");
         return '<article class="bk-book" data-book-id="' + esc(book.id) + '">' +
             '<button class="bk-book-cover-btn" type="button" data-bk-open="' + esc(book.id) + '" aria-label="阅读《' + esc(book.title) + '》" title="' + esc(book.title) + '">' +
@@ -296,8 +376,7 @@
             '<button class="bk-book-title-btn" type="button" data-bk-open="' + esc(book.id) + '" title="' + esc(book.title) + '">' + esc(book.title) + '</button>' +
             '<span class="bk-book-author" title="' + metaSub + '">' + metaSub + '</span>' +
             '</div>' +
-            '<div class="bk-book-foot">' + prog +
-            '<button class="bk-book-menu" type="button" data-bk-menu="' + esc(book.id) + '" aria-label="更多操作" title="更多操作">⋯</button></div></article>';
+            '<div class="bk-book-foot">' + bookFootHTML(book) + '</div></article>';
     }
     function continueCardHTML(book) {
         var st = getBookState(book.id);
@@ -312,7 +391,7 @@
             '</span></button>';
     }
 
-    function renderHome() {
+    function renderHomeStats() {
         var today = state.daily[todayKey()] || 0;
         var goalMin = state.goal || 30;
         var goalSec = goalMin * 60;
@@ -333,13 +412,17 @@
         }
         if ($("bk-ring-time")) $("bk-ring-time").textContent = fmtClock(today);
         if ($("bk-ring-goal")) $("bk-ring-goal").textContent = "目标 " + goalMin + " 分钟";
+    }
 
+    function renderHome() {
+        renderHomeStats();
         var cont = $("bk-continue"), row = $("bk-continue-row");
         var recent = books.filter(function (b) { return getBookState(b.id).updatedAt > 0; })
             .sort(function (a, b) { return getBookState(b.id).updatedAt - getBookState(a.id).updatedAt; });
         if (cont && row) {
             if (recent.length) {
                 cont.hidden = false;
+                row.classList.remove("bk-silent-anim");
                 row.innerHTML = recent.slice(0, 8).map(continueCardHTML).join("");
                 if ($("bk-continue-note")) $("bk-continue-note").textContent = "共 " + recent.length + " 本";
             } else {
@@ -348,7 +431,10 @@
             }
         }
         var grid = $("bk-home-grid"), empty = $("bk-home-empty");
-        if (grid) grid.innerHTML = books.slice(0, 8).map(bookCardHTML).join("");
+        if (grid) {
+            grid.classList.remove("bk-silent-anim");
+            grid.innerHTML = books.slice(0, 8).map(bookCardHTML).join("");
+        }
         if (empty) {
             if (books.length) { empty.hidden = true; }
             else {
@@ -361,7 +447,7 @@
         }
     }
 
-    function renderCollection(nav, isSearch) {
+    function renderCollection(nav, isSearch, silent) {
         var titleEl = $("bk-collection-title"), subEl = $("bk-collection-sub"), grid = $("bk-collection-grid"), empty = $("bk-collection-empty"), emptyText = $("bk-collection-empty-text");
         var list, title, sub, emptyMsg;
         if (isSearch) {
@@ -382,11 +468,40 @@
         }
         if ($("bk-page-title")) $("bk-page-title").textContent = title;
         if (subEl) subEl.textContent = sub;
-        if (grid) grid.innerHTML = list.map(bookCardHTML).join("");
+        if (grid) {
+            grid.innerHTML = list.map(bookCardHTML).join("");
+            grid.classList.toggle("bk-silent-anim", Boolean(silent));
+        }
         if (empty && emptyText) {
             empty.hidden = list.length > 0;
             emptyText.textContent = emptyMsg;
         }
+    }
+    function refreshAfterReader() {
+        updateCounts();
+        var homeGrid = $("bk-home-grid");
+        if (homeGrid) homeGrid.classList.add("bk-silent-anim");
+        Array.prototype.forEach.call(document.querySelectorAll(".bk-book"), function (card) {
+            var id = card.getAttribute("data-book-id"), book = bookById[id]; if (!book) return;
+            var foot = card.querySelector(".bk-book-foot"); if (foot) foot.innerHTML = bookFootHTML(book);
+        });
+        var cont = $("bk-continue"), row = $("bk-continue-row");
+        var recent = books.filter(function (b) { return getBookState(b.id).updatedAt > 0; })
+            .sort(function (a, b) { return getBookState(b.id).updatedAt - getBookState(a.id).updatedAt; });
+        if (cont && row) {
+            if (recent.length) {
+                cont.hidden = false;
+                row.innerHTML = recent.slice(0, 8).map(continueCardHTML).join("");
+                row.classList.add("bk-silent-anim");
+                if ($("bk-continue-note")) $("bk-continue-note").textContent = "共 " + recent.length + " 本";
+            } else {
+                cont.hidden = true;
+                row.innerHTML = "";
+            }
+        }
+        renderHomeStats();
+        if (searchQuery) renderCollection(null, true, true);
+        else if (currentNav !== "home") renderCollection(currentNav, false, true);
     }
 
     function renderAll() {
@@ -420,6 +535,7 @@
     function sheetOpen() { return sheet && !sheet.hidden; }
     function openSheet(id) {
         var book = bookById[id]; if (!book || !sheet) return;
+        closeMoreSheet();
         sheetBookId = id;
         var st = getBookState(id);
         var pct = Math.round((st.progress || 0) * 100);
@@ -522,6 +638,7 @@
     var PEN_WIDTHS = [0.0022, 0.004, 0.0068], HL_WIDTHS = [0.02, 0.032, 0.046];
     var drawingState = { active: false, stroke: null, before: null, erasedAny: false };
     var zoomWheelTimer = null, zoomWheelPoint = null, stagePan = null;
+    var wheelTurnSum = 0, wheelTurnLock = false, wheelTurnResetTimer = null, touchSwipe = null;
     var readerOpenAnim = null, readerCloseAnim = null, readerCloseFade = null, readerClosing = false, readerPanelRect = null;
     var goalDraft = 30;
 
@@ -641,6 +758,8 @@
     function openGoalModal() {
         if (!goalModal) return;
         closeSheet();
+        closeMoreSheet();
+        if (mobileSearchWrap && !mobileSearchWrap.hidden) closeMobileSearch(false);
         goalDraft = clampGoal(state.goal || 30);
         syncGoalDraftUI(false);
         goalModal.hidden = false;
@@ -653,6 +772,9 @@
     }
     function closeGoalModal() {
         if (!goalModalOpen()) return;
+        if (goalModal.contains(document.activeElement)) {
+            try { document.activeElement.blur(); } catch (e) {}
+        }
         goalModal.hidden = true;
         if (!sheetOpen() && !readerState.open) document.body.style.overflow = "";
     }
@@ -671,7 +793,7 @@
         state.goal = clampGoal(val);
         saveState();
         closeGoalModal();
-        renderHome();
+        renderHomeStats();
     }
     function flipTriggerFrom(el) {
         if (!el) return null;
@@ -728,6 +850,8 @@
         if (readerCloseFade) { var cf0 = readerCloseFade; readerCloseFade = null; try { cf0.cancel(); } catch (e) {} }
         clearReaderAnimStyles();
         if (goalModalOpen()) closeGoalModal();
+        closeMoreSheet();
+        if (mobileSearchWrap && !mobileSearchWrap.hidden) closeMobileSearch(false);
         trigger = trigger || findBookTrigger(book.id);
         rs.readerTrigger = trigger || null;
         rs.readerReturnRect = flipTriggerFrom(trigger);
@@ -1094,7 +1218,7 @@
             document.body.style.overflow = "";
             readerClosing = false;
             stagePan = null;
-            renderAll();
+            refreshAfterReader();
         };
         if (reader.animate && !prefersReducedMotion()) {
             if (endRect && panelRect.width > 0 && panelRect.height > 0) {
@@ -1813,36 +1937,38 @@
         var retry = e.target.closest("[data-bk-retry]");
         if (retry) { loadBooks(); return; }
     });
-    if (searchInput) {
-        searchInput.addEventListener("input", function () {
-            var q = searchInput.value.trim().toLowerCase();
-            if (searchClear) searchClear.hidden = !searchInput.value;
-            if (q) {
-                if (!searchQuery) navBeforeSearch = currentNav;
-                searchQuery = q;
-                setNavActive("");
-            } else {
-                searchQuery = "";
-                currentNav = navBeforeSearch || "home";
-                setNavActive(currentNav);
-            }
-            renderAll();
+    [ [searchInput, searchClear], [mobileSearchInput, mobileSearchClear] ].forEach(function (pair) {
+        var inp = pair[0], clr = pair[1];
+        if (inp) {
+            inp.addEventListener("input", function () { performSearch(inp.value); });
+            inp.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    e.preventDefault(); e.stopPropagation();
+                    if (inp.value) performSearch("");
+                    else if (inp === mobileSearchInput) closeMobileSearch(false);
+                }
+            });
+        }
+        if (clr) clr.addEventListener("click", function () {
+            performSearch("");
+            if (inp) { try { inp.focus(); } catch (e) {} }
         });
-        searchInput.addEventListener("keydown", function (e) {
-            if (e.key === "Escape" && searchInput.value) {
-                e.preventDefault(); e.stopPropagation();
-                searchInput.value = ""; if (searchClear) searchClear.hidden = true;
-                searchQuery = ""; currentNav = navBeforeSearch || "home"; setNavActive(currentNav); renderAll();
-            }
-        });
-    }
-    if (searchClear) {
-        searchClear.addEventListener("click", function () {
-            if (searchInput) { searchInput.value = ""; searchInput.focus(); }
-            if (searchClear) searchClear.hidden = true;
-            searchQuery = ""; currentNav = navBeforeSearch || "home"; setNavActive(currentNav); renderAll();
+    });
+    if (mobileSearchBtn) {
+        mobileSearchBtn.addEventListener("click", function () {
+            if (mobileSearchWrap && mobileSearchWrap.hidden) openMobileSearch();
+            else closeMobileSearch(false);
         });
     }
+    if (mobileSearchClose) mobileSearchClose.addEventListener("click", function () { closeMobileSearch(true); });
+    if (dockMoreBtn) {
+        dockMoreBtn.addEventListener("click", function () {
+            if (moreSheet && moreSheet.hidden) openMoreSheet();
+            else closeMoreSheet();
+        });
+    }
+    if (moreBackdrop) moreBackdrop.addEventListener("click", closeMoreSheet);
+    if (moreCloseBtn) moreCloseBtn.addEventListener("click", closeMoreSheet);
     if ($("bk-goal-edit")) {
         $("bk-goal-edit").addEventListener("click", openGoalModal);
     }
@@ -2022,8 +2148,61 @@
             if (!delta) return;
             var stepSize = Math.min(0.25, Math.max(0.06, Math.abs(delta) / 420));
             queueWheelZoom(rs.zoom + (delta < 0 ? stepSize : -stepSize), e.clientX, e.clientY);
+            return;
+        }
+        if (noteEditor && !noteEditor.hidden) return;
+        if (e.target.closest && e.target.closest("#bk-reader-panel")) return;
+        if (touchSwipe) return;
+        var stage = readerStage;
+        if (!stage) return;
+        var canScroll = stage.scrollWidth > stage.clientWidth + 2 || stage.scrollHeight > stage.clientHeight + 2;
+        if ((rs.zoom || 1) > 1.001 || canScroll) return;
+        var ax = Math.abs(Number(e.deltaX) || 0), ay = Math.abs(Number(e.deltaY) || 0);
+        if (ax < 1 && ay < 1) return;
+        var primaryX = ax > ay * 1.25;
+        var dv = primaryX ? Number(e.deltaX) : Number(e.deltaY);
+        if (!dv || Math.abs(dv) < 0.4) return;
+        e.preventDefault();
+        if (wheelTurnLock) return;
+        wheelTurnSum += dv;
+        if (wheelTurnResetTimer) clearTimeout(wheelTurnResetTimer);
+        wheelTurnResetTimer = setTimeout(function () { wheelTurnSum = 0; wheelTurnResetTimer = null; }, 200);
+        if (Math.abs(wheelTurnSum) > 55) {
+            var dir = wheelTurnSum > 0 ? 1 : -1;
+            wheelTurnSum = 0;
+            wheelTurnLock = true;
+            setTimeout(function () { wheelTurnLock = false; }, 420);
+            stepPage(dir);
         }
     }, { passive: false });
+    if (readerStage) {
+        readerStage.addEventListener("touchstart", function (e) {
+            if (e.touches.length !== 1) { touchSwipe = null; return; }
+            var rs = readerState;
+            if (!rs.open || rs.mode !== "pdfjs" || rs.tool !== "pointer" || rs.annotating) { touchSwipe = null; return; }
+            if (e.target.closest && e.target.closest("#bk-reader-panel, .bk-pin, #bk-note-editor")) { touchSwipe = null; return; }
+            touchSwipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), moved: false };
+        }, { passive: true });
+        readerStage.addEventListener("touchmove", function (e) {
+            if (!touchSwipe || !e.touches || !e.touches.length) return;
+            var t = e.touches[0];
+            if (Math.abs(t.clientX - touchSwipe.x) > 8 || Math.abs(t.clientY - touchSwipe.y) > 8) touchSwipe.moved = true;
+        }, { passive: true });
+        readerStage.addEventListener("touchend", function (e) {
+            if (!touchSwipe) return;
+            var t = e.changedTouches && e.changedTouches[0]; var swipe = touchSwipe; touchSwipe = null;
+            if (!t || !swipe.moved) return;
+            var rs = readerState; if (!rs.open || rs.mode !== "pdfjs") return;
+            var stage = readerStage;
+            var canScroll = stage.scrollWidth > stage.clientWidth + 2 || stage.scrollHeight > stage.clientHeight + 2;
+            if ((rs.zoom || 1) > 1.001 || canScroll) return;
+            var dx = t.clientX - swipe.x, dy = t.clientY - swipe.y, dt = Date.now() - swipe.t;
+            if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25 && dt < 1000) {
+                stepPage(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+        readerStage.addEventListener("touchcancel", function () { touchSwipe = null; }, { passive: true });
+    }
     if (readerStage) {
         readerStage.addEventListener("pointerdown", function (e) {
             var rs = readerState;
@@ -2058,6 +2237,13 @@
             if (e.key === "Enter" && e.target === goalInput) { e.preventDefault(); saveGoalModal(); return; }
             return;
         }
+        if (moreSheet && !moreSheet.hidden) {
+            if (e.key === "Escape") { e.preventDefault(); closeMoreSheet(); }
+            return;
+        }
+        if (mobileSearchWrap && !mobileSearchWrap.hidden && e.key === "Escape" && e.target !== mobileSearchInput) {
+            e.preventDefault(); closeMobileSearch(false); return;
+        }
         if (readerState.open) {
             if ((e.metaKey || e.ctrlKey) && !e.altKey && readerState.mode === "pdfjs") {
                 if (e.key === "+" || e.key === "=") { e.preventDefault(); e.stopPropagation(); setZoom(readerState.zoom + ZOOM_STEP); return; }
@@ -2077,6 +2263,16 @@
                 closeReader(); return;
             }
             if (readerState.mode === "pdfjs" && !isTypingTarget(e.target)) {
+                if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "z" || e.key === "Z" || e.code === "KeyZ")) {
+                    e.preventDefault(); e.stopPropagation();
+                    if (e.shiftKey) redoDraw(); else undoDraw();
+                    return;
+                }
+                if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "y" || e.key === "Y" || e.code === "KeyY")) {
+                    e.preventDefault(); e.stopPropagation();
+                    redoDraw();
+                    return;
+                }
                 if (readerState.tool === "pointer" && (e.key === "ArrowLeft" || e.key === "PageUp")) { e.preventDefault(); stepPage(-1); }
                 else if (readerState.tool === "pointer" && (e.key === "ArrowRight" || e.key === "PageDown")) { e.preventDefault(); stepPage(1); }
                 else if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(readerState.zoom + ZOOM_STEP); }
@@ -2096,8 +2292,7 @@
         }
         if (e.key === "Escape" && document.activeElement === searchInput && searchInput && searchInput.value) {
             e.preventDefault();
-            searchInput.value = ""; if (searchClear) searchClear.hidden = true;
-            searchQuery = ""; currentNav = navBeforeSearch || "home"; setNavActive(currentNav); renderAll();
+            performSearch("");
         }
     });
     var resizeTimer = null;
