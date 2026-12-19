@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.70" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.70" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.72" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.72" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.70" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.72" />
     <script>
 (function () {
     try {
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.70" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.72" />
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD19.70" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD19.72" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -154,7 +154,7 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD19.70</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD19.72</span>
             <span class="cl-count">共 7 次更新记录</span>
         </div>
     </header>
@@ -165,7 +165,7 @@
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
-                    <span class="cl-ver">V.26UD19.63 – V.26UD19.70</span>
+                    <span class="cl-ver">V.26UD19.63 – V.26UD19.72</span>
                     <span class="cl-date">2026-12-19</span>
                     <span class="cl-badge">最新</span>
                 </div>
@@ -192,10 +192,10 @@
                     <h3>
                         <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
                         优化
-                        <span class="cl-group-num">9</span>
+                        <span class="cl-group-num">11</span>
                     </h3>
                     <ul>
-                        <li>底部输入框改为 Gemini 风格胶囊：大圆角、单行布局（左侧圆形加号上传、中间输入、右侧联网 / 模式 / 圆形蓝色发送按钮），隐藏多余提示文字与按钮文案；多行输入时自动增高。</li><li>简化主页：4 个盒装推荐改为 3 条带图标的轻量文字建议；未解锁提示收敛为一行文字；顶栏右侧口令状态与 API 设置改为纯图标圆形玻璃按钮，减少视觉干扰。</li><li>整体圆角加大：侧栏 32px、输入胶囊 36px、选择浮层与弹窗 30px、搜索框全圆角、用户气泡 22px。</li><li>液态玻璃效果全面对齐 Che&#39;s Books：修复入场动画残留 transform 导致 backdrop-filter 失效的问题，底部提问框现为 Books Dock 同款通透烟灰 / 奶白玻璃 + SVG 折射位移 + 单侧高光弧（深色零高光）+ 渐变玻璃描边，背景色彩可透过玻璃并被边缘折射；侧栏、顶栏按钮、用户气泡与内容卡片同步提透。</li><li>模型选择浮层沿用「更多」面板同款玻璃配方：烟灰 0.74（手机 0.84）/ 奶白 0.78（手机 0.86）、30px 圆角、20px 强磨砂与折射，不再透出底层文字残影；从模式按钮位置以 320ms / cubic-bezier(0.2, 0.8, 0.2, 1) 弹簧展开，180ms / cubic-bezier(0.4, 0, 0.2, 1) 缩回原点，无过冲。</li><li>动画补齐：侧栏 320ms 滑入 / 180ms 收起并带条目错峰入场；设置、口令解锁与预览弹窗 340ms 弹簧展开 / 190ms 收起；顶栏、输入框与主视觉入场动画结束后不残留 transform，保证折射滤镜持续生效；按钮按压缩放、首页推荐错峰浮现，并完整适配 prefers-reduced-motion。</li><li>修复模型选择浮层定位异常：CSS 默认即锚定在输入框上方、JS 再精确对齐模式按钮并持续跟随窗口缩放；浮层从模式按钮中心以 320ms 弹簧「指哪打哪」缩放展开、180ms 缩回，与「更多」面板完全一致。</li><li>修复顶部提示 Toast 偏移：专用居中 keyframes 保留 translateX(-50%)，不再向右歪斜。</li><li>首页 Logo 下方文案升级为打字机循环：10 条短句逐字打出、停留、删除后切换下一条，无限循环，支持 prefers-reduced-motion 降级。</li>
+                        <li>底部输入框改为 Gemini 风格胶囊：大圆角、单行布局（左侧圆形加号上传、中间输入、右侧联网 / 模式 / 圆形蓝色发送按钮），隐藏多余提示文字与按钮文案；多行输入时自动增高。</li><li>简化主页：4 个盒装推荐改为 3 条带图标的轻量文字建议；未解锁提示收敛为一行文字；顶栏右侧口令状态与 API 设置改为纯图标圆形玻璃按钮，减少视觉干扰。</li><li>整体圆角加大：侧栏 32px、输入胶囊 36px、选择浮层与弹窗 30px、搜索框全圆角、用户气泡 22px。</li><li>液态玻璃效果全面对齐 Che&#39;s Books：修复入场动画残留 transform 导致 backdrop-filter 失效的问题，底部提问框现为 Books Dock 同款通透烟灰 / 奶白玻璃 + SVG 折射位移 + 单侧高光弧（深色零高光）+ 渐变玻璃描边，背景色彩可透过玻璃并被边缘折射；侧栏、顶栏按钮、用户气泡与内容卡片同步提透。</li><li>模型选择浮层沿用「更多」面板同款玻璃配方：烟灰 0.74（手机 0.84）/ 奶白 0.78（手机 0.86）、30px 圆角、20px 强磨砂与折射，不再透出底层文字残影；从模式按钮位置以 320ms / cubic-bezier(0.2, 0.8, 0.2, 1) 弹簧展开，180ms / cubic-bezier(0.4, 0, 0.2, 1) 缩回原点，无过冲。</li><li>动画补齐：侧栏 320ms 滑入 / 180ms 收起并带条目错峰入场；设置、口令解锁与预览弹窗 340ms 弹簧展开 / 190ms 收起；顶栏、输入框与主视觉入场动画结束后不残留 transform，保证折射滤镜持续生效；按钮按压缩放、首页推荐错峰浮现，并完整适配 prefers-reduced-motion。</li><li>修复模型选择浮层定位异常：CSS 默认即锚定在输入框上方、JS 再精确对齐模式按钮并持续跟随窗口缩放；浮层从模式按钮中心以 320ms 弹簧「指哪打哪」缩放展开、180ms 缩回，与「更多」面板完全一致。</li><li>修复顶部提示 Toast 偏移：专用居中 keyframes 保留 translateX(-50%)，不再向右歪斜。</li><li>首页 Logo 下方文案升级为打字机循环：10 条短句逐字打出、停留、删除后切换下一条，无限循环，支持 prefers-reduced-motion 降级。</li><li>主页进一步精简：移除 Logo 下方三条快捷建议按钮，打字机文案字号加大（桌面 18px / 手机 17px），标题略放大，欢迎区更聚焦。</li><li>修复打字机文字清空只剩光标时的纵向跳动：文案行改为固定高度的居中 Flex 容器，光标与落字全程保持同一基线位置，不再上下抖 1 像素。</li>
                     </ul>
                 </section>
                 
@@ -492,8 +492,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.70"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.70" defer></script>
+    <script src="/js/main.js?v=V.26UD19.72"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.72" defer></script>
     
     
     
