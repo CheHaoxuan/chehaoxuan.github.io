@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.77" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD19.77" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD19.79" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD19.79" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.77" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD19.79" />
     <script>
 (function () {
     try {
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.77" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD19.79" />
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD19.77" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD19.79" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -154,7 +154,7 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD19.77</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD19.79</span>
             <span class="cl-count">共 7 次更新记录</span>
         </div>
     </header>
@@ -165,7 +165,7 @@
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
-                    <span class="cl-ver">V.26UD19.63 – V.26UD19.77</span>
+                    <span class="cl-ver">V.26UD19.63 – V.26UD19.79</span>
                     <span class="cl-date">2026-12-19</span>
                     <span class="cl-badge">最新</span>
                 </div>
@@ -192,10 +192,10 @@
                     <h3>
                         <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
                         优化
-                        <span class="cl-group-num">23</span>
+                        <span class="cl-group-num">24</span>
                     </h3>
                     <ul>
-                        <li>底部输入框改为 Gemini 风格胶囊：大圆角、单行布局（左侧圆形加号上传、中间输入、右侧联网 / 模式 / 圆形蓝色发送按钮），隐藏多余提示文字与按钮文案；多行输入时自动增高。</li><li>简化主页：4 个盒装推荐改为 3 条带图标的轻量文字建议；未解锁提示收敛为一行文字；顶栏右侧口令状态与 API 设置改为纯图标圆形玻璃按钮，减少视觉干扰。</li><li>整体圆角加大：侧栏 32px、输入胶囊 36px、选择浮层与弹窗 30px、搜索框全圆角、用户气泡 22px。</li><li>液态玻璃效果全面对齐 Che&#39;s Books：修复入场动画残留 transform 导致 backdrop-filter 失效的问题，底部提问框现为 Books Dock 同款通透烟灰 / 奶白玻璃 + SVG 折射位移 + 单侧高光弧（深色零高光）+ 渐变玻璃描边，背景色彩可透过玻璃并被边缘折射；侧栏、顶栏按钮、用户气泡与内容卡片同步提透。</li><li>模型选择浮层沿用「更多」面板同款玻璃配方：烟灰 0.74（手机 0.84）/ 奶白 0.78（手机 0.86）、30px 圆角、20px 强磨砂与折射，不再透出底层文字残影；从模式按钮位置以 320ms / cubic-bezier(0.2, 0.8, 0.2, 1) 弹簧展开，180ms / cubic-bezier(0.4, 0, 0.2, 1) 缩回原点，无过冲。</li><li>动画补齐：侧栏 320ms 滑入 / 180ms 收起并带条目错峰入场；设置、口令解锁与预览弹窗 340ms 弹簧展开 / 190ms 收起；顶栏、输入框与主视觉入场动画结束后不残留 transform，保证折射滤镜持续生效；按钮按压缩放、首页推荐错峰浮现，并完整适配 prefers-reduced-motion。</li><li>修复模型选择浮层定位异常：CSS 默认即锚定在输入框上方、JS 再精确对齐模式按钮并持续跟随窗口缩放；浮层从模式按钮中心以 320ms 弹簧「指哪打哪」缩放展开、180ms 缩回，与「更多」面板完全一致。</li><li>修复顶部提示 Toast 偏移：专用居中 keyframes 保留 translateX(-50%)，不再向右歪斜。</li><li>首页 Logo 下方文案升级为打字机循环：10 条短句逐字打出、停留、删除后切换下一条，无限循环，支持 prefers-reduced-motion 降级。</li><li>主页进一步精简：移除 Logo 下方三条快捷建议按钮，打字机文案字号加大（桌面 18px / 手机 17px），标题略放大，欢迎区更聚焦。</li><li>修复打字机文字清空只剩光标时的纵向跳动：文案行改为固定高度的居中 Flex 容器，光标与落字全程保持同一基线位置，不再上下抖 1 像素。</li><li>ChengGe AI 重做专属极简背景：冷蓝 / 青 / 紫的空间光晕 + 细轨道环 + 柔和点阵（浅色），深空极光 + 轨道环（深色），减少渐变层次，更符合 AI 气质，同时保留液态玻璃透色与边缘折射。</li><li>侧边栏改为下沉推开式：位于主内容下方不覆盖页面，点击左上角按钮从按钮位置以 320ms 弹簧展开 / 180ms 缩回，主页面整体向右推开，不再有遮罩层，移动端同步生效。</li><li>侧边栏底部去塑料感：新建对话改为液态玻璃蓝色胶囊，账号与主题切换同步改为玻璃胶囊 / 玻璃圆钮。</li><li>模型选择浮层按 30px 大圆角重新调整内边距：搜索框、Esc、底部思考等级与快捷键提示全部避开圆角安全区。</li><li>深度思考折叠面板加入展开 / 收起动画（280ms / 190ms + 箭头旋转）；网页检索结果与回答之间增加 18px 呼吸间距。</li><li>从其他页面切入 ChengGe AI 或切换会话时，欢迎内容 / 对话回答错峰淡入上浮，不再生硬闪现。</li><li>修复大窗思考 / 流式回答光效异常：移除 @property 锥形渐变旋转，改为稳定的线性扫光描边 + 柔和扫光，宽屏下不再卡顿或错位。</li><li>ChengGe AI 背景改为「珍珠柔光 + 细微胶片颗粒」极简风格：浅色近似珍珠冰蓝，仅保留大尺度蓝 / 紫 / 青柔光晕染与中心柔光，去掉圆环、点阵、光带等装饰，同时给液态玻璃提供柔和的色彩与折射过渡。</li><li>深色模式全面对齐 Che&#39;s Books：背景换回 Books 同款午夜极光 + 光斑 + 斜向光带；侧栏 / 输入框 / 顶栏圆钮 / 用户气泡改为安静烟灰玻璃（无白色高光、无浑浊模糊），侧栏「新建对话」、账号行与主题钮改为平面烟灰玻璃，去掉深蓝塑料渐变；检索卡片、代码块、思考条改为纯烟灰底，不再发灰发脏。</li><li>侧边栏动画恢复为之前的左滑入 / 收起（320ms / 180ms + 条目错峰入场），同时保留「下沉推开页面」的层级与布局。</li><li>设置与口令弹窗改为从右上角对应小图标位置放大展开（720ms，cubic-bezier(0.32, 0.72, 0, 1)），关闭时缩回该小图标（560ms），圆角、透明度与阴影过渡与应用详情动画一致。</li><li>修复侧边栏左下角按钮粘在一起：账号玻璃胶囊与主题切换圆钮之间增加 8px 间距，新建对话与底栏之间的上下留白同步加大。</li>
+                        <li>底部输入框改为 Gemini 风格胶囊：大圆角、单行布局（左侧圆形加号上传、中间输入、右侧联网 / 模式 / 圆形蓝色发送按钮），隐藏多余提示文字与按钮文案；多行输入时自动增高。</li><li>简化主页：4 个盒装推荐改为 3 条带图标的轻量文字建议；未解锁提示收敛为一行文字；顶栏右侧口令状态与 API 设置改为纯图标圆形玻璃按钮，减少视觉干扰。</li><li>整体圆角加大：侧栏 32px、输入胶囊 36px、选择浮层与弹窗 30px、搜索框全圆角、用户气泡 22px。</li><li>液态玻璃效果全面对齐 Che&#39;s Books：修复入场动画残留 transform 导致 backdrop-filter 失效的问题，底部提问框现为 Books Dock 同款通透烟灰 / 奶白玻璃 + SVG 折射位移 + 单侧高光弧（深色零高光）+ 渐变玻璃描边，背景色彩可透过玻璃并被边缘折射；侧栏、顶栏按钮、用户气泡与内容卡片同步提透。</li><li>模型选择浮层沿用「更多」面板同款玻璃配方：烟灰 0.74（手机 0.84）/ 奶白 0.78（手机 0.86）、30px 圆角、20px 强磨砂与折射，不再透出底层文字残影；从模式按钮位置以 320ms / cubic-bezier(0.2, 0.8, 0.2, 1) 弹簧展开，180ms / cubic-bezier(0.4, 0, 0.2, 1) 缩回原点，无过冲。</li><li>动画补齐：侧栏 320ms 滑入 / 180ms 收起并带条目错峰入场；设置、口令解锁与预览弹窗 340ms 弹簧展开 / 190ms 收起；顶栏、输入框与主视觉入场动画结束后不残留 transform，保证折射滤镜持续生效；按钮按压缩放、首页推荐错峰浮现，并完整适配 prefers-reduced-motion。</li><li>修复模型选择浮层定位异常：CSS 默认即锚定在输入框上方、JS 再精确对齐模式按钮并持续跟随窗口缩放；浮层从模式按钮中心以 320ms 弹簧「指哪打哪」缩放展开、180ms 缩回，与「更多」面板完全一致。</li><li>修复顶部提示 Toast 偏移：专用居中 keyframes 保留 translateX(-50%)，不再向右歪斜。</li><li>首页 Logo 下方文案升级为打字机循环：10 条短句逐字打出、停留、删除后切换下一条，无限循环，支持 prefers-reduced-motion 降级。</li><li>主页进一步精简：移除 Logo 下方三条快捷建议按钮，打字机文案字号加大（桌面 18px / 手机 17px），标题略放大，欢迎区更聚焦。</li><li>修复打字机文字清空只剩光标时的纵向跳动：文案行改为固定高度的居中 Flex 容器，光标与落字全程保持同一基线位置，不再上下抖 1 像素。</li><li>ChengGe AI 重做专属极简背景：冷蓝 / 青 / 紫的空间光晕 + 细轨道环 + 柔和点阵（浅色），深空极光 + 轨道环（深色），减少渐变层次，更符合 AI 气质，同时保留液态玻璃透色与边缘折射。</li><li>侧边栏改为下沉推开式：位于主内容下方不覆盖页面，点击左上角按钮从按钮位置以 320ms 弹簧展开 / 180ms 缩回，主页面整体向右推开，不再有遮罩层，移动端同步生效。</li><li>侧边栏底部去塑料感：新建对话改为液态玻璃蓝色胶囊，账号与主题切换同步改为玻璃胶囊 / 玻璃圆钮。</li><li>模型选择浮层按 30px 大圆角重新调整内边距：搜索框、Esc、底部思考等级与快捷键提示全部避开圆角安全区。</li><li>深度思考折叠面板加入展开 / 收起动画（280ms / 190ms + 箭头旋转）；网页检索结果与回答之间增加 18px 呼吸间距。</li><li>从其他页面切入 ChengGe AI 或切换会话时，欢迎内容 / 对话回答错峰淡入上浮，不再生硬闪现。</li><li>修复大窗思考 / 流式回答光效异常：移除 @property 锥形渐变旋转，改为稳定的线性扫光描边 + 柔和扫光，宽屏下不再卡顿或错位。</li><li>ChengGe AI 背景改为「珍珠柔光 + 细微胶片颗粒」极简风格：浅色近似珍珠冰蓝，仅保留大尺度蓝 / 紫 / 青柔光晕染与中心柔光，去掉圆环、点阵、光带等装饰，同时给液态玻璃提供柔和的色彩与折射过渡。</li><li>深色模式全面对齐 Che&#39;s Books：背景换回 Books 同款午夜极光 + 光斑 + 斜向光带；侧栏 / 输入框 / 顶栏圆钮 / 用户气泡改为安静烟灰玻璃（无白色高光、无浑浊模糊），侧栏「新建对话」、账号行与主题钮改为平面烟灰玻璃，去掉深蓝塑料渐变；检索卡片、代码块、思考条改为纯烟灰底，不再发灰发脏。</li><li>侧边栏动画恢复为之前的左滑入 / 收起（320ms / 180ms + 条目错峰入场），同时保留「下沉推开页面」的层级与布局。</li><li>设置与口令弹窗改为从右上角对应小图标位置放大展开（720ms，cubic-bezier(0.32, 0.72, 0, 1)），关闭时缩回该小图标（560ms），圆角、透明度与阴影过渡与应用详情动画一致。</li><li>修复侧边栏左下角按钮粘在一起：账号玻璃胶囊与主题切换圆钮之间增加 8px 间距，新建对话与底栏之间的上下留白同步加大。</li><li>设置与口令窗口改为停靠在右上角两个小图标下方的紧凑玻璃浮窗（430px / 400px 宽，无全屏暗幕遮罩），不再居中铺大；展开仍从对应小图标放大、关闭缩回小图标。</li>
                     </ul>
                 </section>
                 
@@ -492,8 +492,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD19.77"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD19.77" defer></script>
+    <script src="/js/main.js?v=V.26UD19.79"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD19.79" defer></script>
     
     
     
