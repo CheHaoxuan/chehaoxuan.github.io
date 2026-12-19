@@ -602,6 +602,45 @@
         var ua = navigator.userAgent || "";
         return /Chrome|Chromium|Edg\//.test(ua) && !/CriOS|FxiOS|Firefox/.test(ua);
     }
+    function lgSpecularMap(w, h, radius, bezel, res) {
+        res = res || 1;
+        var mw = Math.max(8, Math.round(w * res)), mh = Math.max(8, Math.round(h * res));
+        var c = document.createElement("canvas"); c.width = mw; c.height = mh;
+        var ctx = c.getContext("2d"); var img = ctx.createImageData(mw, mh); var d = img.data;
+        d.fill(0);
+        var r = radius, rSq = r * r, r1Sq = (r + 1) * (r + 1), rBSq = Math.max(r - bezel, 0) * Math.max(r - bezel, 0);
+        var wB = w - r * 2, hB = h - r * 2;
+        // Directional key light from top-left; only the lit side gets one soft specular arc (no double rim)
+        var lx = -0.6, ly = 0.8;
+        for (var y1 = 0; y1 < mh; y1++) {
+            for (var x1 = 0; x1 < mw; x1++) {
+                var px = (x1 + 0.5) / res, py = (y1 + 0.5) / res;
+                var x = px < r ? px - r : px >= w - r ? px - r - wB : 0;
+                var y = py < r ? py - r : py >= h - r ? py - r - hB : 0;
+                var dSq = x * x + y * y;
+                if (dSq > r1Sq || dSq < rBSq) continue;
+                var dist = Math.sqrt(dSq);
+                if (dist === 0) continue;
+                var fromSide = r - dist;
+                if (fromSide < 0 || fromSide > bezel) continue;
+                var op = dSq < rSq ? 1 : 1 - (dist - Math.sqrt(rSq)) / (Math.sqrt(r1Sq) - Math.sqrt(rSq));
+                if (op <= 0) continue;
+                var cos = x / dist, sin = -y / dist;
+                var dot = Math.max(0, cos * lx + sin * ly);
+                if (dot <= 0.001) continue;
+                var dn = fromSide / bezel;
+                // single highlight band hugging the outer edge, fading inward
+                var band = Math.exp(-Math.pow((dn - 0.14) / 0.3, 2));
+                var alpha = Math.pow(dot, 1.5) * band * op;
+                if (alpha <= 0.004) continue;
+                var idx = (y1 * mw + x1) * 4;
+                d[idx] = 255; d[idx + 1] = 255; d[idx + 2] = 255;
+                d[idx + 3] = Math.max(0, Math.min(255, Math.round(alpha * 255)));
+            }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL();
+    }
     function lgBuildFilter(filterEl, w, h, radius, opts) {
         opts = opts || {};
         var half = Math.min(w, h) / 2;
@@ -613,32 +652,45 @@
         for (var i = 0; i < profile.length; i++) maxDisp = Math.max(maxDisp, Math.abs(profile[i]));
         var res = opts.res || Math.max(0.4, Math.min(1, 520 / Math.max(w, h)));
         var mapUrl = dockDisplacementMap(w, h, radius, bezel, profile, maxDisp, res);
+        var specUrl = lgSpecularMap(w, h, radius, Math.max(bezel * 1.6, 4), res);
+        var blur = opts.blur != null ? opts.blur : 0.35;
         filterEl.setAttribute("x", "0"); filterEl.setAttribute("y", "0");
         filterEl.setAttribute("width", String(w)); filterEl.setAttribute("height", String(h));
         filterEl.setAttribute("filterUnits", "userSpaceOnUse");
         filterEl.setAttribute("color-interpolation-filters", "sRGB");
         while (filterEl.firstChild) filterEl.removeChild(filterEl.firstChild);
-        filterEl.appendChild(dockSvgEl("feGaussianBlur", { "in": "SourceGraphic", stdDeviation: String(opts.blur != null ? opts.blur : 4), result: "blurred" }));
+        var source = "SourceGraphic";
+        if (blur > 0.05) {
+            filterEl.appendChild(dockSvgEl("feGaussianBlur", { "in": "SourceGraphic", stdDeviation: String(blur), result: "soft" }));
+            source = "soft";
+        }
         filterEl.appendChild(dockSvgEl("feImage", { href: mapUrl, x: "0", y: "0", width: String(w), height: String(h), preserveAspectRatio: "none", result: "map" }));
-        filterEl.appendChild(dockSvgEl("feDisplacementMap", { "in": "blurred", in2: "map", scale: (maxDisp * (opts.scale || 0.85)).toFixed(2), xChannelSelector: "R", yChannelSelector: "G" }));
+        filterEl.appendChild(dockSvgEl("feDisplacementMap", { "in": source, in2: "map", scale: (maxDisp * (opts.scale || 1)).toFixed(2), xChannelSelector: "R", yChannelSelector: "G", result: "refracted" }));
+        filterEl.appendChild(dockSvgEl("feImage", { href: specUrl, x: "0", y: "0", width: String(w), height: String(h), preserveAspectRatio: "none", result: "spec" }));
+        var darkTheme = document.documentElement.getAttribute("data-theme") === "dark";
+        var specFactor = darkTheme ? 0.72 : 1;
+        var transfer = dockSvgEl("feComponentTransfer", { "in": "spec", result: "spec_faded" });
+        transfer.appendChild(dockSvgEl("feFuncA", { type: "linear", slope: String((opts.specOpacity != null ? opts.specOpacity : 0.24) * specFactor) }));
+        filterEl.appendChild(transfer);
+        filterEl.appendChild(dockSvgEl("feBlend", { "in": "spec_faded", in2: "refracted", mode: "screen", result: "final" }));
     }
 
     var lgDefsEl = document.querySelector(".bk-dock-filter-svg defs");
     var lgCanRefract = isChromiumEngine() && !!lgDefsEl;
     var lgSeq = 0, lgRaf = 0, lgQueue = [];
     var lgTargets = [
-        { sel: ".bk-goal-card", opts: { bezel: 30, blur: 7, scale: 1.05, res: 0.46, filter: "saturate(1.2) brightness(1.03)" } },
-        { sel: ".bk-ring-center", opts: { bezel: 16, blur: 3, scale: 1.0, filter: "saturate(1.2) brightness(1.03)" } },
-        { sel: ".bk-status", opts: { bezel: 11, blur: 4, filter: "saturate(1.16)" } },
-        { sel: ".bk-pill", opts: { bezel: 8, blur: 3, filter: "saturate(1.16)" } },
-        { sel: ".bk-cont-card", opts: { bezel: 14, blur: 5, filter: "saturate(1.18)" } },
-        { sel: ".bk-small-btn", opts: { bezel: 9, blur: 3, filter: "saturate(1.2)" } },
-        { sel: ".bk-goal-dialog", opts: { bezel: 20, blur: 9, filter: "saturate(1.16)" } },
-        { sel: ".bk-sheet", opts: { bezel: 20, blur: 9, filter: "saturate(1.16)" } },
-        { sel: ".bk-more-sheet", opts: { bezel: 22, blur: 9, filter: "saturate(1.16)" } },
-        { sel: ".bk-mobile-search-box", opts: { bezel: 14, blur: 6, filter: "saturate(1.16)" } },
-        { sel: ".bk-dock-search-btn", opts: { bezel: 11, blur: 4, radius: "h", filter: "saturate(1.18)" } },
-        { sel: ".bk-btn", opts: { bezel: 8, blur: 3, filter: "saturate(1.14)" } }
+        { sel: ".bk-goal-card", opts: { bezel: 34, blur: 0.5, scale: 1.0, res: 0.5, specOpacity: 0.24, filter: "saturate(1.12)" } },
+        { sel: ".bk-ring-center", opts: { bezel: 18, blur: 0.25, scale: 1.0, specOpacity: 0.2, filter: "saturate(1.12)" } },
+        { sel: ".bk-status", opts: { bezel: 12, blur: 0.2, specOpacity: 0.2, filter: "saturate(1.1)" } },
+        { sel: ".bk-pill", opts: { bezel: 8, blur: 0.15, specOpacity: 0.18, filter: "saturate(1.1)" } },
+        { sel: ".bk-cont-card", opts: { bezel: 16, blur: 0.3, specOpacity: 0.2, filter: "saturate(1.12)" } },
+        { sel: ".bk-small-btn", opts: { bezel: 9, blur: 0.15, specOpacity: 0.2, filter: "saturate(1.12)" } },
+        { sel: ".bk-goal-dialog", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
+        { sel: ".bk-sheet", opts: { bezel: 22, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
+        { sel: ".bk-more-sheet", opts: { bezel: 24, blur: 0.5, specOpacity: 0.22, filter: "saturate(1.1)" } },
+        { sel: ".bk-mobile-search-box", opts: { bezel: 16, blur: 0.35, specOpacity: 0.22, filter: "saturate(1.1)" } },
+        { sel: ".bk-dock-search-btn", opts: { bezel: 12, blur: 0.3, specOpacity: 0.24, radius: "h", filter: "saturate(1.12)" } },
+        { sel: ".bk-btn", opts: { bezel: 8, blur: 0.15, specOpacity: 0.18, filter: "saturate(1.1)" } }
     ];
     function lgOptsFor(el) {
         for (var i = 0; i < lgTargets.length; i++) {
@@ -706,7 +758,7 @@
         var key = w + "x" + h;
         if (filter.getAttribute("data-size") !== key) {
             var bezel = Math.max(4, Math.min(18, Math.round(h * 0.18)));
-            lgBuildFilter(filter, w, h, Math.floor(h / 2), { bezel: bezel, thickness: bezel * 1.35, ior: 1.5, blur: 3, scale: 0.85, res: Math.min(1, 480 / Math.max(w, h)) });
+            lgBuildFilter(filter, w, h, Math.floor(h / 2), { bezel: bezel, thickness: bezel * 1.35, ior: 1.5, blur: 0.5, scale: 1.0, specOpacity: 0.26, res: Math.min(1, 480 / Math.max(w, h)) });
             filter.setAttribute("data-size", key);
         }
         shell.classList.add("bk-dock-refract");
@@ -718,7 +770,7 @@
                 var pkey = m.w + "x" + m.h;
                 if (pf.getAttribute("data-size") !== pkey) {
                     var pb = Math.max(7, Math.min(15, Math.round(m.h * 0.25)));
-                    lgBuildFilter(pf, m.w, m.h, Math.floor(m.h / 2), { bezel: pb, thickness: pb * 1.7, ior: 1.75, blur: 1.4, scale: 1.35, res: 1 });
+                    lgBuildFilter(pf, m.w, m.h, Math.floor(m.h / 2), { bezel: pb, thickness: pb * 1.7, ior: 1.75, blur: 0.15, scale: 1.3, specOpacity: 0.34, res: 1 });
                     pf.setAttribute("data-size", pkey);
                 }
                 dockPill.style.setProperty("--bk-pill-filter", 'url("#bkPillFilter") saturate(1.22) brightness(1.04)');
@@ -1056,7 +1108,11 @@
     var PEN_WIDTHS = [0.0022, 0.004, 0.0068], HL_WIDTHS = [0.02, 0.032, 0.046];
     var drawingState = { active: false, stroke: null, before: null, erasedAny: false };
     var zoomWheelTimer = null, zoomWheelPoint = null, stagePan = null;
-    var wheelTurnSum = 0, wheelTurnLock = false, wheelTurnResetTimer = null, touchSwipe = null;
+    var wheelTurnSum = 0, wheelTurnLock = false, wheelTurnResetTimer = null, touchSwipe = null, touchPan = null, pinchState = null;
+    function clearReaderPinchPreview() {
+        if (!readerWrap) return;
+        readerWrap.style.transform = ""; readerWrap.style.transformOrigin = ""; readerWrap.style.willChange = "";
+    }
     var readerOpenAnim = null, readerCloseAnim = null, readerCloseFade = null, readerClosing = false, readerPanelRect = null;
     var goalDraft = 30;
 
@@ -1264,6 +1320,7 @@
         if (!book || readerState.open || readerClosing) return;
         closeSheet(true);
         var rs = readerState;
+        pinchState = null; touchSwipe = null; touchPan = null; clearReaderPinchPreview();
         if (readerOpenAnim) { var oa0 = readerOpenAnim; readerOpenAnim = null; try { oa0.cancel(); } catch (e) {} }
         if (readerCloseAnim) { var ca0 = readerCloseAnim; readerCloseAnim = null; try { ca0.cancel(); } catch (e) {} }
         if (readerCloseFade) { var cf0 = readerCloseFade; readerCloseFade = null; try { cf0.cancel(); } catch (e) {} }
@@ -1432,6 +1489,7 @@
     function finishReaderRender(token, renderedKey) {
         var rs = readerState;
         if (token !== rs.renderToken || !rs.open) return;
+        clearReaderPinchPreview();
         if (readerWrap) readerWrap.hidden = false;
         if (readerLoading) readerLoading.hidden = true;
         rs.renderedKey = renderedKey;
@@ -1612,6 +1670,7 @@
         closeNoteEditor(true);
         if (annotateTip) annotateTip.hidden = true;
         if (zoomWheelTimer) { clearTimeout(zoomWheelTimer); zoomWheelTimer = null; zoomWheelPoint = null; }
+        pinchState = null; touchSwipe = null; touchPan = null; clearReaderPinchPreview();
         var endRect = rs.readerReturnRect;
         var fadeStart = parseFloat(startOpacity) || 1;
         var finishClose = function () {
@@ -2595,23 +2654,100 @@
         }
     }, { passive: false });
     if (readerStage) {
+        var readerTouchIgnored = function (target) {
+            return !!(target && target.closest && target.closest("#bk-reader-panel, .bk-pin, #bk-note-editor, .bk-reader-error, button, a"));
+        };
         readerStage.addEventListener("touchstart", function (e) {
-            if (e.touches.length !== 1) { touchSwipe = null; return; }
             var rs = readerState;
-            if (!rs.open || rs.mode !== "pdfjs" || rs.tool !== "pointer" || rs.annotating) { touchSwipe = null; return; }
-            if (e.target.closest && e.target.closest("#bk-reader-panel, .bk-pin, #bk-note-editor")) { touchSwipe = null; return; }
-            touchSwipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), moved: false };
-        }, { passive: true });
+            if (!rs.open || rs.mode !== "pdfjs") return;
+            if (readerTouchIgnored(e.target)) return;
+            if (e.touches && e.touches.length >= 2) {
+                if (rs.tool !== "pointer" || rs.annotating) return;
+                e.preventDefault();
+                touchSwipe = null; touchPan = null;
+                var t1 = e.touches[0], t2 = e.touches[1];
+                var mx = (t1.clientX + t2.clientX) / 2, my = (t1.clientY + t2.clientY) / 2;
+                var pdx = t2.clientX - t1.clientX, pdy = t2.clientY - t1.clientY;
+                pinchState = { startDist: Math.hypot(pdx, pdy) || 1, startZoom: rs.zoom || 1, zoom: rs.zoom || 1, midX: mx, midY: my, startMidX: mx, startMidY: my, originSet: false };
+                if (readerWrap) readerWrap.style.willChange = "transform";
+                return;
+            }
+            if (rs.tool !== "pointer" || rs.annotating) { touchSwipe = null; touchPan = null; return; }
+            if (!e.touches || e.touches.length !== 1) return;
+            e.preventDefault();
+            var t = e.touches[0];
+            touchSwipe = { x: t.clientX, y: t.clientY, t: Date.now(), moved: false };
+            var canScroll = readerStage.scrollWidth > readerStage.clientWidth + 2 || readerStage.scrollHeight > readerStage.clientHeight + 2;
+            touchPan = canScroll ? { x: t.clientX, y: t.clientY, left: readerStage.scrollLeft, top: readerStage.scrollTop, moved: false } : null;
+        }, { passive: false });
         readerStage.addEventListener("touchmove", function (e) {
+            var rs = readerState;
+            if (!rs.open || rs.mode !== "pdfjs") return;
+            if (pinchState && e.touches && e.touches.length >= 2) {
+                e.preventDefault();
+                var t1 = e.touches[0], t2 = e.touches[1];
+                var pdx = t2.clientX - t1.clientX, pdy = t2.clientY - t1.clientY;
+                var dist = Math.hypot(pdx, pdy) || 1;
+                var z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, pinchState.startZoom * (dist / pinchState.startDist)));
+                pinchState.zoom = Math.round(z * 100) / 100;
+                pinchState.midX = (t1.clientX + t2.clientX) / 2;
+                pinchState.midY = (t1.clientY + t2.clientY) / 2;
+                rs.zoom = pinchState.zoom;
+                updateZoomUI();
+                if (readerWrap) {
+                    if (!pinchState.originSet) {
+                        var wrapRect = readerWrap.getBoundingClientRect();
+                        pinchState.originSet = true;
+                        readerWrap.style.transformOrigin = Math.max(0, Math.min(wrapRect.width, pinchState.startMidX - wrapRect.left)).toFixed(1) + "px " + Math.max(0, Math.min(wrapRect.height, pinchState.startMidY - wrapRect.top)).toFixed(1) + "px";
+                    }
+                    readerWrap.style.transform = "scale(" + (pinchState.zoom / pinchState.startZoom).toFixed(4) + ")";
+                }
+                return;
+            }
+            if (touchPan && e.touches && e.touches.length) {
+                var tp = e.touches[0];
+                var mdx = tp.clientX - touchPan.x, mdy = tp.clientY - touchPan.y;
+                if (!touchPan.moved && (Math.abs(mdx) > 6 || Math.abs(mdy) > 6)) touchPan.moved = true;
+                if (touchPan.moved) {
+                    e.preventDefault();
+                    readerStage.scrollLeft = touchPan.left - mdx;
+                    readerStage.scrollTop = touchPan.top - mdy;
+                    if (touchSwipe) touchSwipe.moved = true;
+                    return;
+                }
+            }
             if (!touchSwipe || !e.touches || !e.touches.length) return;
+            e.preventDefault();
             var t = e.touches[0];
             if (Math.abs(t.clientX - touchSwipe.x) > 8 || Math.abs(t.clientY - touchSwipe.y) > 8) touchSwipe.moved = true;
-        }, { passive: true });
+        }, { passive: false });
         readerStage.addEventListener("touchend", function (e) {
+            var rs = readerState;
+            if (pinchState) {
+                if (e.touches && e.touches.length >= 2) return;
+                var p = pinchState; pinchState = null;
+                clearReaderPinchPreview();
+                touchPan = null; touchSwipe = null;
+                if (!rs.open || rs.mode !== "pdfjs") return;
+                var finalZoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(p.zoom * 100) / 100));
+                if (Math.abs(finalZoom - p.startZoom) > 0.004) {
+                    rs.zoom = finalZoom;
+                    updateZoomUI();
+                    rs.zoomFocus = zoomFocusFromPoint(p.midX, p.midY);
+                    rs.renderedKey = "";
+                    renderReaderPage();
+                } else {
+                    rs.zoom = p.startZoom;
+                    updateZoomUI();
+                }
+                return;
+            }
+            if (e.touches && e.touches.length > 0) return;
+            touchPan = null;
             if (!touchSwipe) return;
             var t = e.changedTouches && e.changedTouches[0]; var swipe = touchSwipe; touchSwipe = null;
             if (!t || !swipe.moved) return;
-            var rs = readerState; if (!rs.open || rs.mode !== "pdfjs") return;
+            if (!rs.open || rs.mode !== "pdfjs") return;
             var stage = readerStage;
             var canScroll = stage.scrollWidth > stage.clientWidth + 2 || stage.scrollHeight > stage.clientHeight + 2;
             if ((rs.zoom || 1) > 1.001 || canScroll) return;
@@ -2619,8 +2755,13 @@
             if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25 && dt < 1000) {
                 stepPage(dx < 0 ? 1 : -1);
             }
+        }, { passive: false });
+        readerStage.addEventListener("touchcancel", function () {
+            pinchState = null; touchSwipe = null; touchPan = null; clearReaderPinchPreview();
         }, { passive: true });
-        readerStage.addEventListener("touchcancel", function () { touchSwipe = null; }, { passive: true });
+        ["gesturestart", "gesturechange", "gestureend"].forEach(function (evName) {
+            readerStage.addEventListener(evName, function (e) { e.preventDefault(); }, { passive: false });
+        });
     }
     if (readerStage) {
         readerStage.addEventListener("pointerdown", function (e) {
@@ -2750,5 +2891,19 @@
     }
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
         document.fonts.ready.then(function () { updateDockRefraction(); syncDockPill(false); });
+    }
+    if (window.MutationObserver) {
+        var lastObservedTheme = document.documentElement.getAttribute("data-theme");
+        new MutationObserver(function () {
+            var t = document.documentElement.getAttribute("data-theme");
+            if (t === lastObservedTheme) return;
+            lastObservedTheme = t;
+            var refr = document.querySelectorAll(".bk-lg-refract");
+            for (var ri = 0; ri < refr.length; ri++) { refr[ri].dataset.bkLgKey = ""; lgApply(refr[ri]); }
+            var df = document.getElementById("bkDockFilter"); if (df) df.removeAttribute("data-size");
+            var pf = document.getElementById("bkPillFilter"); if (pf) pf.removeAttribute("data-size");
+            if (dockNav) updateDockRefraction();
+            scanLiquidGlass();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     }
 })();

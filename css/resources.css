@@ -1369,3 +1369,276 @@ html[data-theme="dark"] .bk-dock-refract .bk-dock-pill { background: linear-grad
 @media (prefers-reduced-motion: reduce) {
     .bk-goal-copy, .bk-goal-ring-wrap { animation: none !important; }
 }
+
+/* ================= Liquid Glass v4: kube.io-style refraction + one specular arc ================= */
+/* Clean neutral dotted backdrop instead of colored orbs */
+.bk-ambient { display: none !important; }
+#books-shell.bk-shell {
+    background-color: #eef0f4;
+    background-image:
+        radial-gradient(680px 480px at 86% -12%, rgba(255, 255, 255, 0.9), transparent 64%),
+        radial-gradient(520px 420px at 6% 104%, rgba(255, 255, 255, 0.55), transparent 66%),
+        radial-gradient(rgba(20, 34, 58, 0.075) 1px, transparent 1.25px);
+    background-size: auto, auto, 20px 20px;
+    background-attachment: fixed;
+}
+html[data-theme="dark"] #books-shell.bk-shell {
+    background-color: #090b0f;
+    background-image:
+        radial-gradient(700px 480px at 78% -10%, rgba(255, 255, 255, 0.055), transparent 62%),
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.25px);
+    background-size: auto, 20px 20px;
+    background-attachment: fixed;
+}
+
+/* No CSS double rings: the SVG filter's single top-left specular arc is the only edge highlight */
+.bk-goal-card::before, .bk-mobile-dock::before, .bk-dock-search-btn::before, .bk-dock-pill::before, .bk-dock-pill::after { display: none !important; animation: none !important; }
+.bk-goal-card::after { opacity: 0.15 !important; mix-blend-mode: overlay !important; }
+html[data-theme="dark"] .bk-goal-card::after { opacity: 0.12 !important; }
+
+.bk-goal-card, .bk-lg-refract.bk-goal-card {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    background-image:
+        radial-gradient(620px 240px at 12% -16%, rgba(255, 255, 255, 0.24), transparent 70%),
+        linear-gradient(152deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.015) 64%, rgba(255, 255, 255, 0.07) 100%),
+        linear-gradient(112deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.1) 47%, rgba(255, 255, 255, 0) 58%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 26px 58px -24px rgba(15, 23, 42, 0.34) !important;
+}
+html[data-theme="dark"] .bk-goal-card, html[data-theme="dark"] .bk-lg-refract.bk-goal-card {
+    background-color: rgba(14, 18, 25, 0.2) !important;
+    background-image:
+        radial-gradient(620px 240px at 12% -16%, rgba(255, 255, 255, 0.07), transparent 70%),
+        linear-gradient(152deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 42%, rgba(255, 255, 255, 0.008) 66%, rgba(255, 255, 255, 0.035) 100%),
+        linear-gradient(112deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.06) 47%, rgba(255, 255, 255, 0) 58%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 30px 66px -26px rgba(0, 0, 0, 0.8) !important;
+}
+
+.bk-ring-center, .bk-lg-refract.bk-ring-center {
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.07) 50%, rgba(215, 228, 245, 0.05) 78%) !important;
+    border: none !important;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.22) !important;
+}
+html[data-theme="dark"] .bk-ring-center, html[data-theme="dark"] .bk-lg-refract.bk-ring-center {
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 52%, rgba(255, 255, 255, 0.01) 78%) !important;
+    box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+.bk-status, .bk-cont-card, .bk-pill, .bk-small-btn {
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-theme="dark"] .bk-status, html[data-theme="dark"] .bk-cont-card, html[data-theme="dark"] .bk-pill, html[data-theme="dark"] .bk-small-btn {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5) !important;
+}
+.bk-btn:not(.bk-btn-pri) {
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-theme="dark"] .bk-btn:not(.bk-btn-pri) { border-color: rgba(255, 255, 255, 0.09) !important; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5) !important; }
+.bk-btn-pri { box-shadow: 0 8px 18px -8px rgba(0, 113, 227, 0.5) !important; border: none !important; }
+
+.bk-goal-preset, .bk-goal-step, .bk-goal-value input, .bk-sheet-close, .bk-more-close {
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow: none !important;
+}
+html[data-theme="dark"] .bk-goal-preset, html[data-theme="dark"] .bk-goal-step, html[data-theme="dark"] .bk-goal-value input, html[data-theme="dark"] .bk-sheet-close, html[data-theme="dark"] .bk-more-close {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: none !important;
+}
+.bk-goal-preset.is-active {
+    border-color: rgba(10, 132, 255, 0.45) !important;
+    box-shadow: 0 4px 12px -6px rgba(0, 113, 227, 0.35) !important;
+}
+
+.bk-goal-dialog, .bk-sheet, .bk-more-sheet, .bk-mobile-search-box {
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 30px 72px -28px rgba(10, 18, 38, 0.45) !important;
+}
+html[data-theme="dark"] .bk-goal-dialog, html[data-theme="dark"] .bk-sheet, html[data-theme="dark"] .bk-more-sheet, html[data-theme="dark"] .bk-mobile-search-box {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 34px 80px -26px rgba(0, 0, 0, 0.78) !important;
+}
+.bk-lg-refract.bk-goal-dialog, .bk-lg-refract.bk-sheet, .bk-lg-refract.bk-more-sheet { background-color: rgba(255, 255, 255, 0.4) !important; }
+html[data-theme="dark"] .bk-lg-refract.bk-goal-dialog, html[data-theme="dark"] .bk-lg-refract.bk-sheet, html[data-theme="dark"] .bk-lg-refract.bk-more-sheet { background-color: rgba(20, 24, 32, 0.52) !important; }
+
+.bk-mobile-dock { border: 1px solid rgba(255, 255, 255, 0.26) !important; box-shadow: 0 20px 46px -18px rgba(10, 18, 38, 0.38) !important; }
+html[data-theme="dark"] .bk-mobile-dock { border-color: rgba(255, 255, 255, 0.09) !important; box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.75) !important; }
+.bk-dock-refract .bk-mobile-dock::after { background: rgba(248, 251, 255, 0.34); }
+html[data-theme="dark"] .bk-dock-refract .bk-mobile-dock::after { background: rgba(16, 19, 26, 0.5); }
+.bk-dock-search-btn { border: 1px solid rgba(255, 255, 255, 0.26) !important; box-shadow: 0 18px 42px -18px rgba(10, 18, 38, 0.36) !important; }
+html[data-theme="dark"] .bk-dock-search-btn { border-color: rgba(255, 255, 255, 0.09) !important; box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.75) !important; }
+.bk-dock-search-btn.is-active { border-color: rgba(255, 255, 255, 0.28) !important; box-shadow: 0 12px 28px -12px rgba(0, 113, 227, 0.6) !important; }
+
+.bk-dock-pill {
+    border: none !important;
+    box-shadow: 0 12px 26px -12px rgba(10, 18, 38, 0.35) !important;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.2) 100%) !important;
+}
+html[data-theme="dark"] .bk-dock-pill {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.25) 100%) !important;
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6) !important;
+}
+.bk-dock-pill.is-pressed, .bk-dock-pill.is-dragging { box-shadow: 0 18px 34px -12px rgba(10, 18, 38, 0.42) !important; }
+html[data-theme="dark"] .bk-dock-pill.is-pressed, html[data-theme="dark"] .bk-dock-pill.is-dragging { box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.68) !important; }
+.bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(15, 23, 42, 0.06) 0%, rgba(15, 23, 42, 0.15) 100%) !important; }
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.22) 100%) !important; }
+
+/* Mobile reader: pinch/scroll stays inside the PDF stage, never page zoom */
+#bk-reader { overscroll-behavior: contain; }
+#bk-reader-stage { overscroll-behavior: contain; touch-action: none; -webkit-user-select: none; user-select: none; }
+.bk-canvas-wrap, .bk-reader-canvas { touch-action: none; }
+.bk-reader-panel { touch-action: pan-y; }
+
+/* v4 tint tuning: give light-theme glass a subtle cool body so the single specular arc reads without rings */
+.bk-goal-card, .bk-lg-refract.bk-goal-card { background-color: rgba(172, 189, 214, 0.2) !important; }
+.bk-ring-center, .bk-lg-refract.bk-ring-center {
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.42), rgba(182, 198, 222, 0.14) 52%, rgba(164, 182, 210, 0.2) 80%) !important;
+}
+.bk-lg-refract.bk-status, .bk-lg-refract.bk-cont-card { background-color: rgba(184, 199, 222, 0.22) !important; }
+.bk-dock-refract .bk-mobile-dock::after { background: rgba(248, 251, 255, 0.42); }
+.bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.27) 100%) !important; }
+
+/* ================= Liquid Glass v5: refined dark mode & softer single highlight ================= */
+#books-shell.bk-shell {
+    background-image:
+        radial-gradient(680px 480px at 86% -12%, rgba(255, 255, 255, 0.86), transparent 64%),
+        radial-gradient(520px 420px at 6% 104%, rgba(255, 255, 255, 0.5), transparent 66%),
+        radial-gradient(rgba(20, 34, 58, 0.055) 1px, transparent 1.25px);
+    background-size: auto, auto, 22px 22px;
+}
+html[data-theme="dark"] #books-shell.bk-shell {
+    background-color: #0d0e12;
+    background-image:
+        radial-gradient(900px 640px at 72% -14%, rgba(148, 163, 184, 0.09), transparent 62%),
+        radial-gradient(760px 560px at 10% 108%, rgba(130, 122, 114, 0.07), transparent 64%),
+        linear-gradient(180deg, #121419 0%, #0b0c0f 56%, #090a0d 100%);
+    background-size: auto;
+    background-attachment: fixed;
+}
+
+/* thinner, cleaner progress ring */
+.bk-ring-bg { stroke: rgba(15, 23, 42, 0.09); stroke-width: 7; }
+.bk-ring-fg { stroke-width: 7; filter: drop-shadow(0 1px 4px rgba(0, 113, 227, 0.24)); }
+html[data-theme="dark"] .bk-ring-bg { stroke: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .bk-ring-fg { filter: drop-shadow(0 1px 5px rgba(10, 132, 255, 0.3)); }
+
+/* dark glass: smoky translucent layers with soft depth, no neon rim */
+html[data-theme="dark"] .bk-goal-card, html[data-theme="dark"] .bk-lg-refract.bk-goal-card {
+    background-color: rgba(25, 28, 36, 0.52) !important;
+    background-image:
+        radial-gradient(620px 240px at 12% -16%, rgba(255, 255, 255, 0.05), transparent 70%),
+        linear-gradient(152deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.016) 42%, rgba(255, 255, 255, 0.008) 66%, rgba(255, 255, 255, 0.03) 100%),
+        linear-gradient(112deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.045) 47%, rgba(255, 255, 255, 0) 58%) !important;
+    border-color: rgba(255, 255, 255, 0.085) !important;
+    box-shadow: 0 26px 60px -24px rgba(0, 0, 0, 0.72) !important;
+}
+html[data-theme="dark"] .bk-ring-center, html[data-theme="dark"] .bk-lg-refract.bk-ring-center {
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 52%, rgba(255, 255, 255, 0.008) 78%) !important;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme="dark"] .bk-lg-refract.bk-status, html[data-theme="dark"] .bk-lg-refract.bk-cont-card {
+    background-color: rgba(28, 31, 39, 0.46) !important;
+    border-color: rgba(255, 255, 255, 0.075) !important;
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme="dark"] .bk-pill, html[data-theme="dark"] .bk-small-btn, html[data-theme="dark"] .bk-btn:not(.bk-btn-pri) {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.085) !important;
+    box-shadow: 0 8px 22px -14px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme="dark"] .bk-lg-refract.bk-goal-dialog, html[data-theme="dark"] .bk-lg-refract.bk-sheet, html[data-theme="dark"] .bk-lg-refract.bk-more-sheet {
+    background-color: rgba(22, 25, 33, 0.62) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme="dark"] .bk-mobile-search-box { background-color: rgba(22, 25, 33, 0.66) !important; }
+html[data-theme="dark"] .bk-mobile-dock { border-color: rgba(255, 255, 255, 0.075) !important; box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.72) !important; }
+html[data-theme="dark"] .bk-dock-refract .bk-mobile-dock::after { background: rgba(20, 23, 30, 0.55); }
+html[data-theme="dark"] .bk-dock-search-btn { border-color: rgba(255, 255, 255, 0.075) !important; box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.7) !important; }
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.2) 100%) !important; }
+html[data-theme="dark"] .bk-dock-pill { box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55) !important; }
+html[data-theme="dark"] .bk-dock-pill.is-pressed, html[data-theme="dark"] .bk-dock-pill.is-dragging { box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.62) !important; }
+
+/* ================= Liquid Glass v5.1: dark mode matches the iOS 26 smoky-glass dock reference ================= */
+html[data-theme="dark"] #books-shell.bk-shell {
+    background-color: #0b0c0f;
+    background-image:
+        radial-gradient(900px 620px at 76% -16%, rgba(148, 163, 184, 0.1), transparent 62%),
+        linear-gradient(180deg, #121419 0%, #0c0d11 58%, #090a0d 100%);
+    background-size: auto;
+}
+html[data-theme="dark"] .bk-dock-refract .bk-mobile-dock::after { background: rgba(62, 66, 76, 0.52); }
+html[data-theme="dark"] .bk-mobile-dock { border-color: rgba(255, 255, 255, 0.11) !important; box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.7) !important; }
+html[data-theme="dark"] .bk-dock-search-btn, html[data-theme="dark"] .bk-dock-search-btn.bk-lg-refract { background-color: rgba(62, 66, 76, 0.52) !important; border-color: rgba(255, 255, 255, 0.11) !important; }
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.11) 100%) !important; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55) !important; }
+html[data-theme="dark"] .bk-dock-pill.is-pressed, html[data-theme="dark"] .bk-dock-pill.is-dragging { box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.62) !important; }
+html[data-theme="dark"] .bk-dock-item.active .bk-dock-ico, html[data-theme="dark"] .bk-dock-item.is-pill-over .bk-dock-ico { color: #ffffff; }
+html[data-theme="dark"] .bk-goal-card, html[data-theme="dark"] .bk-lg-refract.bk-goal-card {
+    background-color: rgba(54, 58, 68, 0.42) !important;
+    background-image:
+        radial-gradient(620px 240px at 12% -16%, rgba(255, 255, 255, 0.065), transparent 70%),
+        linear-gradient(152deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.022) 42%, rgba(255, 255, 255, 0.012) 66%, rgba(255, 255, 255, 0.04) 100%),
+        linear-gradient(112deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.05) 47%, rgba(255, 255, 255, 0) 58%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="dark"] .bk-ring-center, html[data-theme="dark"] .bk-lg-refract.bk-ring-center {
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035) 52%, rgba(255, 255, 255, 0.012) 78%) !important;
+}
+html[data-theme="dark"] .bk-ring-bg { stroke: rgba(255, 255, 255, 0.17); }
+html[data-theme="dark"] .bk-lg-refract.bk-status, html[data-theme="dark"] .bk-lg-refract.bk-cont-card {
+    background-color: rgba(52, 56, 66, 0.44) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+html[data-theme="dark"] .bk-pill, html[data-theme="dark"] .bk-small-btn, html[data-theme="dark"] .bk-btn:not(.bk-btn-pri) {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="dark"] .bk-lg-refract.bk-goal-dialog, html[data-theme="dark"] .bk-lg-refract.bk-sheet, html[data-theme="dark"] .bk-lg-refract.bk-more-sheet {
+    background-color: rgba(52, 56, 66, 0.6) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="dark"] .bk-mobile-search-box { background-color: rgba(52, 56, 66, 0.64) !important; }
+
+/* ================= Liquid Glass v5.2: dark mode is truly translucent refractive glass over a subtle grid backdrop ================= */
+html[data-theme="dark"] #books-shell.bk-shell {
+    background-color: #08090c;
+    background-image:
+        radial-gradient(1100px 720px at 78% -14%, rgba(126, 148, 184, 0.22), transparent 62%),
+        radial-gradient(900px 640px at 8% 108%, rgba(138, 126, 114, 0.13), transparent 64%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, 46px 46px, 46px 46px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+    background-attachment: fixed;
+}
+/* keep dark panels clear: let grid & glows show through and refract */
+html[data-theme="dark"] .bk-goal-card, html[data-theme="dark"] .bk-lg-refract.bk-goal-card {
+    background-color: rgba(22, 26, 35, 0.24) !important;
+    background-image:
+        radial-gradient(620px 240px at 12% -16%, rgba(255, 255, 255, 0.06), transparent 70%),
+        linear-gradient(152deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.01) 66%, rgba(255, 255, 255, 0.04) 100%),
+        linear-gradient(112deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.045) 47%, rgba(255, 255, 255, 0) 58%) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-theme="dark"] .bk-ring-center, html[data-theme="dark"] .bk-lg-refract.bk-ring-center {
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 52%, rgba(255, 255, 255, 0.008) 78%) !important;
+}
+html[data-theme="dark"] .bk-lg-refract.bk-status, html[data-theme="dark"] .bk-lg-refract.bk-cont-card {
+    background-color: rgba(22, 26, 35, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+}
+html[data-theme="dark"] .bk-pill, html[data-theme="dark"] .bk-small-btn, html[data-theme="dark"] .bk-btn:not(.bk-btn-pri) {
+    background-color: rgba(255, 255, 255, 0.065) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-theme="dark"] .bk-lg-refract.bk-goal-dialog, html[data-theme="dark"] .bk-lg-refract.bk-sheet, html[data-theme="dark"] .bk-lg-refract.bk-more-sheet {
+    background-color: rgba(20, 24, 32, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-theme="dark"] .bk-mobile-search-box { background-color: rgba(20, 24, 32, 0.52) !important; }
+html[data-theme="dark"] .bk-dock-refract .bk-mobile-dock::after { background: rgba(42, 46, 56, 0.42); }
+html[data-theme="dark"] .bk-dock-refract .bk-dock-pill { background: linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.09) 100%) !important; }
+html[data-theme="dark"] .bk-dock-search-btn, html[data-theme="dark"] .bk-dock-search-btn.bk-lg-refract { background-color: rgba(42, 46, 56, 0.42) !important; }
+html[data-theme="dark"] .bk-mobile-dock { border-color: rgba(255, 255, 255, 0.13) !important; }
