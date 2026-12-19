@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.4" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.4" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.6" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.6" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.6" />
     <script>
 (function () {
     try {
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.4" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.6" />
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.4" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.6" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -154,14 +154,44 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.4</span>
-            <span class="cl-count">共 10 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.6</span>
+            <span class="cl-count">共 11 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.5</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>ChengGe AI 流式光效重做与工具调用显示修复</h2>
+                <p class="cl-summary">重做「正在深度思考」流光与流式气泡光效，修复纯中文检索词被当成一个词搜不到、模型把工具调用原始标记吐到回答里、以及询问日期时误报旧日期的问题。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">思考流光</span><span class="cl-tag">联网检索</span><span class="cl-tag">Bug 修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">5</span>
+                    </h3>
+                    <ul>
+                        <li>重做「正在深度思考 / 正在思考」的流光文字：原来蓝色带比文字还宽，表现为灰→整行变蓝→灰的闪烁；改为窄的蓝紫粉高光带从左向右平滑扫过，并移除在 Chrome 下易异常的 will-change。</li><li>重做流式回答的彩色光效：移除包住整条回复的通栏渐变边框，改为气泡底部的蓝紫粉流光带加柔和扫光，思考阶段不再出现巨大的空边框，生成结束后自动停止。</li><li>修复纯中文连写检索词被当成一个词、导致 SearX 零结果的问题：新增常用词分词（版本 / 最新 / 攻略 / 卡池 等），「原神至冬最新版本」现在会拆成「原神至冬 最新 版本」再搜索。</li><li>修复模型把 &lt;tool_call&gt; 工具调用原始标记直接显示在回答里的问题：渲染与复制时自动剥离工具调用片段，整条都是工具调用时改为给出提示文案。</li><li>修复询问日期时模型误报系统日期的问题：在系统提示词中注入当前日期，并提示直接据此回答、不要调用工具。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -202,7 +232,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -243,7 +273,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal is-latest" data-delay="120">
+        <article class="cl-entry ap-reveal is-latest" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -626,8 +656,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.4"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.4" defer></script>
+    <script src="/js/main.js?v=V.26UD20.6"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.6" defer></script>
     
     
     
