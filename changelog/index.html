@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.20" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.20" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.21" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.21" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.20" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.21" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.20" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.21" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.20" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.21" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.20" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.20" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.21" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.21" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -198,14 +198,66 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.20</span>
-            <span class="cl-count">共 61 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.21</span>
+            <span class="cl-count">共 62 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.21</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>统计后台底栏补全动画：可拖动弹簧镜片、搜索胶囊展开与分区入场动效</h2>
+                <p class="cl-summary">stats 后台底栏补齐 App Store 同款物理交互：按住镜片上浮放大，拖动时拉伸跟随并高亮最近分区，松手弹到目标分区并切换页面；底栏搜索圆钮展开 / 收起改为宽度与透明度连续动画；分区切换、卡片与列表全部补上错峰入场动画。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">统计后台</span><span class="cl-tag">底栏</span><span class="cl-tag">动画</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        底栏交互动画
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>底栏选中镜片接入 App Store 同款物理弹簧：按下上浮并放大，拖动时实时拉伸跟随指针，松手带阻尼弹回；拖动经过其他分区时自动高亮并放大目标项。</li><li>松开镜片落在其他分区时自动切换页面；点击任意底栏项也会让镜片带过冲弹性滑到新位置，点击当前分区会触发一次回弹反馈。</li><li>底栏右侧搜索圆钮展开改为宽度 54px→280px 与透明度连续过渡动画，收起反向收缩；展开时锁定底栏位置不跳动，自动聚焦输入框并支持点击空白处与 Esc 收起。</li><li>移动端搜索改为从右下角缩放淡入的玻璃胶囊，底栏同步下沉淡出；关闭时反向动画恢复。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        全局动效补全
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>分区切换加入错峰入场：顶部栏浮入、底栏整体弹入，各分区卡片、指标卡、列表行、IP 分组与投稿卡片依次上浮淡入。</li><li>卡片与按钮加入悬停轻抬、按压回弹与边框高亮过渡；IP 展开、弹窗与 Toast 统一使用 iOS 风格缓动曲线。</li><li>所有动画遵循 prefers-reduced-motion，减弱动效模式下自动关闭弹簧与过渡。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        Worker
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>stats Worker 重新部署，底栏交互与动画逻辑随 ui.js 同步上线。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -246,7 +298,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -298,7 +350,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -2684,8 +2736,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.20"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.20" defer></script>
+    <script src="/js/main.js?v=V.26UD21.21"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.21" defer></script>
     
     
     
