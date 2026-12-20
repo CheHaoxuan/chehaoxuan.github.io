@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.58" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.58" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.59" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.59" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.58" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.59" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.58" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.59" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.58" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.59" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -174,14 +174,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.58</span>
-            <span class="cl-count">共 38 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.59</span>
+            <span class="cl-count">共 39 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.59</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>ChengGe AI 接入限免 GPT-6 Astra，修复「探索」下拉层级</h2>
+                <p class="cl-summary">ChengGe AI 新增 Jarvis 公益站 GPT-6 Astra 限时免费模型（服务端 Worker 代理隐藏 Key，免口令即可使用，2026-12-31 23:59:59 到期后提示已过期）；同时把站点顶部「探索」下拉与遮罩提到 App Store 详情层之上，修复菜单被详情页盖住的问题。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">GPT-6 Astra</span><span class="cl-tag">限时免费</span><span class="cl-tag">Bug 修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        新增
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>ChengGe AI 模型列表新增「GPT-6 Astra」（Jarvis 公益站 · 限时免费至 12 月 31 日），加入推荐模型并支持思考程度与多轮上下文；免站内口令，未解锁也可直接对话。</li><li>模型请求经由 Cloudflare Worker /api/jarvis/chat 代理，Jarvis Key 仅保存在 Worker 加密 Secret 中；服务端把 Responses 流式事件转换为站内 SSE 格式，并兼容联网检索与自动续写。</li><li>公益通道暂不支持图片识别：附带图片发送时会提示切换支持识图的模型，或移除图片后重试。</li><li>2026-12-31 23:59:59（北京时间）到期后，模型列表标记「已过期」，前端与服务端同时拦截并提示切换其他模型。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>「探索」下拉面板与遮罩的 z-index 从 999 / 998 提升到 1450 / 1440，修复在 App Store 普通 App 与 Insider 详情页中打开「探索」时菜单被详情层盖住、只看到箭头翻转看不到菜单的问题。</li><li>新层级仍高于液态玻璃底栏（990）与各类页面内详情层（1200–1400），但低于强制过期弹窗（1500）、全屏预览（2000）与全站设置（3001）。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -211,7 +252,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -241,7 +282,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -1607,8 +1648,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.58"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.58" defer></script>
+    <script src="/js/main.js?v=V.26UD20.59"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.59" defer></script>
     
     
     
