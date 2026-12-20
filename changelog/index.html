@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.30" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.30" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.31" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.31" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.30" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.31" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.30" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.31" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.30" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.31" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.30" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.30" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.31" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.31" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -175,6 +175,7 @@
 <div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
 <div id="ap-settings-backdrop" class="ap-settings-backdrop" hidden></div>
 <div id="ap-settings-panel" class="ap-settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ap-settings-title">
+    <div class="ap-settings-inner">
     <div class="ap-settings-head">
         <h2 id="ap-settings-title">设置</h2>
         <button id="ap-settings-close" class="ap-settings-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
@@ -209,17 +210,19 @@
         <div class="ap-settings-row ap-bgm-head">
             <div class="ap-settings-copy">
                 <span class="ap-settings-label">背景音乐</span>
-                <span class="ap-settings-sub">按地区分类，选择地区即播放；多曲目地区自动续播</span>
+                <span class="ap-settings-sub">按地区分类，选择地区立即循环播放；也可点选单曲</span>
             </div>
         </div>
         <div id="ap-bgm-regions" class="ap-bgm-regions" role="tablist" aria-label="背景音乐地区"></div>
         <div id="ap-bgm-tracks" class="ap-bgm-tracks" role="list" aria-label="曲目列表"></div>
-        <div class="ap-bgm-foot">点击当前曲目可暂停或继续，主页右下角音乐按钮同步控制。</div>
+        <div class="ap-bgm-foot">点击曲目可切换或暂停，当前地区会自动循环播放；主页右下角音乐按钮同步控制。</div>
+    </div>
     </div>
 </div>
 <svg class="ap-cc-filter-svg" width="0" height="0" aria-hidden="true" focusable="false" color-interpolation-filters="sRGB">
     <defs>
         <filter id="apVolSliderFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
+        <filter id="apSettingsFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
     </defs>
 </svg>
 
@@ -231,14 +234,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.30</span>
-            <span class="cl-count">共 67 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.31</span>
+            <span class="cl-count">共 68 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.31</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>设置窗口整体改为液态玻璃折射；灵与沙的密谕移入纳塔并换上七元素高清图标</h2>
+                <p class="cl-summary">整个设置窗口改为扁平液态玻璃，背景层带 SVG 位移折射与高光，开关一关立即切回普通高斯模糊磨砂；《灵与沙的密谕》移入新增的纳塔地区（挪德卡莱剩 4 首，全部地区自动循环播放）；BGM 地区图标全部换成七元素高清矢量符号（岩、水、冰、火）。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">站点</span><span class="cl-tag">设置</span><span class="cl-tag">液态玻璃</span><span class="cl-tag">BGM</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        设置窗口液态玻璃
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>整个设置窗口改为 30px 圆角扁平液态玻璃：透明背景 + 独立玻璃层，接入 App Store 同款 SVG 位移折射与高光贴图，窗口尺寸变化与深浅色切换时自动重建。</li><li>液态玻璃折射开关与窗口外观直接联动：开启时窗口通透并带边缘折射；关闭后立即切回 86% 不透明磨砂 + 普通高斯模糊，一眼就能看出开关变化。</li><li>设置窗口内部分组卡改为半透明玻璃底，内容区独立滚动；滚动条改为透明轨道与细滚动滑块，暗色下不再出现白色滚动条。</li><li>液态玻璃折射开关关闭时，音量滑块透镜也同步退回普通模糊；重新开启后恢复折射。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        BGM 地区与元素图标
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>《灵与沙的密谕》从挪德卡莱移入新增的「纳塔」地区（1 首），挪德卡莱剩 4 首；新基捷城、挪德卡莱、至冬、纳塔共 8 首，全部地区播放结束后自动循环。</li><li>BGM 地区图标全部换成七元素高清矢量符号：新基捷城为岩元素、挪德卡莱为水元素、至冬为冰元素、纳塔为火元素；风、雷、草图标素材也一并内置备用。</li><li>七元素图标使用 SVG 矢量遮罩按元素配色渲染，深浅色模式分别使用对应亮度，四种地区按钮自适应四列排布。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -268,7 +312,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -309,7 +353,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -2941,8 +2985,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.30"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.30" defer></script>
+    <script src="/js/main.js?v=V.26UD21.31"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.31" defer></script>
     
     
     
