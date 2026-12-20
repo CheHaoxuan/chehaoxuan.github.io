@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.28" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.28" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.30" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.30" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.28" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.30" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.28" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.30" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.28" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.30" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.28" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.28" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.30" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.30" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -198,7 +198,11 @@
         </div>
         <div class="ap-cc-volume">
             <button id="ap-volume-mute" class="ap-cc-ico-btn" type="button" title="静音" aria-label="静音" aria-pressed="false"><i id="ap-volume-ico" class="fa-solid fa-volume-high"></i></button>
-            <input id="ap-volume-slider" class="ap-cc-slider" type="range" min="0" max="100" step="1" value="85" aria-label="网页音量" />
+            <div id="ap-volume-glass" class="ap-cc-glass">
+                <span id="ap-volume-fill" class="ap-cc-fill" aria-hidden="true"></span>
+                <span class="ap-cc-lens" aria-hidden="true"></span>
+                <input id="ap-volume-slider" class="ap-cc-slider" type="range" min="0" max="100" step="1" value="85" aria-label="网页音量" />
+            </div>
         </div>
     </div>
     <div id="ap-bgm-settings" class="ap-settings-group ap-bgm-group">
@@ -213,6 +217,11 @@
         <div class="ap-bgm-foot">点击当前曲目可暂停或继续，主页右下角音乐按钮同步控制。</div>
     </div>
 </div>
+<svg class="ap-cc-filter-svg" width="0" height="0" aria-hidden="true" focusable="false" color-interpolation-filters="sRGB">
+    <defs>
+        <filter id="apVolSliderFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
+    </defs>
+</svg>
 
     <main id="ap-main">
         
@@ -222,14 +231,44 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.28</span>
-            <span class="cl-count">共 66 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.30</span>
+            <span class="cl-count">共 67 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.30</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>设置面板音量滑块改为扁平液态玻璃胶囊并加入 SVG 位移折射</h2>
+                <p class="cl-summary">音量滑块从控制中心白填充样式改为 24px 扁平液态玻璃胶囊：玻璃透镜层带 Chromium SVG 位移折射与高光，音量卡片加入柔和玻璃渐变底让折射可见，深色与浅色模式自动重建滤镜，非 Chromium 浏览器回退高斯模糊。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">站点</span><span class="cl-tag">设置</span><span class="cl-tag">液态玻璃</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        音量滑块
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>网页音量滑轨改为 24px 扁平液态玻璃胶囊，内含半透明凝胶填充层、玻璃透镜层与 18px 圆形旋钮，外观与底栏/书库「更多」液态玻璃一致。</li><li>玻璃透镜层接入 App Store 同款 SVG 位移折射引擎（feImage 位移贴图 + feDisplacementMap + 高光贴图），窗口尺寸变化与深浅色切换时自动重建。</li><li>音量卡片加入蓝、橙、青三色柔和玻璃渐变底，为滑块提供可折射的内容；填充层与透镜透明度调低，折射与色彩更明显。</li><li>静音按钮同步改为小型液态玻璃圆钮；拖动滑块时填充宽度与音频音量实时跟随。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -270,7 +309,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -300,7 +339,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -2902,8 +2941,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.28"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.28" defer></script>
+    <script src="/js/main.js?v=V.26UD21.30"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.30" defer></script>
     
     
     
