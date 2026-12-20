@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.45" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.45" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.47" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.47" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.45" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.47" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.45" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.47" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.45" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.47" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -174,14 +174,74 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.45</span>
-            <span class="cl-count">共 25 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.47</span>
+            <span class="cl-count">共 27 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.47</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>修复打开 / 收起平台与分类面板时应用卡片闪影</h2>
+                <p class="cl-summary">平台 / 分类玻璃面板打开与收起动画期间，暂时关闭应用卡片上的 SVG 位移折射并退回普通高斯模糊，动画结束后恢复，消除卡片重绘闪烁与残影。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Che&#39;s App Store</span><span class="cl-tag">Liquid Glass</span><span class="cl-tag">Bug 修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>打开或关闭「平台 / 分类」底栏面板时，应用列表卡片暂退普通模糊（blur + saturate），不再因 Chromium 重算 SVG 折射而闪烁或出现卡片残影。</li><li>面板完全收起后自动恢复卡片的液态玻璃折射效果。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal is-latest" data-delay="60">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.46</span>
+                    <span class="cl-date">2026-12-20</span>
+                    <span class="cl-badge">最新</span>
+                </div>
+                <h2>Insider 详情液态玻璃弹性动画与模糊提速</h2>
+                <p class="cl-summary">参考 archisvaze/liquid-glass 的玻璃质感重做 Insider 详情展开 / 收起动画：弹性过冲、圆角液态形变、斜向高光扫过、内缘光晕与玻璃涟漪；缩短背景高斯模糊时长与强度。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Che&#39;s App Store</span><span class="cl-tag">Insider</span><span class="cl-tag">Liquid Glass</span><span class="cl-tag">动画</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        优化
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>详情展开动画改为 680ms 液体弹簧：从所点应用行出发，轻微过冲 1.028× 再回落，同步圆角 14px→46px→18px→0 的液态形变。</li><li>展开时叠加斜向高光扫过、玻璃内缘光晕与从应用行扩散的玻璃涟漪；收起改为 440ms 先收成胶囊再缩回原应用行，带反向高光。</li><li>背景高斯模糊从 0.88s / 10px 缩短为 0.3s / 7px，并在关闭瞬间立即解除模糊；详情面板自身模糊由 40px 降至 28px。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -211,7 +271,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -241,7 +301,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -1206,8 +1266,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.45"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.45" defer></script>
+    <script src="/js/main.js?v=V.26UD20.47"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.47" defer></script>
     
     
     
