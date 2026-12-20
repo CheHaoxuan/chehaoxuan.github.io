@@ -110,11 +110,11 @@ html[data-theme="dark"] .nkl-btn-primary:hover { box-shadow: 0 20px 42px -16px r
 }
 html[data-theme="dark"] .nkl-shot-glow { opacity: 0.55; }
 .nkl-window {
-    background: #fff; border: 1px solid var(--nkl-line); border-radius: 18px; overflow: hidden; position: relative; z-index: 1;
+    background: transparent; border: 1px solid var(--nkl-line); border-radius: 18px; overflow: hidden; position: relative; z-index: 1;
     box-shadow: 0 40px 90px -34px rgba(8, 16, 36, 0.55), 0 14px 34px -18px rgba(8, 16, 36, 0.25);
     transform-style: preserve-3d;
 }
-html[data-theme="dark"] .nkl-window { box-shadow: 0 44px 100px -34px rgba(0, 0, 0, 0.9), 0 12px 30px -16px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] .nkl-window { background: transparent; border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 44px 100px -34px rgba(0, 0, 0, 0.9), 0 12px 30px -16px rgba(0, 0, 0, 0.6); }
 .nkl-window::after {
     background: radial-gradient(440px circle at var(--nkl-gx, 50%) var(--nkl-gy, 50%), rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 62%);
     border-radius: inherit; content: ""; inset: 0; mix-blend-mode: soft-light; opacity: 0; pointer-events: none; position: absolute;
