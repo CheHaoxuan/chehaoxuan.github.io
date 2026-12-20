@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.9" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.9" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.10" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.10" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.9" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.10" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.9" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.10" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.9" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.10" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.9" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.9" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.10" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.10" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -198,14 +198,77 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.9</span>
-            <span class="cl-count">共 51 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.10</span>
+            <span class="cl-count">共 52 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.10</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 236：禁用 Cmd+R 等刷新快捷键与构建版本自动递增</h2>
+                <p class="cl-summary">App 禁用 Cmd+R、Ctrl+R、F5、Cmd+U、Cmd+Option+I/J/C 与浏览器缩放等快捷键，并通过原生注入模块从菜单移除「重新加载界面」；构建脚本改为自动递增 Build 号并同步官网下载卡片、频道清单、校验值与模板；新一轮 Canary 更新至 Build 236。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        C.AI Novokitezhgrad
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>禁用 Cmd+R / Cmd+Shift+R / Ctrl+R / F5 / F12、Cmd+U、Cmd+Option+I/J/C、Ctrl+Shift+I/J/C 与 Cmd+0/± 等浏览器刷新、查看源代码、开发者工具与缩放快捷键。</li><li>通过原生注入模块（仅负责菜单守卫）从 macOS 菜单中移除「重新加载界面」，不影响官方原生红绿灯、窗口拖拽与原有快捷键。</li><li>构建脚本 build.sh 改为自动递增 build-number.txt，并同步 App 内版本号、关于页、software.yml、频道清单、模板默认值与安装包 SHA-256 / 大小 / 日期。</li><li>安装包更新至 Canary Build 236，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        官网
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>下载卡片、主页 Agent 横幅、独立更新日志与频道清单同步显示 Build 236；Build 236 宣传图去掉固定 Build 标签，后续自动构建不再过期。</li><li>保留悬浮左方右圆侧边栏、原生红绿灯、去「下载」标题、深色白边修复、晶石如林生长之地视频横幅与每 5 分钟 BGM。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        ChengGe AI
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>修复长代码文件卡片文件名识别：扩大上下文范围并优先采用最近的保存 / 命名提示，保存为 pelican.html 等文件名可正确显示并下载。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>Service Worker 以 updateViaCache none 注册并主动检查更新，页面导航改用 no-store，更新后不再长时间停留在旧顶栏与旧缓存。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -268,7 +331,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -331,7 +394,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -2175,8 +2238,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.9"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.9" defer></script>
+    <script src="/js/main.js?v=V.26UD21.10"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.10" defer></script>
     
     
     
