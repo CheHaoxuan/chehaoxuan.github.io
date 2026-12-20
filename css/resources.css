@@ -1021,7 +1021,7 @@ html[data-theme="dark"] .bk-btn-pri:hover { background: #2492ff; }
 #books-shell .bk-main { padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
 .bk-mobile-dock-wrap {
     align-items: center; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 12px;
-    justify-content: center; left: 0; padding: 0 16px; pointer-events: none; position: fixed; right: 0; z-index: 1200;
+    justify-content: center; left: 0; padding: 0 16px; pointer-events: none; position: fixed; right: 0; z-index: 990;
     transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
 }
 #books-shell.bk-reader-open .bk-mobile-dock-wrap {
@@ -1188,19 +1188,30 @@ html[data-theme="dark"] .bk-more-sheet {
 
 @media (max-width: 900px) {
     #books-shell .bk-main { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
-    .bk-mobile-dock-wrap { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 0 11px; }
+    .bk-mobile-dock-wrap { bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--bk-kb-lift, 0px)); gap: 8px; padding: 0 11px; }
     .bk-mobile-dock { gap: 2px; padding: 5px; }
-    .bk-dock-item { font-size: 10.5px; gap: 2px; height: 44px; min-width: 68px; padding: 8.3px 8px 5.2px; }
+    .bk-dock-pill { transition: opacity 0.18s ease, box-shadow 0.22s ease, width 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .bk-dock-item {
+        font-size: 10.5px; gap: 2px; height: 44px; min-width: 68px; padding: 8.3px 8px 5.2px;
+        transition: color 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), min-width 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), gap 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
     .bk-dock-ico { height: 18px; width: 18px; }
     .bk-dock-more-ico { font-size: 16px; height: 18px; width: 18px; }
     i.bk-dock-ico { font-size: 17px; }
+    .bk-dock-label {
+        display: block; max-height: 12px; opacity: 1; overflow: hidden;
+        transition: max-height 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
     .bk-dock-search-btn { font-size: 17px; height: 54px; width: 54px; }
     .bk-dock-search { --bk-search-w: min(184px, calc(100vw - 206px)); }
     .bk-mobile-search-wrap { height: 54px; }
     .bk-mobile-search-box input { font-size: 16px; }
     /* While the search capsule expands right, the dock compacts to icons so the field gets room without stacking upward */
-    #bk-mobile-dock.is-searching .bk-dock-label { display: none; }
-    #bk-mobile-dock.is-searching .bk-dock-item { justify-content: center; min-width: 40px; padding: 0; }
+    #bk-mobile-dock.is-searching .bk-dock-label { max-height: 0; opacity: 0; transform: translateY(3px); }
+    #bk-mobile-dock.is-searching .bk-dock-item { min-width: 40px; padding: 13px 0; gap: 0; }
+    /* 形态变化期间退回普通模糊，过渡结束后再重建 SVG 折射 */
+    #bk-mobile-dock.bk-dock-morphing .bk-mobile-dock::after { -webkit-backdrop-filter: blur(40px) saturate(190%) !important; backdrop-filter: blur(40px) saturate(190%) !important; }
+    #bk-mobile-dock.bk-dock-morphing .bk-dock-pill { -webkit-backdrop-filter: blur(12px) saturate(160%) !important; backdrop-filter: blur(12px) saturate(160%) !important; }
     .bk-more-sheet { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 380px) {
@@ -1214,7 +1225,7 @@ html[data-theme="dark"] .bk-more-sheet {
     .bk-dock-search { --bk-search-w: min(176px, calc(100vw - 182px)); }
     .bk-mobile-search-wrap { height: 50px; }
     #bk-mobile-dock.is-searching { gap: 1px; padding: 4px; }
-    #bk-mobile-dock.is-searching .bk-dock-item { min-width: 38px; }
+    #bk-mobile-dock.is-searching .bk-dock-item { min-width: 38px; padding: 12.5px 0; }
 }
 @media (max-width: 340px) {
     .bk-mobile-dock-wrap { gap: 6px; padding: 0 8px; }
@@ -1226,7 +1237,7 @@ html[data-theme="dark"] .bk-more-sheet {
     .bk-dock-search { --bk-search-w: min(160px, calc(100vw - 168px)); }
     .bk-mobile-search-wrap { height: 48px; }
     #bk-mobile-dock.is-searching { gap: 0; padding: 4px; }
-    #bk-mobile-dock.is-searching .bk-dock-item { min-width: 34px; }
+    #bk-mobile-dock.is-searching .bk-dock-item { min-width: 34px; padding: 12px 0; }
     .bk-more-sheet { left: 8px; right: 8px; }
 }
 

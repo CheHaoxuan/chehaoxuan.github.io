@@ -246,6 +246,32 @@
     var dockSearchEl = $("bk-dock-search");
     var dockWrapEl = $("bk-mobile-dock");
     var mobileSearchCloseAnim = null;
+
+    /* 移动端键盘：visualViewport 缩小时把底栏抬到键盘上方 */
+    var dockKbLift = 0;
+    function syncDockKbLift() {
+        if (!dockWrapEl) return;
+        var vv = window.visualViewport, lift = 0;
+        if (vv) {
+            var overlap = window.innerHeight - vv.height - vv.offsetTop;
+            if (overlap > 40) lift = Math.round(Math.min(overlap, 460));
+        }
+        if (lift === dockKbLift) return;
+        dockKbLift = lift;
+        if (lift > 0) dockWrapEl.style.setProperty("--bk-kb-lift", lift + "px");
+        else dockWrapEl.style.removeProperty("--bk-kb-lift");
+    }
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncDockKbLift);
+        window.visualViewport.addEventListener("scroll", syncDockKbLift);
+    }
+    window.addEventListener("resize", syncDockKbLift);
+    document.addEventListener("focusin", function (e) {
+        if (e.target && e.target.id === "bk-mobile-search-input") { setTimeout(syncDockKbLift, 60); setTimeout(syncDockKbLift, 320); }
+    });
+    document.addEventListener("focusout", function (e) {
+        if (e.target && e.target.id === "bk-mobile-search-input") { setTimeout(syncDockKbLift, 60); setTimeout(syncDockKbLift, 320); }
+    });
     var moreSheet = $("bk-more-sheet");
     var moreBackdrop = $("bk-more-backdrop");
     var dockMoreBtn = $("bk-dock-more");
@@ -300,7 +326,19 @@
         if (mobileSearchInput && searchInput) mobileSearchInput.value = searchInput.value;
         if (mobileSearchClear && mobileSearchInput) mobileSearchClear.hidden = !mobileSearchInput.value;
         if (typeof scanLiquidGlass === "function") scanLiquidGlass();
-        if (typeof syncDockPill === "function") syncDockPill(false);
+        var narrow = window.innerWidth <= 900;
+        if (narrow && dockWrapEl) {
+            var activeDockItem = dockActiveItem();
+            var activeDockIdx = activeDockItem ? dockItems.indexOf(activeDockItem) : -1;
+            if (activeDockIdx >= 0) {
+                var oldDockW = activeDockItem.offsetWidth, oldDockLeft = activeDockItem.offsetLeft;
+                if (!dockReduced) dockWrapEl.classList.add("bk-dock-morphing");
+                dockMorphKey = currentNav || "";
+                var nextW = dockItemSearchWidth();
+                dockPillMorphTo(oldDockLeft + activeDockIdx * (nextW - oldDockW), nextW);
+                dockMorphSettle(390);
+            }
+        } else if (typeof syncDockPill === "function") syncDockPill(false);
         if (mobileSearchWrap.animate && !dockReduced) {
             var targetW = mobileSearchWrap.getBoundingClientRect().width;
             if (targetW > 1) {
@@ -314,11 +352,10 @@
                 };
             }
         }
-        requestAnimationFrame(function () { if (typeof syncDockPill === "function") syncDockPill(false); });
-        setTimeout(function () { if (typeof syncDockPill === "function") syncDockPill(false); }, 360);
         setTimeout(function () {
             if (mobileSearchInput && mobileSearchWrap && !mobileSearchWrap.hidden) {
                 try { mobileSearchInput.focus({ preventScroll: true }); mobileSearchInput.select(); } catch (e) { try { mobileSearchInput.focus(); } catch (e2) {} }
+                syncDockKbLift();
             }
         }, 60);
     }
@@ -329,6 +366,23 @@
         if (clear && (searchQuery || (mobileSearchInput && mobileSearchInput.value))) performSearch("");
         if (mobileSearchWrap._searchOpenAnim) { var oa = mobileSearchWrap._searchOpenAnim; mobileSearchWrap._searchOpenAnim = null; try { oa.cancel(); } catch (e) {} }
         if (mobileSearchCloseAnim) { var prev = mobileSearchCloseAnim; mobileSearchCloseAnim = null; try { prev.cancel(); } catch (e) {} }
+        var narrow = window.innerWidth <= 900;
+        var curW = mobileSearchWrap.getBoundingClientRect().width;
+        if (narrow && dockWrapEl) {
+            /* 先让底栏开始展开，和搜索框收起同时进行 */
+            var activeDockItem = dockActiveItem();
+            var activeDockIdx = activeDockItem ? dockItems.indexOf(activeDockItem) : -1;
+            var oldDockW = activeDockItem ? activeDockItem.offsetWidth : 0;
+            var oldDockLeft = activeDockItem ? activeDockItem.offsetLeft : 0;
+            dockWrapEl.classList.remove("is-searching");
+            if (activeDockIdx >= 0) {
+                if (!dockReduced) dockWrapEl.classList.add("bk-dock-morphing");
+                dockMorphKey = currentNav || "";
+                var nextW = dockItemNormalWidth();
+                dockPillMorphTo(oldDockLeft + activeDockIdx * (nextW - oldDockW), nextW);
+                dockMorphSettle(420);
+            }
+        }
         var finish = function () {
             mobileSearchWrap.hidden = true;
             mobileSearchWrap.style.width = ""; mobileSearchWrap.style.opacity = "";
@@ -338,9 +392,8 @@
                 dockWrapEl.style.justifyContent = "";
                 dockWrapEl.style.paddingLeft = "";
             }
-            if (typeof syncDockPill === "function") syncDockPill(false);
+            if (!narrow && typeof syncDockPill === "function") syncDockPill(false);
         };
-        var curW = mobileSearchWrap.getBoundingClientRect().width;
         if (mobileSearchWrap.animate && !dockReduced && curW > 1) {
             var a = mobileSearchWrap.animate([
                 { width: curW + "px", opacity: 1 },
@@ -520,6 +573,7 @@
     }
     function syncDockPill(bounce) {
         if (!dockPill || !dockNav) return;
+        if (dockWrapEl && dockWrapEl.classList.contains("bk-dock-morphing")) return;
         var s = dockPillState;
         var m = measureDockPill();
         if (!m) {
@@ -551,6 +605,53 @@
         }
         if (sizeChanged) { s.x = m.x; s.vx = 0; }
         startDockPillLoop();
+    }
+    /* 移动端搜索展开 / 收起：镜片跟着弹簧移到新位置并同步收窄（CSS 过渡宽度） */
+    function dockItemSearchWidth() {
+        var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+        return vw <= 340 ? 34 : (vw <= 380 ? 38 : 40);
+    }
+    function dockItemNormalWidth() {
+        var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+        return vw <= 340 ? 52 : (vw <= 380 ? 58 : 68);
+    }
+    function dockPillMorphTo(targetLeft, targetW) {
+        var s = dockPillState;
+        if (!dockPill || !s.visible || dockReduced) return;
+        s.homeX = targetLeft;
+        s.w = targetW;
+        applyDockPill();
+        if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; }
+        s.last = 0;
+        startDockPillLoop();
+    }
+    var dockMorphTimer = 0, dockMorphSeq = 0, dockMorphKey = "";
+    function dockPillResync(bounce) {
+        var s = dockPillState;
+        var m = measureDockPill();
+        if (!m) { syncDockPill(false); return; }
+        if (bounce && !dockReduced && s.visible && !s.pressing && !s.dragging) {
+            s.w = m.w; s.h = m.h; s.y = m.y; s.homeY = m.y; s.homeX = m.x; s.pressLift = 0;
+            applyDockPill();
+            if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; }
+            s.last = 0;
+            startDockPillLoop();
+        } else {
+            syncDockPill(false);
+        }
+    }
+    function dockMorphSettle(delay) {
+        var seq = ++dockMorphSeq;
+        if (dockMorphTimer) clearTimeout(dockMorphTimer);
+        dockMorphTimer = setTimeout(function () {
+            dockMorphTimer = 0;
+            if (seq !== dockMorphSeq) return;
+            if (dockWrapEl) dockWrapEl.classList.remove("bk-dock-morphing");
+            var changed = dockMorphKey !== currentNav;
+            dockMorphKey = "";
+            dockPillResync(changed);
+            updateDockRefraction();
+        }, delay);
     }
     function setDockDropHighlight(target) {
         var s = dockPillState;

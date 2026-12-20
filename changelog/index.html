@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.36" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.36" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.40" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.40" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.36" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.40" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.36" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.40" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.36" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.40" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -174,14 +174,66 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.36</span>
-            <span class="cl-count">共 19 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.40</span>
+            <span class="cl-count">共 20 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
-        <article class="cl-entry ap-reveal" data-delay="0">
+        <article class="cl-entry ap-reveal is-latest" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.40</span>
+                    <span class="cl-date">2026-12-20</span>
+                    <span class="cl-badge">最新</span>
+                </div>
+                <h2>Insider 预览分区、移动端体验修复与 AI 左上角模型选择</h2>
+                <p class="cl-summary">Che&#39;s App Store 新增 TestFlight 风格的 Insider 预览分区（口令解锁）并上架 C.AI Novokitezhgrad 2.1 preview；修复移动端底栏搜索过渡 / 镜片错位 / 键盘遮挡与顶部探索下拉被底栏覆盖；ChengGe AI 模型选择移到左上角 Logo 旁并显示思考程度，支持移动端滑动开关会话侧栏，修复发送后按钮错位。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Che&#39;s App Store</span><span class="cl-tag">Insider</span><span class="cl-tag">ChengGe AI</span><span class="cl-tag">移动端修复</span><span class="cl-tag">2.1 preview</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        新增
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>Che&#39;s App Store 新增 Insider 预览分区（底栏火箭图标）：TestFlight 风格「正在测试」列表与渐变 Hero 详情页，输入口令解锁后本设备 30 天内免重复输入，可随时重新锁定。</li><li>Insider 上架 C.AI Novokitezhgrad 2.1 preview (Build 211)：Liquid Glass 材质、Agent 模式分段胶囊、SKILL.md 技能、MCP 服务与离线文档解析，16.1 MB 通用安装包。</li><li>ChengGe AI 顶栏左上角新增模型 / 模式选择（Logo 旁）与思考程度显示（低 / 中 / 高），不占输入框；模型面板改为从左上角按钮位置「指哪打哪」缩放弹出。</li><li>ChengGe AI 移动端支持手势开关会话侧栏：左边缘右滑打开、侧栏上左滑收起，实时跟手并按距离 / 速度决定开合。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>移动端底栏搜索展开 / 收起时，标签与项目宽度平滑过渡，选中镜片同步弹簧收窄并重新对齐，修复镜片错位残留在搜索框上的灰色遮罩块。</li><li>移动端弹出键盘时通过 visualViewport 把底栏自动抬到键盘上方（App Store 与 Che&#39;s Books 同步生效）。</li><li>修复 ChengGe AI 发送消息后输入区右侧按钮（停止 / 发送）换行错位的问题；模型选择移出输入框后操作组保持单行。</li><li>顶部「探索 / 菜单」下拉现在位于液态玻璃底栏之上，移动端可滚动查看完整内容，底栏不再遮挡下拉菜单。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        优化
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>App Store 移动端底栏加入 Insider 后 5 项按视口宽度自适应（≤900 / ≤380 / ≤340 三档），保持与 Books 一致的高度、搜索钮尺寸与圆角。</li><li>Che&#39;s Books 底部搜索同步加入仅图标平滑过渡与镜片动画，App Store 底栏形态变化期间暂退普通模糊、结束后重建 SVG 折射。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -222,7 +274,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal is-latest" data-delay="60">
+        <article class="cl-entry ap-reveal is-latest" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -263,7 +315,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -993,8 +1045,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.36"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.36" defer></script>
+    <script src="/js/main.js?v=V.26UD20.40"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.40" defer></script>
     
     
     
