@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.21" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.21" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.22" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.22" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.21" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.22" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.21" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.22" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.21" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.22" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.21" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.21" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.22" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.22" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -198,14 +198,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.21</span>
-            <span class="cl-count">共 62 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.22</span>
+            <span class="cl-count">共 63 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.22</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>统计后台底栏加入真实折射玻璃与站点新头像</h2>
+                <p class="cl-summary">stats 后台底栏移植 Che&#39;s App Store 的 SVG 位移折射引擎：底栏玻璃、选中镜片与搜索圆钮在 Chromium 下获得真实边缘折射与高光，其余浏览器回退高斯模糊；同时更换站点个人头像为新照片并刷新缓存版本。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">统计后台</span><span class="cl-tag">液态玻璃</span><span class="cl-tag">头像</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        统计后台折射玻璃
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>底栏胶囊、选中镜片与圆形搜索按钮接入 App Store 同款 SVG 位移折射引擎：按元素尺寸即时生成位移贴图与高光贴图，通过 feDisplacementMap 对背后内容做边缘弯折折射。</li><li>镜像片使用独立的 ior 1.75 高折射参数，搜索圆钮使用圆形高光；深色模式自动收敛高光强度，浅色模式增强玻璃折射高光。</li><li>窗口尺寸、底栏宽度、字体加载与深浅色切换时自动重建滤镜贴图；非 Chromium 浏览器自动回退高斯模糊与饱和度。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        站点头像
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>将站点个人头像替换为新照片：按中心裁切为 512×512 方形并压缩，兼顾圆形头像与卡片展示。</li><li>首页头像环、文章页与卡片作者头像同步更新缓存版本参数，刷新即可看到新头像。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -257,7 +298,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -298,7 +339,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -2736,8 +2777,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.21"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.21" defer></script>
+    <script src="/js/main.js?v=V.26UD21.22"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.22" defer></script>
     
     
     
