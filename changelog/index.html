@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.55" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.55" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.57" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.57" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.55" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.57" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.55" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.57" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.55" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.57" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -174,14 +174,85 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.55</span>
-            <span class="cl-count">共 35 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.57</span>
+            <span class="cl-count">共 37 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.57</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>修复普通 App 详情页版本历史记录显示异常</h2>
+                <p class="cl-summary">版本历史页改为全屏覆盖详情面板并使用不透明烟熏 / 珍珠玻璃底，不再透出详情内容；返回按钮继续悬浮左上，标题与列表下移避开顶栏。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Che&#39;s App Store</span><span class="cl-tag">Bug 修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>版本历史视图 top 从 96px 改为 0 并提高不透明度（深色 93% / 浅色 95%），覆盖整个详情面板，修复详情页文字与图标透出、像是半透明重影的问题。</li><li>历史页标题与列表顶部留白提升到 66px（移动端 60px），悬浮返回按钮保持在左上角且不再压住内容。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.56</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>彻底修复卡片闪影与 Insider 预览过期机制</h2>
+                <p class="cl-summary">应用卡片移除所有 backdrop-filter（含 SVG 折射）根治平台 / 分类面板开关时的卡片闪影；Insider 预览按 expires 日期真实过期：到期后列表显示已过期、禁用下载，打开详情强制弹出更新提示。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Che&#39;s App Store</span><span class="cl-tag">Insider</span><span class="cl-tag">Bug 修复</span><span class="cl-tag">预览过期</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>应用列表卡片不再挂任何 backdrop-filter / SVG 位移滤镜，改用纯半透明玻璃底色 + 边框 + 阴影，打开或收起平台 / 分类面板时不再出现卡片闪影或残影。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        新增
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>Insider 预览按 expires 字段实时判断过期（如 2.1 preview 为 2027-03-19 23:59:59 到期，剩余天数动态计算）。</li><li>过期后列表行显示「已过期」（图标去饱和、安装按钮变为已过期）、详情页安装按钮禁用下载并显示过期说明；打开过期应用详情或点击已过期按钮会强制弹出乳白玻璃「预览版本已过期」更新提示。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -211,7 +282,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -241,7 +312,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal is-latest" data-delay="120">
+        <article class="cl-entry ap-reveal is-latest" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -1506,8 +1577,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.55"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.55" defer></script>
+    <script src="/js/main.js?v=V.26UD20.57"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.57" defer></script>
     
     
     
