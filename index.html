@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.76" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.76" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.1" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.1" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.76" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.1" />
     <script>
 (function () {
     try {
@@ -30,14 +30,14 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.76" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.1" />
 
 
 
 
 
 
-<link rel="stylesheet" href="/css/stories.css?v=V.26UD20.76" />
+<link rel="stylesheet" href="/css/stories.css?v=V.26UD21.1" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD20.76" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD20.76" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.1" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.1" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -225,6 +225,9 @@
     <button id="ap-hero-video-toggle" class="ap-hero-ctrl" type="button" title="暂停 / 播放背景视频" aria-label="暂停或播放背景视频">
         <i class="fa-solid fa-pause"></i>
     </button>
+    <button id="ap-city-bgm-toggle" class="ap-hero-ctrl ap-bgm-ctrl" type="button" title="暂停晶石之城 BGM（每 5 分钟播放一次）" aria-label="播放或暂停晶石之城 BGM" aria-pressed="true">
+        <i class="fa-solid fa-music"></i>
+    </button>
 </section>
 
 
@@ -243,6 +246,29 @@
                 <span class="ap-agent-banner-cta">前往官网 <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></span>
             </div>
         </a>
+    </div>
+</section>
+
+<section class="ap-home-city" aria-label="晶石如林生长之地">
+    <div class="ap-container">
+        <div class="ap-city-banner ap-reveal">
+            <div class="ap-city-media">
+                <video id="ap-city-video" class="ap-city-video" muted loop playsinline webkit-playsinline preload="metadata" poster="/media/novokitezhgrad-city-poster.jpg?v=V.26UD21.1" aria-hidden="true">
+                    <source src="/media/novokitezhgrad-city.mp4?v=V.26UD21.1" type="video/mp4" />
+                </video>
+                <div class="ap-city-media-fade" aria-hidden="true"></div>
+            </div>
+            <div class="ap-city-copy">
+                <span class="ap-city-kicker">Novokitezhgrad</span>
+                <h2>晶石如林生长之地</h2>
+                <p>名字来自一座想象中的北境城市：晶石像森林一样拔地而起，长桥灯火与极光穿过峡谷。我们把这份对幻想世界的敬意，放进桌面上的一方工作台。</p>
+                <div class="ap-city-actions">
+                    <a class="ap-city-link" href="/novokitezhgrad/">前往 Novokitezhgrad <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></a>
+                    <span class="ap-city-note"><i class="fa-solid fa-music" aria-hidden="true"></i> BGM 每 5 分钟播放一次</span>
+                </div>
+            </div>
+        </div>
+        <audio id="ap-city-bgm" preload="none" src="/media/novokitezhgrad-city-bgm.m4a?v=V.26UD21.1"></audio>
     </div>
 </section>
 
@@ -1153,11 +1179,11 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.76"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.76" defer></script>
+    <script src="/js/main.js?v=V.26UD21.1"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.1" defer></script>
     
     
-    <script src="/js/stories.js?v=V.26UD20.76"></script>
+    <script src="/js/stories.js?v=V.26UD21.1"></script>
     
     
     
