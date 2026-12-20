@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.63" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.63" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.65" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.65" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.63" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.65" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.63" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.65" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.63" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.65" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -174,14 +174,44 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.63</span>
-            <span class="cl-count">共 43 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.65</span>
+            <span class="cl-count">共 44 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.65</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>恢复统一口令门槛：GPT 系列同样需要口令解锁</h2>
+                <p class="cl-summary">移除 GPT 通道绕过口令的逻辑并恢复原欢迎页提示：GPT-6 Astra / GPT-6.3 Astra / GPT-6.1 Sol 及自动 / 代码等模式与其他模型一样，必须先输入访问口令解锁（或配置自带 API Key）才能发送。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">口令</span><span class="cl-tag">修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>欢迎页口令提示恢复为「输入口令即可使用，或在右上角填写自己的 API Key」/「首次使用请先设置一个访问口令」，不再提示可直接使用 GPT 系列。</li><li>移除未解锁时对 GPT 通道的绕过：自动 / 深入分析 / 代码工程与 GPT-6 Astra / GPT-6.3 Astra / GPT-6.1 Sol 均统一要求口令解锁（或自带 API Key），未解锁点击发送会弹出解锁弹窗。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -211,7 +241,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -252,7 +282,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -291,7 +321,7 @@
                     
                 </div>
                 <h2>GPT-6 Astra 接管文字模式路由，思考程度独立弹层与 Gemini 不稳定标签</h2>
-                <p class="cl-summary">「自动」「深入分析」「代码工程」等文字模式在限免期内优先使用 GPT-6 Astra（保持在推荐模型首位），不再默认落到 DeepSeek；思考程度拆成独立的 Codex 风格液态玻璃滑杆弹层；Gemini 系列模型列表加上「不稳定」警示标签。</p>
+                <p class="cl-summary">「自动」「深入分析」「代码工程」等文字模式优先使用 GPT-6 Astra（保持在推荐模型首位），不再默认落到 DeepSeek；思考程度拆成独立的 Codex 风格液态玻璃滑杆弹层；Gemini 系列模型列表加上「不稳定」警示标签。</p>
                 
                 <div class="cl-tags">
                     <span class="cl-tag">ChengGe AI</span><span class="cl-tag">GPT-6 Astra</span><span class="cl-tag">UI 优化</span>
@@ -305,7 +335,7 @@
                         <span class="cl-group-num">5</span>
                     </h3>
                     <ul>
-                        <li>「自动」「更深入的分析」「代码和复杂工作（代码工程）」等文字模式在 2026-12-31 限免期内直接路由到 GPT-6 Astra（随思考等级传递 reasoning.effort），不再默认路由到 DeepSeek；到期后自动回退原站内路由。</li><li>带图片的消息仍交给站内多模态路由，自动模式识图不受影响；单独选中 GPT-6 Astra 发图仍提示该公益通道暂不支持图片。</li><li>思考程度按钮（⚡ 低 / 中 / 高）从模型选择菜单底部独立出来，点击弹出 Codex 风格液态玻璃小卡片：大号当前档位 + 说明文字 + 可点击 / 拖动滑杆与三档快捷按钮，滑块平移带缓动，复用模型菜单同一套展开 / 收起缩放动画。</li><li>模型列表中的 Gemini 系列模型统一加琥珀色「不稳定」提示标签（移动端仍保留显示），提示该通道近期波动较多、如遇失败可切换其他模型。</li><li>模型菜单底部仅保留键盘操作提示，不再混入思考等级按钮；GPT-6 Astra 继续置顶推荐模型。</li>
+                        <li>「自动」「更深入的分析」「代码和复杂工作（代码工程）」等文字模式直接路由到 GPT-6 Astra（随思考等级传递 reasoning.effort），不再默认路由到 DeepSeek。</li><li>带图片的消息仍交给站内多模态路由，自动模式识图不受影响；单独选中 GPT-6 Astra 发图仍提示该通道暂不支持图片。</li><li>思考程度按钮（⚡ 低 / 中 / 高）从模型选择菜单底部独立出来，点击弹出 Codex 风格液态玻璃小卡片：大号当前档位 + 说明文字 + 可点击 / 拖动滑杆与三档快捷按钮，滑块平移带缓动，复用模型菜单同一套展开 / 收起缩放动画。</li><li>模型列表中的 Gemini 系列模型统一加琥珀色「不稳定」提示标签（移动端仍保留显示），提示该通道近期波动较多、如遇失败可切换其他模型。</li><li>模型菜单底部仅保留键盘操作提示，不再混入思考等级按钮；GPT-6 Astra 继续置顶推荐模型。</li>
                     </ul>
                 </section>
                 
@@ -320,11 +350,11 @@
                     <span class="cl-date">2026-12-20</span>
                     
                 </div>
-                <h2>ChengGe AI 接入限免 GPT-6 Astra，修复「探索」下拉层级</h2>
-                <p class="cl-summary">ChengGe AI 新增 Jarvis 公益站 GPT-6 Astra 限时免费模型（服务端 Worker 代理隐藏 Key，免口令即可使用，2026-12-31 23:59:59 到期后提示已过期）；同时把站点顶部「探索」下拉与遮罩提到 App Store 详情层之上，修复菜单被详情页盖住的问题。</p>
+                <h2>ChengGe AI 接入 GPT-6 Astra，修复「探索」下拉层级</h2>
+                <p class="cl-summary">ChengGe AI 新增 Jarvis 公益站 GPT-6 Astra 模型（服务端 Worker 代理隐藏 Key，需口令解锁使用）；同时把站点顶部「探索」下拉与遮罩提到 App Store 详情层之上，修复菜单被详情页盖住的问题。</p>
                 
                 <div class="cl-tags">
-                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">GPT-6 Astra</span><span class="cl-tag">限时免费</span><span class="cl-tag">Bug 修复</span>
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">GPT-6 Astra</span><span class="cl-tag">Bug 修复</span>
                 </div>
                 
                 
@@ -332,10 +362,10 @@
                     <h3>
                         <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
                         新增
-                        <span class="cl-group-num">4</span>
+                        <span class="cl-group-num">3</span>
                     </h3>
                     <ul>
-                        <li>ChengGe AI 模型列表新增「GPT-6 Astra」（Jarvis 公益站 · 限时免费至 12 月 31 日），加入推荐模型并支持思考程度与多轮上下文；免站内口令，未解锁也可直接对话。</li><li>模型请求经由 Cloudflare Worker /api/jarvis/chat 代理，Jarvis Key 仅保存在 Worker 加密 Secret 中；服务端把 Responses 流式事件转换为站内 SSE 格式，并兼容联网检索与自动续写。</li><li>公益通道暂不支持图片识别：附带图片发送时会提示切换支持识图的模型，或移除图片后重试。</li><li>2026-12-31 23:59:59（北京时间）到期后，模型列表标记「已过期」，前端与服务端同时拦截并提示切换其他模型。</li>
+                        <li>ChengGe AI 模型列表新增「GPT-6 Astra」（Jarvis 公益站），加入推荐模型并支持思考程度与多轮上下文。</li><li>模型请求经由 Cloudflare Worker /api/jarvis/chat 代理，Jarvis Key 仅保存在 Worker 加密 Secret 中；服务端把 Responses 流式事件转换为站内 SSE 格式，并兼容联网检索与自动续写。</li><li>该通道暂不支持图片识别：附带图片发送时会提示切换支持识图的模型，或移除图片后重试。</li>
                     </ul>
                 </section>
                 
@@ -1779,8 +1809,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.63"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.63" defer></script>
+    <script src="/js/main.js?v=V.26UD20.65"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.65" defer></script>
     
     
     
