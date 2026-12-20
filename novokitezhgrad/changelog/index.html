@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <title>C.AI Novokitezhgrad 更新日志 | Che&#39;s Terminal</title>
+    <meta name="author" content="CheHaoxuan" />
+    <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.74" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.74" sizes="48x48" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.74" />
+    <script>
+(function () {
+    try {
+        var t = localStorage.getItem("che-site-theme") || localStorage.getItem("as-store-theme") || "light";
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+        if (localStorage.getItem("che-glass-blur") === "1") document.documentElement.classList.add("che-glass-blur");
+    } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://s4.zstatic.net" />
+<link rel="preconnect" href="https://twikoo.chechehx.cn" crossorigin />
+
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.74" />
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/novokitezhgrad.css?v=V.26UD20.74" />
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body data-page-type="novokitezhgrad-changelog">
+    
+<header class="ap-nav-wrap">
+    <div class="ap-nav-inner">
+        <a class="ap-brand" href="/" aria-label="Che&#39;s Terminal" title="Che&#39;s Terminal">
+            <svg class="ap-brand-wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 212" width="64" height="24" fill="none" aria-hidden="true">
+                <path class="ap-brand-glyph" d="M 84 99 C 72 84, 56 79, 40 81 C 16 85, 4 108, 6 138 C 8 168, 22 188, 50 188 C 66 188, 79 182, 88 171 C 89 169, 89 167, 88 165 L 79 149 C 78 147, 76 147, 74 149 C 68 156, 60 160, 51 160 C 37 160, 32 149, 32 135 C 32 120, 39 109, 52 109 C 61 109, 68 113, 74 120 C 75 122, 78 122, 79 120 L 86 105 C 87 103, 86 101, 84 99 Z" fill-rule="evenodd" transform="translate(14,9) rotate(-5,50,130)"/>
+                <path class="ap-brand-glyph" d="M 4 21 L 33 9 C 35 8, 37 9, 37 12 C 36 48, 36 74, 38 98 C 46 86, 58 80, 72 81 C 91 83, 102 98, 104 124 L 108 180 C 108 182, 107 184, 105 184 L 81 186 C 79 186, 78 185, 78 183 L 74 130 C 73 115, 67 109, 57 109 C 47 109, 41 116, 41 131 L 44 181 C 44 183, 43 185, 41 185 L 20 187 C 18 187, 17 186, 17 184 C 13 132, 8 75, 2 24 C 2 22, 3 21, 4 21 Z" fill-rule="evenodd" transform="translate(106,2) rotate(-2,50,130)"/>
+                <path class="ap-brand-glyph" d="M 90 142 C 93 122, 89 102, 77 90 C 67 81, 53 79, 38 82 C 16 87, 4 109, 6 138 C 8 169, 24 188, 53 188 C 69 188, 82 183, 91 173 C 92 171, 92 169, 91 167 L 83 152 C 82 150, 80 150, 78 152 C 71 159, 63 162, 53 162 C 41 162, 34 156, 32 146 L 87 146 C 89 146, 90 144, 90 142 Z M 33 125 C 36 111, 45 104, 56 105 C 63 106, 67 113, 66 123 Z" fill-rule="evenodd" transform="translate(222,10) rotate(4,50,130)"/>
+                <path class="ap-brand-glyph" d="M 3 10 L 16 7 C 17 7, 18 8, 18 9 L 21 41 C 21 42, 20 43, 19 43 L 7 45 C 6 45, 5 44, 5 43 L 2 12 C 2 11, 2 10, 3 10 Z M 24 6 L 37 5 C 38 5, 39 6, 39 7 L 41 39 C 41 40, 40 41, 39 41 L 27 42 C 26 42, 25 41, 25 40 L 23 8 C 23 7, 23 6, 24 6 Z" fill-rule="evenodd" transform="translate(314,34) rotate(8,20,25) scale(1.02)"/>
+                <path class="ap-brand-glyph" d="M 82 97 C 72 85, 57 80, 40 81 C 18 83, 6 96, 7 114 C 8 131, 20 139, 42 145 C 55 148, 60 151, 60 157 C 60 163, 53 166, 43 166 C 32 166, 22 162, 14 154 L 4 174 C 14 185, 28 190, 46 189 C 72 188, 87 174, 86 153 C 85 135, 73 126, 51 121 C 38 118, 33 115, 33 110 C 33 105, 39 102, 47 102 C 56 102, 64 105, 71 112 Z" fill-rule="evenodd" transform="translate(366,8) rotate(-3,50,130)"/>
+                <path class="ap-brand-cursor" d="M 6 160 L 86 156 C 89 156, 91 158, 91 161 L 90 183 C 90 186, 88 188, 85 188 L 6 190 C 3 190, 1 188, 1 185 L 3 163 C 3 161, 4 160, 6 160 Z" fill-rule="evenodd" transform="translate(460,8) rotate(-2,46,174)"/>
+            </svg>
+            <span class="ap-sr-only">Che&#39;s Terminal</span>
+        </a>
+        <ul class="ap-nav-links" aria-label="主导航">
+            
+            
+            <li><a href="/" class="">主页</a></li>
+            
+            
+            
+            <li><a href="/archives/" class="">所有文章</a></li>
+            
+            
+            
+            <li><a href="/categories/" class="">书签页</a></li>
+            
+            
+            
+            <li><a href="/tools/" class="">工具箱</a></li>
+            
+            
+            
+            <li><a href="/software/" class="">Che&#39;s App Store</a></li>
+            
+            
+            
+            <li><a href="/resources/" class="">Che&#39;s Books</a></li>
+            
+            
+            
+            <li><a href="/novokitezhgrad/" class="active">Agent</a></li>
+            
+            
+            
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD20.74" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD20.74" alt="" width="17" height="17" /></a></li>
+            
+            
+            
+            <li><a href="/about/" class="">关于本站</a></li>
+            
+            
+            <li>
+                <button id="ap-explore-btn" class="ap-nav-btn" type="button" aria-expanded="false" aria-controls="ap-flyout">
+                    <span>探索</span><i class="fa-solid fa-chevron-down ap-chev"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="ap-nav-actions">
+            <button id="ap-theme-toggle" class="ap-icon-btn" type="button" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="ap-settings-btn" class="ap-icon-btn" type="button" title="全站设置" aria-label="全站设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="ap-settings-panel">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+            <button id="ap-burger" class="ap-burger" type="button" aria-expanded="false" aria-controls="ap-flyout" aria-label="展开导航菜单">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<div id="ap-flyout" class="ap-flyout" aria-hidden="true">
+    <div class="ap-flyout-inner">
+        <div class="ap-flyout-col">
+            <h4>浏览站点</h4>
+            <ul class="ap-flyout-list">
+                
+                <li><a href="/">主页</a></li>
+                
+                <li><a href="/archives/">所有文章</a></li>
+                
+                <li><a href="/categories/">书签页</a></li>
+                
+                <li><a href="/tools/">工具箱</a></li>
+                
+                <li><a href="/software/">Che&#39;s App Store</a></li>
+                
+                <li><a href="/resources/">Che&#39;s Books</a></li>
+                
+                <li><a href="/novokitezhgrad/">Agent</a></li>
+                
+                <li><a href="/ai/">Chat with ChengGe AI</a></li>
+                
+                <li><a href="/about/">关于本站</a></li>
+                
+                <li><a href="/changelog/">更新日志</a></li>
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>原创应用与客户端</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="/software/?platform=macos"><i class="fa-brands fa-apple fa-fw"></i> macOS <span style="color:var(--ap-ink-3);font-weight:400;">6 款</span></a></li>
+                
+                <li><a href="/software/?platform=windows"><i class="fa-brands fa-windows fa-fw"></i> Windows <span style="color:var(--ap-ink-3);font-weight:400;">1 款</span></a></li>
+                
+                <li><a href="/software/?platform=android"><i class="fa-brands fa-android fa-fw"></i> Android <span style="color:var(--ap-ink-3);font-weight:400;">2 款</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-table-cells-large fa-fw"></i> 全部应用 <span style="color:var(--ap-ink-3);font-weight:400;">共 9 款</span></a></li>
+                <li><a href="/novokitezhgrad/"><i class="fa-solid fa-robot fa-fw"></i> C.AI Novokitezhgrad <span style="color:var(--ap-ink-3);font-weight:400;">Agent 官网</span></a></li>
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>关注动态</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="https://space.bilibili.com/166542404" target="_blank" rel="noopener noreferrer">我的哔哩哔哩主页 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.youtube.com/@CheHaoxuan" target="_blank" rel="noopener noreferrer">我的YouTube频道 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.instagram.com/chehaoxuan0328" target="_blank" rel="noopener noreferrer">Instagram <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://v.douyin.com/QhON5Tm0ZVA/" target="_blank" rel="noopener noreferrer">抖音（国内） <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+<div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
+<div id="ap-settings-backdrop" class="ap-settings-backdrop" hidden></div>
+<div id="ap-settings-panel" class="ap-settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ap-settings-title">
+    <div class="ap-settings-head">
+        <h2 id="ap-settings-title">设置</h2>
+        <button id="ap-settings-close" class="ap-settings-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ap-settings-group">
+        <div class="ap-settings-row">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">液态玻璃折射</span>
+                <span class="ap-settings-sub">关闭后改用普通高斯模糊，更省性能</span>
+            </div>
+            <button id="ap-glass-switch" class="ap-ios-switch" type="button" role="switch" aria-checked="true" aria-label="液态玻璃折射"><span class="ap-ios-knob"></span></button>
+        </div>
+    </div>
+</div>
+
+    <main id="ap-main">
+        
+<script>document.documentElement.classList.add("nkl-js");</script>
+<div class="nkl nkl-cl">
+    <div class="nkl-top">
+        <div class="nkl-top-inner">
+            <a class="nkl-crumb" href="/novokitezhgrad/">C.AI Coding</a>
+            <nav class="nkl-top-links" aria-label="Agent 导航">
+                <a href="/novokitezhgrad/#start">开始使用</a>
+                <a href="/novokitezhgrad/#features">功能</a>
+                <a href="/novokitezhgrad/changelog/" class="is-active" aria-current="page">更新日志</a>
+                <a href="/software/?insider=novokitezhgrad-mac-2-1-canary">Insider</a>
+            </nav>
+        </div>
+    </div>
+
+    <header class="nkl-cl-hero">
+        <div class="nkl-eyebrow"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> C.AI Novokitezhgrad</div>
+        <h1>更新日志</h1>
+        <p class="nkl-cl-lead">记录 macOS 双频道与 Windows、Android 客户端的版本更新。</p>
+        <div class="nkl-cl-stats">
+            <span>正式版 2.0.0</span>
+            <span>Canary Build 223</span>
+            <span>Preview Build 211</span>
+            <span>共 5 个版本</span>
+        </div>
+    </header>
+
+    <section class="nkl-cl-body">
+        <div class="nkl-cl-wrap">
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v-canary-0">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">Canary</span>
+                        <span class="nkl-chip nkl-chip-muted">最新</span>
+                        <span>macOS 11.0+</span>
+                        <time>2026-12-20</time>
+                    </div>
+                    <h2>2.1 canary Build 223</h2>
+                    <p class="nkl-cl-summary">同步 ChengGe AI 模型库与厂商分组，重做侧边栏与主页；新增自绘红绿灯、Codex 风思考滑杆、底部指标与检查更新，并修复侧边栏阴影被裁切的问题。</p>
+                    
+                    <section class="nkl-cl-group is-new">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-plus"></i></span>
+                            新增
+                        </h3>
+                        <ul>
+                            <li>同步 ChengGe AI 模型：GPT-6 Astra 优先，支持厂商分组、推荐模型与自动回退。</li><li>自绘 macOS 红绿灯替代原生按钮，支持关闭、最小化与全屏切换。</li><li>Codex 风思考滑杆：低、中、高、极限四档，带数据流动效与拖动实时预览。</li><li>底部指标行：回复速度、缓存命中率、累计 Token 与上下文占用。</li><li>关于页新增「检查更新」，读取站内频道清单。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-improve">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-bolt"></i></span>
+                            优化
+                        </h3>
+                        <ul>
+                            <li>侧边栏升级为悬浮液态玻璃卡片，版本号移到 Logo 下方，字号与间距同步调整。</li><li>主页精简为图标、版本标签与打字机短句；全局禁止界面文本选择，聊天正文与代码仍可复制。</li><li>侧边栏阴影改为完整向外投射，不再被父容器边缘裁切。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-2.1.0-canary-macOS-Universal.zip" download>下载 Canary Build 223</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v-preview-1">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">Preview</span>
+                        <span class="nkl-chip nkl-chip-muted">测试版</span>
+                        <span>macOS 11.0+</span>
+                        <time>2026-12-20</time>
+                    </div>
+                    <h2>2.1 preview Build 211</h2>
+                    <p class="nkl-cl-summary">2.1 测试频道预览版：Liquid Glass 材质、Agent 模式分段胶囊、SKILL.md 与 MCP 服务。</p>
+                    
+                    <section class="nkl-cl-group is-new">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-plus"></i></span>
+                            新增
+                        </h3>
+                        <ul>
+                            <li>全新 Liquid Glass 液态玻璃材质，可在设置中开关。</li><li>Agent 模式分段胶囊：执行、规划、问答三种模式，支持拖拽与 Tab 切换。</li><li>SKILL.md 技能按需加载，兼容 DeepSeek Harness、Antigravity、OpenCode。</li><li>MCP 服务配置：支持本地 stdio 与远程 HTTP 服务。</li><li>离线解析 PDF、Word、Excel、PPT，内置思考深度四档与全局命令面板。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-2.1.0-preview-macOS-Universal.zip" download>下载 Preview Build 211</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v---2">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">正式版</span>
+                        <span class="nkl-chip nkl-chip-muted">稳定版</span>
+                        <span>macOS 11.0+</span>
+                        <time>2026-12-19</time>
+                    </div>
+                    <h2>2.0.0 macOS 旗舰版</h2>
+                    <p class="nkl-cl-summary">全新三栏工作台、Monaco 编辑器与终端抽屉，内置离线渲染引擎与命令行工具。</p>
+                    
+                    <section class="nkl-cl-group is-new">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-plus"></i></span>
+                            新增
+                        </h3>
+                        <ul>
+                            <li>全新品牌图标与三栏工作台，可拖拽检查器提供预览、变更、计划与日志视图。</li><li>内置 VS Code Monaco 编辑器与 Diff、xterm 终端抽屉、离线 Markdown / HTML 渲染引擎。</li><li>4 套强调色与可开关的鼠标跟随光效，支持 Ask、Auto-Edit、Full-Auto 审批护栏。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-improve">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-bolt"></i></span>
+                            优化
+                        </h3>
+                        <ul>
+                            <li>移除高开销毛玻璃并优化流式渲染，显著改善 Intel Mac 流畅度。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-2.0.0-macOS-Universal.zip" download>下载 2.0.0</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v-windows-3">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">Windows</span>
+                        
+                        <span>Windows 10/11</span>
+                        <time>2026-12-15</time>
+                    </div>
+                    <h2>1.0.1 Windows</h2>
+                    <p class="nkl-cl-summary">原生 Win32 + WebView2 便携客户端，精简打包后仅 515 KB。</p>
+                    
+                    <section class="nkl-cl-group is-improve">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-bolt"></i></span>
+                            更新
+                        </h3>
+                        <ul>
+                            <li>精简打包去除调试符号，体积降至 515 KB，解压即用。</li><li>优化口令解锁连接态反馈与全站额度实时同步。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-new">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-plus"></i></span>
+                            功能
+                        </h3>
+                        <ul>
+                            <li>原生 Windows 文件夹选择、文件读写与 Diff 修改、受控命令行执行。</li><li>四档思考与三档权限审批护栏，支持站内口令或自带 API Key。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-1.0.1-Windows-x64.zip" download>下载 Windows 1.0.1</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v-android-4">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">Android</span>
+                        
+                        <span>Android 7.0+</span>
+                        <time>2026-12-15</time>
+                    </div>
+                    <h2>1.0.1 Android</h2>
+                    <p class="nkl-cl-summary">217 KB 纯原生 Android 移动端 Agent 工作台，支持沙箱工作区与文件导入。</p>
+                    
+                    <section class="nkl-cl-group is-fix">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-wrench"></i></span>
+                            更新
+                        </h3>
+                        <ul>
+                            <li>升级为 https://novokitezhgrad.local 虚拟 HTTPS 源拦截加载，消除 file:// 跨站隐患，支持原签名覆盖安装。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-new">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-plus"></i></span>
+                            功能
+                        </h3>
+                        <ul>
+                            <li>独立沙箱工作区，支持从系统选择器导入文档供 Agent 读取修改。</li><li>四档思考深度、模式菜单、实时 HTML / Markdown 预览与插件舱。</li><li>通过 MediaStore 保存生成原图、修改后文档与 JSONL 事件日志。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-1.0.1-Android.apk" download>下载 Android 1.0.1</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+        </div>
+        <div class="nkl-cl-back">
+            <a class="nkl-btn nkl-btn-primary" href="/novokitezhgrad/#start"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> 前往下载</a>
+        </div>
+    </section>
+</div>
+
+    </main>
+    
+
+    
+    <div id="ap-preview" class="ap-preview" aria-hidden="true">
+        <img id="ap-preview-img" src="" alt="" />
+    </div>
+    <script src="/js/main.js?v=V.26UD20.74"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.74" defer></script>
+    
+    
+    
+    
+    
+    <script src="/js/novokitezhgrad.js?v=V.26UD20.74" defer></script>
+    
+    
+    
+    
+    
+    
+    <script defer src="https://cn.vercount.one/js"></script>
+    
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker
+                    .register("/sw.js", { updateViaCache: "none" })
+                    .then(function (reg) { if (reg) reg.update(); })
+                    .catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>

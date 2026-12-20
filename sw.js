@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-V.26UD20.69";
+const CACHE_NAME = "che-terminal-pwa-V.26UD20.74";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
@@ -7,15 +7,19 @@ const PRECACHE_URLS = [
     "/tools/",
     "/ai/",
     "/about/",
-    "/css/apple.css?v=V.26UD20.69",
-    "/css/appstore.css?v=V.26UD20.69",
-    "/css/tools.css?v=V.26UD20.69",
-    "/css/ai.css?v=V.26UD20.69",
-    "/js/main.js?v=V.26UD20.69",
-    "/js/appstore.js?v=V.26UD20.69",
-    "/js/tools.js?v=V.26UD20.69",
-    "/js/ai-docs.js?v=V.26UD20.69",
-    "/js/ai.js?v=V.26UD20.69",
+    "/novokitezhgrad/",
+    "/novokitezhgrad/changelog/",
+    "/css/apple.css?v=V.26UD20.74",
+    "/css/appstore.css?v=V.26UD20.74",
+    "/css/tools.css?v=V.26UD20.74",
+    "/css/ai.css?v=V.26UD20.74",
+    "/css/novokitezhgrad.css?v=V.26UD20.74",
+    "/js/main.js?v=V.26UD20.74",
+    "/js/appstore.js?v=V.26UD20.74",
+    "/js/tools.js?v=V.26UD20.74",
+    "/js/ai-docs.js?v=V.26UD20.74",
+    "/js/ai.js?v=V.26UD20.74",
+    "/js/novokitezhgrad.js?v=V.26UD20.74",
 ];
 
 self.addEventListener("install", (event) => {
@@ -49,10 +53,10 @@ self.addEventListener("fetch", (event) => {
     if (url.origin !== self.location.origin) return;
     if (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/media/")) return;
 
-    // 页面导航：直连网络，绝不拦截 301 重定向，也不会把其他路径错兜底成首页
+    // 页面导航：直连网络并绕过 HTTP 缓存，绝不拦截 301 重定向，也不会把其他路径错兜底成首页
     if (req.mode === "navigate" || req.destination === "document") {
         event.respondWith(
-            fetch(req)
+            fetch(req, { cache: "no-store" })
                 .then((res) => {
                     if (res && res.status === 200 && !res.redirected && res.type === "basic") {
                         const copy = res.clone();
