@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.14" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.14" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.15" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.15" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.14" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.15" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.14" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.15" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.14" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.15" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.14" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.14" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.15" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.15" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -198,14 +198,77 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.14</span>
-            <span class="cl-count">共 55 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.15</span>
+            <span class="cl-count">共 56 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.15</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 240：底部输入区滚动自动隐藏、思考动画对齐网页与写网页自动执行预览</h2>
+                <p class="cl-summary">Canary Build 240：底部输入区整组支持滚轮向下自动隐藏、向上滑回与手动上浮按钮；思考动画对齐 ChengGe AI 网页；写网页任务自动进入执行模式，模型只回代码时自动写入工作区、生成步骤卡片并打开预览；长代码卡片展开不再跳回收起；流式指标实时刷新；侧边栏去掉横向滚动条并优化折叠按钮。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        C.AI Novokitezhgrad
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>底部输入区整组（计划条、输入框、模式条、指标）支持自动隐藏：滚轮向下从底部滑出隐藏并显示「展开输入框」按钮；滚轮向上或点击按钮从底部滑回，触摸滑动同步支持。</li><li>自动隐藏仅在聊天可滚动且未在输入框输入时生效；欢迎页与新对话自动显示；隐藏时暂停整组点击响应并降低底部模糊。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        优化
+                        <span class="cl-group-num">6</span>
+                    </h3>
+                    <ul>
+                        <li>思考动画对齐 ChengGe AI 网页：呼吸光球、流光渐变文字、0.1 秒实时计时与跳动圆点；完成后切为「已深度思考 Xs」，正文默认展开可折叠。</li><li>长代码文件卡片流式更新时保留展开状态与滚动位置，不再跳回收起；流式与完成阶段不再重播卡片入场动画。</li><li>流式期间实时刷新速度、Token 与上下文；缓存命中在真实用量返回前显示 --，完成后显示真实命中率。</li><li>写网页 / 文件类请求在问答模式下自动切换执行模式；执行模式下模型只回代码时自动写入工作区、生成写入与打开预览步骤卡片并打开右侧预览。</li><li>侧边栏移除横向滚动条；折叠按钮改为与卡片圆角同心的 30px 圆形液态玻璃按钮。</li><li>外观设置即时保存；GPT-6.1 Sol 恢复可用；构建自动升级到 Build 240 并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        官网
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>下载卡片、主页横幅、独立更新日志与频道清单同步显示 Build 240。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>Service Worker 以 updateViaCache none 注册并主动检查更新，页面导航改用 no-store，更新后不再长时间停留在旧顶栏与旧缓存。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -257,7 +320,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -309,7 +372,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -2372,8 +2435,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.14"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.14" defer></script>
+    <script src="/js/main.js?v=V.26UD21.15"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.15" defer></script>
     
     
     
