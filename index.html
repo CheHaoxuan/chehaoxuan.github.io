@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.24" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.24" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.27" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.27" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.24" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.27" />
     <script>
 (function () {
     try {
@@ -30,14 +30,14 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.24" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.27" />
 
 
 
 
 
 
-<link rel="stylesheet" href="/css/stories.css?v=V.26UD21.24" />
+<link rel="stylesheet" href="/css/stories.css?v=V.26UD21.27" />
 
 
 
@@ -89,7 +89,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.24" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.24" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.27" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.27" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -188,6 +188,30 @@
             <button id="ap-glass-switch" class="ap-ios-switch" type="button" role="switch" aria-checked="true" aria-label="液态玻璃折射"><span class="ap-ios-knob"></span></button>
         </div>
     </div>
+    <div class="ap-settings-group ap-vol-group">
+        <div class="ap-settings-row ap-vol-head">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">网页音量</span>
+                <span class="ap-settings-sub">控制背景音乐音量，点击喇叭可静音</span>
+            </div>
+            <span id="ap-volume-pct" class="ap-settings-val">85%</span>
+        </div>
+        <div class="ap-cc-volume">
+            <button id="ap-volume-mute" class="ap-cc-ico-btn" type="button" title="静音" aria-label="静音" aria-pressed="false"><i id="ap-volume-ico" class="fa-solid fa-volume-high"></i></button>
+            <input id="ap-volume-slider" class="ap-cc-slider" type="range" min="0" max="100" step="1" value="85" aria-label="网页音量" />
+        </div>
+    </div>
+    <div id="ap-bgm-settings" class="ap-settings-group ap-bgm-group">
+        <div class="ap-settings-row ap-bgm-head">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">背景音乐</span>
+                <span class="ap-settings-sub">按地区分类，选择地区即播放；多曲目地区自动续播</span>
+            </div>
+        </div>
+        <div id="ap-bgm-regions" class="ap-bgm-regions" role="tablist" aria-label="背景音乐地区"></div>
+        <div id="ap-bgm-tracks" class="ap-bgm-tracks" role="list" aria-label="曲目列表"></div>
+        <div class="ap-bgm-foot">点击当前曲目可暂停或继续，主页右下角音乐按钮同步控制。</div>
+    </div>
 </div>
 
     <main id="ap-main">
@@ -253,8 +277,8 @@
     <div class="ap-container">
         <div class="ap-city-banner ap-reveal">
             <div class="ap-city-media">
-                <video id="ap-city-video" class="ap-city-video" muted loop playsinline webkit-playsinline preload="metadata" poster="/media/novokitezhgrad-city-poster.jpg?v=V.26UD21.24" aria-hidden="true">
-                    <source src="/media/novokitezhgrad-city.mp4?v=V.26UD21.24" type="video/mp4" />
+                <video id="ap-city-video" class="ap-city-video" muted loop playsinline webkit-playsinline preload="metadata" poster="/media/novokitezhgrad-city-poster.jpg?v=V.26UD21.27" aria-hidden="true">
+                    <source src="/media/novokitezhgrad-city.mp4?v=V.26UD21.27" type="video/mp4" />
                 </video>
                 <div class="ap-city-media-fade" aria-hidden="true"></div>
             </div>
@@ -264,11 +288,13 @@
                 <p>名字来自一座想象中的北境城市：晶石像森林一样拔地而起，长桥灯火与极光穿过峡谷。我们把这份对幻想世界的敬意，放进桌面上的一方工作台。</p>
                 <div class="ap-city-actions">
                     <a class="ap-city-link" href="/novokitezhgrad/">前往 Novokitezhgrad <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></a>
-                    <span class="ap-city-note"><i class="fa-solid fa-music" aria-hidden="true"></i> BGM 每 5 分钟播放一次</span>
+                    <span class="ap-city-note"><i class="fa-solid fa-music" aria-hidden="true"></i> BGM 可在右上角设置中切换地区、曲目与音量</span>
                 </div>
             </div>
         </div>
-        <audio id="ap-city-bgm" preload="none" src="/media/novokitezhgrad-city-bgm.m4a?v=V.26UD21.24"></audio>
+        
+        <audio id="ap-city-bgm" preload="none"></audio>
+        <script id="ap-bgm-data" type="application/json">{"defaultSource":"novokitezhgrad","regions":[{"id":"novokitezhgrad","name":"新基捷城","icon":"fa-gem","cycle":false,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD21.27","dur":120}]},{"id":"nodkrai","name":"挪德卡莱","icon":"fa-moon","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD21.27","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD21.27","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD21.27","dur":95},{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/nodkrai-soul-and-sand.m4a?v=V.26UD21.27","dur":103},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD21.27","dur":185}]},{"id":"snezhnaya","name":"至冬","icon":"fa-snowflake","cycle":true,"tracks":[{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD21.27","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD21.27","dur":82}]}]}</script>
     </div>
 </section>
 
@@ -1179,11 +1205,11 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.24"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.24" defer></script>
+    <script src="/js/main.js?v=V.26UD21.27"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.27" defer></script>
     
     
-    <script src="/js/stories.js?v=V.26UD21.24"></script>
+    <script src="/js/stories.js?v=V.26UD21.27"></script>
     
     
     
