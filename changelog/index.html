@@ -8,13 +8,13 @@
     <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.59" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD20.59" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD20.61" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD20.61" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.59" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD20.61" />
     <script>
 (function () {
     try {
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.59" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD20.61" />
 
 
 
@@ -38,7 +38,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.59" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD20.61" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -174,14 +174,74 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.59</span>
-            <span class="cl-count">共 39 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD20.61</span>
+            <span class="cl-count">共 41 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.61</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>公益通道错误中文提示与站内自动兜底</h2>
+                <p class="cl-summary">GPT-6 Astra 公益站上游返回 503 / 限流等异常时显示中文提示；已口令解锁的用户在「自动 / 深入分析 / 代码工程」模式下遇到公益通道不可用会自动回退站内通道，避免对话直接失败。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">GPT-6 Astra</span><span class="cl-tag">稳定性</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        修复
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>Worker 代理把上游 Service temporarily unavailable、限流、额度不足等英文错误转换为中文提示（如「GPT-6 Astra 公益通道暂时不可用，请稍后重试或切换其他模型」）。</li><li>已解锁用户在自动 / 深入分析 / 代码工程模式遇到公益通道网络错误或非 2xx 响应时，自动改用站内通道按原模式重试；直接选中 GPT-6 Astra 模型或未解锁用户仍展示公益通道错误提示。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD20.60</span>
+                    <span class="cl-date">2026-12-20</span>
+                    
+                </div>
+                <h2>GPT-6 Astra 接管文字模式路由，思考程度独立弹层与 Gemini 不稳定标签</h2>
+                <p class="cl-summary">「自动」「深入分析」「代码工程」等文字模式在限免期内优先使用 GPT-6 Astra（保持在推荐模型首位），不再默认落到 DeepSeek；思考程度拆成独立的 Codex 风格液态玻璃滑杆弹层；Gemini 系列模型列表加上「不稳定」警示标签。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">ChengGe AI</span><span class="cl-tag">GPT-6 Astra</span><span class="cl-tag">UI 优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        优化
+                        <span class="cl-group-num">5</span>
+                    </h3>
+                    <ul>
+                        <li>「自动」「更深入的分析」「代码和复杂工作（代码工程）」等文字模式在 2026-12-31 限免期内直接路由到 GPT-6 Astra（随思考等级传递 reasoning.effort），不再默认路由到 DeepSeek；到期后自动回退原站内路由。</li><li>带图片的消息仍交给站内多模态路由，自动模式识图不受影响；单独选中 GPT-6 Astra 发图仍提示该公益通道暂不支持图片。</li><li>思考程度按钮（⚡ 低 / 中 / 高）从模型选择菜单底部独立出来，点击弹出 Codex 风格液态玻璃小卡片：大号当前档位 + 说明文字 + 可点击 / 拖动滑杆与三档快捷按钮，滑块平移带缓动，复用模型菜单同一套展开 / 收起缩放动画。</li><li>模型列表中的 Gemini 系列模型统一加琥珀色「不稳定」提示标签（移动端仍保留显示），提示该通道近期波动较多、如遇失败可切换其他模型。</li><li>模型菜单底部仅保留键盘操作提示，不再混入思考等级按钮；GPT-6 Astra 继续置顶推荐模型。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -222,7 +282,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -252,7 +312,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -1648,8 +1708,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD20.59"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD20.59" defer></script>
+    <script src="/js/main.js?v=V.26UD20.61"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD20.61" defer></script>
     
     
     
