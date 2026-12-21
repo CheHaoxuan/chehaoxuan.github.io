@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.53" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.53" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.54" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.54" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.53" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.54" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.53" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.54" />
 
 
 
@@ -52,7 +52,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.53" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.54" />
 
 
 
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.53" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.53" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.54" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.54" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -247,14 +247,77 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.53</span>
-            <span class="cl-count">共 81 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.54</span>
+            <span class="cl-count">共 82 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.54</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 254：退出确认覆盖红点/⌘W、上下文详情与压缩确认、强制打断思考插话与 Working 进度</h2>
+                <p class="cl-summary">C.AI Novokitezhgrad 2.1.1 canary（Build 254）：原生 performClose 拦截让红点 / ⌘W / ⌘Q 在任务运行时都会弹出退出确认；上下文占用改为弹出详情面板，需再点「压缩」才会压缩；思考中发送插话会强制打断当前请求并立即带插话重发；Working 行实时显示已思考/已生成字数与 tok；修复插话时输入框圆角。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">新增</span><span class="cl-tag">修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        C.AI Novokitezhgrad Build 254
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>修复红点 / ⌘W 直接关闭窗口不弹确认并留在后台：swizzle NSWindow performClose: 在关闭前询问前端，有任务时弹确认并阻止关窗，空闲或确认后通过 confirmQuit 正常退出。</li><li>退出允许标记持久化，避免终止过程中被再次拦截；隔离实例空闲退出实测通过。</li><li>修复插话时输入框圆角：有插话队列时给输入框添加 has-steer 类，圆角切为 26px、内边距与插话条对齐，发送/停止按钮不再贴到胶囊边缘。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        上下文详情与压缩
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>点击上下文占用圆环弹出详情面板：占用百分比、估算 tokens / 128k、消息条数、进度条与系统提示/用户消息/助手回复/思考过程/工具结果五类明细。</li><li>面板内提供单独的「压缩」按钮，二次确认才执行压缩；点击外部或 Esc 关闭，对话较短时按钮禁用。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        强制打断思考插话与进度
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>模型思考/流式生成期间发送插话，立即 abort 当前请求并回滚本步骤半截输出，自动携带【用户插话】重新请求下一步；停止按钮仍能终止整轮。</li><li>Working 行实时显示「已思考 N 字 · 已生成 M 字 · ≈ T tok · Xs」，每 0.5 秒刷新。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        版本同步
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>官网下载卡片、主页横幅、独立更新日志与频道清单同步升级到 Build 254，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -295,7 +358,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -336,7 +399,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -3564,8 +3627,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.53"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.53" defer></script>
+    <script src="/js/main.js?v=V.26UD21.54"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.54" defer></script>
     
     
     
