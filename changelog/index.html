@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.48" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.48" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.49" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.49" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.49" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.48" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.49" />
 
 
 
@@ -52,7 +52,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.48" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.49" />
 
 
 
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.48" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.48" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.49" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.49" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -247,14 +247,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.48</span>
-            <span class="cl-count">共 76 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.49</span>
+            <span class="cl-count">共 77 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.49</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 249：输入框上方渐近模糊、文件快速访问按钮与预览缩放修复</h2>
+                <p class="cl-summary">C.AI Novokitezhgrad 2.1.1 canary（Build 249，含 Build 248）：取消输入框自动隐藏与「展开输入框」按钮，改为在输入区上方做渐近模糊与渐隐；聊天中的本地文件 Markdown 链接渲染为可点击的快速访问按钮；侧边 HTML 预览在窄面板按 600px 虚拟宽度等比缩放、宽窗口自动加宽检查器，修复幻灯片文字与页脚重叠。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">修复</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        C.AI Novokitezhgrad Build 249
+                        <span class="cl-group-num">5</span>
+                    </h3>
+                    <ul>
+                        <li>取消输入框自动隐藏：删除滚轮/触摸隐藏与「展开输入框」按钮，计划条、输入框、模式条与指标始终停靠底部。</li><li>底部渐近模糊层跟随输入区实际高度并向上延伸 88px，输入区背后强模糊渐隐并向上平滑淡出，对话文字不再贯穿到底或叠在计划条上；深色/浅色主题分别适配，消息底部留白与回到底部按钮同步跟随输入区高度。</li><li>Markdown 本地文件链接修复：支持 [label](file.pptx)、[label](./preview.html) 等相对路径，渲染为带文件类型图标、可点击的快速访问按钮，点击直接打开侧边预览；外部链接保持普通链接样式。</li><li>侧边 HTML 预览修复：预览区宽度不足 600px 时按 600px 虚拟视口渲染并等比缩放铺满面板，窄栏下幻灯片文字换行溢出、与页脚重叠的问题消失；移动端 375px 视口保持原生显示。</li><li>宽窗口（≥1500px）首次打开 HTML 预览时自动将检查器宽度从 420px 加宽到 600px，文字更清晰，仍可手动拖动；保留液态玻璃与预览编辑/源码切换。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        版本同步
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>官网下载卡片、主页横幅、独立更新日志与频道清单同步升级到 Build 249，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -306,7 +347,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -347,7 +388,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -3359,8 +3400,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.48"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.48" defer></script>
+    <script src="/js/main.js?v=V.26UD21.49"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.49" defer></script>
     
     
     
