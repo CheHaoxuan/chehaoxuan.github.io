@@ -372,7 +372,7 @@
                 return prepareComments(doc, targetUrl.href);
             }).then(function () {
                 if (window.CheDownloads && window.CheDownloads.refresh) window.CheDownloads.refresh();
-                if (window.CheVisitorStats && window.CheVisitorStats.refresh) window.CheVisitorStats.refresh();
+                if (!window.CheTrackHit && window.CheVisitorStats && window.CheVisitorStats.refresh) window.CheVisitorStats.refresh();
                 ensurePageScrollable();
                 try { window.dispatchEvent(new Event("load")); } catch (e) {}
                 ensurePageScrollable();
