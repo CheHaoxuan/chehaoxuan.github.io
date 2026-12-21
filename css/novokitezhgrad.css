@@ -25,8 +25,16 @@ html[data-theme="dark"] .nkl {
 .nkl-crumb-ico { border-radius: 6px; display: block; height: 20px; object-fit: contain; width: 20px; }
 .nkl-crumb:hover { color: var(--nkl-ink); opacity: 0.82; }
 .nkl-crumb i { font-size: 11px; opacity: 0.7; }
-.nkl-top-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.nkl-top-links { align-items: center; display: flex; gap: 22px; flex-wrap: wrap; }
 .nkl-top-links a { color: var(--nkl-sub); position: relative; text-decoration: none; transition: color 0.2s ease; }
+.nkl-lang-btn {
+    align-items: center; background: var(--nkl-soft); border: 1px solid var(--nkl-line); border-radius: 999px;
+    color: var(--nkl-sub); cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 600;
+    gap: 5px; line-height: 1; padding: 6px 10px; transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.nkl-lang-btn:hover { background: var(--nkl-card); border-color: rgba(128, 140, 160, 0.36); color: var(--nkl-ink); }
+.nkl-lang-btn i { font-size: 12px; opacity: 0.8; }
+.nkl-lang-btn:focus-visible { outline: 2px solid #4c9fff; outline-offset: 2px; }
 .nkl-top-links a::after {
     background: currentColor; border-radius: 2px; bottom: -3px; content: ""; height: 1.5px; left: 0; position: absolute;
     right: 0; transform: scaleX(0); transform-origin: left; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /submit/
+Disallow: /submit-book/
+
+Sitemap: https://chechehx.cn/sitemap.xml
