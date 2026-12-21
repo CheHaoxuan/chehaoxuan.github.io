@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-V.26UD21.61";
+const CACHE_NAME = "che-terminal-pwa-V.26UD21.62";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
@@ -9,17 +9,17 @@ const PRECACHE_URLS = [
     "/about/",
     "/novokitezhgrad/",
     "/novokitezhgrad/changelog/",
-    "/css/apple.css?v=V.26UD21.61",
-    "/css/appstore.css?v=V.26UD21.61",
-    "/css/tools.css?v=V.26UD21.61",
-    "/css/ai.css?v=V.26UD21.61",
-    "/css/novokitezhgrad.css?v=V.26UD21.61",
-    "/js/main.js?v=V.26UD21.61",
-    "/js/appstore.js?v=V.26UD21.61",
-    "/js/tools.js?v=V.26UD21.61",
-    "/js/ai-docs.js?v=V.26UD21.61",
-    "/js/ai.js?v=V.26UD21.61",
-    "/js/novokitezhgrad.js?v=V.26UD21.61",
+    "/css/apple.css?v=V.26UD21.62",
+    "/css/appstore.css?v=V.26UD21.62",
+    "/css/tools.css?v=V.26UD21.62",
+    "/css/ai.css?v=V.26UD21.62",
+    "/css/novokitezhgrad.css?v=V.26UD21.62",
+    "/js/main.js?v=V.26UD21.62",
+    "/js/appstore.js?v=V.26UD21.62",
+    "/js/tools.js?v=V.26UD21.62",
+    "/js/ai-docs.js?v=V.26UD21.62",
+    "/js/ai.js?v=V.26UD21.62",
+    "/js/novokitezhgrad.js?v=V.26UD21.62",
 ];
 
 self.addEventListener("install", (event) => {
