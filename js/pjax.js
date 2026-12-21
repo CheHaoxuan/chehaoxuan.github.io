@@ -3,6 +3,7 @@
     "use strict";
     if (!window.fetch || !window.history || !window.DOMParser || !window.Promise) return;
     window.ChePjaxBooted = true;
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
 
     var nativeAdd = EventTarget.prototype.addEventListener;
     var nativeRemove = EventTarget.prototype.removeEventListener;
@@ -198,6 +199,13 @@
         var newMain = doc.getElementById("ap-main");
         var curMain = document.getElementById("ap-main");
         if (!newMain || !curMain) throw new Error("missing #ap-main");
+        document.documentElement.classList.remove("as-gutter", "nkl-js", "st-story-open", "modal-open");
+        document.body.classList.remove("st-story-open", "modal-open");
+        document.documentElement.style.overflow = "";
+        document.documentElement.style.position = "";
+        document.body.style.overflow = "";
+        document.body.style.position = "";
+        document.body.style.height = "";
         curMain.innerHTML = newMain.innerHTML;
         Array.prototype.forEach.call(curMain.querySelectorAll("script"), function (old) {
             var sc = document.createElement("script");
@@ -222,9 +230,7 @@
             else document.body.appendChild(c);
         });
         document.body.setAttribute("data-page-type", (doc.body && doc.body.getAttribute("data-page-type")) || "");
-        document.documentElement.classList.remove("as-gutter", "nkl-js", "st-story-open");
-        document.body.classList.remove("st-story-open");
-        document.body.style.overflow = "";
+        if (document.getElementById("ap-main") && document.querySelector("#ap-main .nkl")) document.documentElement.classList.add("nkl-js");
         var newHtmlClass = doc.documentElement.getAttribute("class") || "";
         if (/\bnkl-js\b/.test(newHtmlClass)) document.documentElement.classList.add("nkl-js");
     }
@@ -304,7 +310,11 @@
             syncMeta(doc);
             swapContent(doc);
             if (window.CheTrackHit) { try { window.CheTrackHit(); } catch (e) {} }
-            window.scrollTo(0, 0);
+            try {
+                document.documentElement.style.scrollBehavior = "auto";
+                window.scrollTo(0, 0);
+                document.documentElement.style.scrollBehavior = "";
+            } catch (e) { window.scrollTo(0, 0); }
             if (window.CheTheme && window.CheTheme.set) {
                 try { window.CheTheme.set(window.CheTheme.get()); } catch (e) {}
             }
