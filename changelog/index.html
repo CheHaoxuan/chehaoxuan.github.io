@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.55" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.55" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.56" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.56" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.55" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.56" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.55" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.56" />
 
 
 
@@ -52,7 +52,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.55" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.56" />
 
 
 
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.55" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.55" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.56" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.56" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -247,14 +247,66 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.55</span>
-            <span class="cl-count">共 83 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.56</span>
+            <span class="cl-count">共 84 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.56</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 256：插话转为正常消息、输入框圆角动画与全局动画补全</h2>
+                <p class="cl-summary">C.AI Novokitezhgrad 2.1.1 canary（Build 256）：插话完成后不再只是临时芯片，而是结束被打断的助手消息、插入正常用户消息气泡并新建助手回复；输入框圆角改为 25px↔28px 弹簧插值并同步内边距/高光边框/阴影；补全按钮、标签、弹窗、弹出菜单、工具卡片、计划步骤、检查器与插话芯片的全局动画。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">新增</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        C.AI Novokitezhgrad Build 256
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>插话注入时结束当前助手消息（空消息移除，已有正文/思考/工具卡保留），为每条插话追加正常用户消息（interjection 标记、可复制/编辑重发、弹性入场气泡），再创建新的助手消息继续输出；待发送芯片只保留尚未注入的插话。</li><li>插话用户消息写入 apiMsgs、conv.msgs 与本地存储，重开 App 后保持正常消息顺序。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        动画补全
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>输入框基础圆角 25px、展开态 28px，border-radius 与 padding 0.38s 弹簧过渡，::before 描边同步过渡，替换原先 999px 截断造成的瞬间跳变。</li><li>插话/附件芯片弹性入场与悬停上浮、关闭按钮放大；发送/停止、附件、联网、模型、模式、上下文、思考档位按钮统一悬停上浮/按压缩放，插话态发送按钮增加蓝色光环。</li><li>弹出菜单、模态窗与面板弹性入场；消息操作条、工具展开内容、检查器条目依次淡入；计划与上下文进度条平滑宽度过渡；Diff/检查点卡片悬停高亮；计划进行中步骤轻移。</li><li>全部新动画在 prefers-reduced-motion 下自动禁用。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        版本同步
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>官网下载卡片、主页横幅、独立更新日志与频道清单同步升级到 Build 256，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -295,7 +347,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -358,7 +410,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -3668,8 +3720,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.55"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.55" defer></script>
+    <script src="/js/main.js?v=V.26UD21.56"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.56" defer></script>
     
     
     
