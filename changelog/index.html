@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.45" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.45" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.46" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.46" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.45" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.46" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.45" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.46" />
 
 
 
@@ -52,7 +52,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.45" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.46" />
 
 
 
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.45" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.45" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.46" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.46" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -247,7 +247,7 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.45</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.46</span>
             <span class="cl-count">共 74 次更新记录</span>
         </div>
     </header>
@@ -258,11 +258,11 @@
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
-                    <span class="cl-ver">V.26UD21.45</span>
+                    <span class="cl-ver">V.26UD21.46</span>
                     <span class="cl-date">2026-12-21</span>
                     
                 </div>
-                <h2>App 2.1.1 Canary（Build 245）、官网英文版、Insider 免口令与顶部滑块</h2>
+                <h2>App 2.1.1 Canary（Build 245）、官网英文版、Insider 免口令与顶部可拖动滑块</h2>
                 <p class="cl-summary">C.AI Novokitezhgrad 升级 2.1.1 canary（Build 245）：修复写代码时窗口卡住、细光标与流光带动画、Working 计时、减少重复请求并让搜索带上下文；官网新增中英文切换、顶部导航滑动胶囊与设置背景高斯模糊；Che&#39;s App Store Insider 取消访问口令，Canary / Preview 可直接下载；补充 SEO 元数据、JSON-LD、robots 与 sitemap。</p>
                 
                 <div class="cl-tags">
@@ -278,6 +278,17 @@
                     </h3>
                     <ul>
                         <li>修复流式写代码时点击长代码卡片无法展开、整个聊天窗口像冻住：展开或交互期间延后 DOM 重绘并保留展开状态，流式结束后仍可正常滚动与复制。</li><li>模型请求通道回退收紧为仅 404 / 405 / 501 时尝试 /api/chat，移除错误分支中的二次请求，避免同一消息在统计后台重复出现多遍。</li><li>流式输出光标改为网页版同款 2.5px 细竖线，持续闪烁且跟在最后一段文字末尾，不再闪两下消失。</li><li>助手回答气泡底部新增蓝紫粉流光带；新增 Working 实时状态行与每秒计时，展示当前工具或思考阶段。</li><li>执行模式提示词改为「做一步看一步」：每完成一步立即更新计划并汇报下一步；大内容流式节流提高到 180ms。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        断线与稳定性
+                        <span class="cl-group-num">2</span>
+                    </h3>
+                    <ul>
+                        <li>排查 App 断线日志确认报错为 Load failed，且发生在长思考/长输出步骤约 60 秒无新数据之后：Jarvis 代理 Worker 增加每 8 秒 SSE 心跳注释，连接建立即先发送心跳，长思考静默期间不再被 WebKit 判定断线。</li><li>网页端 AI 的 90 秒空闲计时改为任意流式 chunk（含心跳）都会重置，与 App 共用同一稳定通道；Worker 路由与模型转换保持不变。</li>
                     </ul>
                 </section>
                 
@@ -299,7 +310,7 @@
                         <span class="cl-group-num">3</span>
                     </h3>
                     <ul>
-                        <li>Che&#39;s App Store Insider 取消访问口令：打开 Insider 分区即可直接查看并安装 Canary / Preview，与官网下载入口保持一致。</li><li>Novokitezhgrad 官网新增中英文切换（顶部 EN / 中文按钮，偏好保存在本机），标题、描述、FAQ 与下载说明同步英文。</li><li>顶部导航改为液态玻璃胶囊容器，激活项带弹簧滑块：点击其他 tab 时滑块先滑到目标项再跳转页面，打开 Explore 菜单时滑块也会滑到按钮上；打开全站设置时背景改为高斯模糊 + 半透明遮罩。</li>
+                        <li>Che&#39;s App Store Insider 取消访问口令：打开 Insider 分区即可直接查看并安装 Canary / Preview，与官网下载入口保持一致。</li><li>Novokitezhgrad 官网新增中英文切换（顶部 EN / 中文按钮，偏好保存在本机），标题、描述、FAQ 与下载说明同步英文。</li><li>顶部导航改为液态玻璃胶囊容器，统一 36px 容器 / 28px 条目 / 12.5px 字号与 11px 左右内边距，Chat with 胶囊高度对齐；激活项带弹簧滑块，点击其他 tab 时滑块先滑到目标项再跳转页面，打开 Explore 菜单时滑块也会滑到按钮上；支持按住滑块左右拖动，松手吸附到最近 tab 并跳转；打开全站设置时背景改为高斯模糊 + 半透明遮罩。</li>
                     </ul>
                 </section>
                 
@@ -3255,8 +3266,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.45"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.45" defer></script>
+    <script src="/js/main.js?v=V.26UD21.46"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.46" defer></script>
     
     
     
