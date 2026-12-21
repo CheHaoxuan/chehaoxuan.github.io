@@ -375,13 +375,30 @@
     }
     function scheduleRefraction() { if (refractRaf) return; refractRaf = requestAnimationFrame(function () { refractRaf = 0; updateRefraction(); }); }
 
+    function rebuildRefraction() {
+        var df = document.getElementById("nklDockFilter"); if (df) df.removeAttribute("data-size");
+        var pf = document.getElementById("nklPillFilter"); if (pf) pf.removeAttribute("data-size");
+        scheduleRefraction();
+    }
+
     var m = location.search.match(/[?&]platform=(macos|windows|android)/i);
     activate(m ? m[1].toLowerCase() : "macos", false, true);
     setTimeout(function () { syncPill(false); updateRefraction(); }, 120);
     setTimeout(function () { syncPill(false); updateRefraction(); }, 420);
     window.addEventListener("resize", function () { syncPill(false); scheduleRefraction(); });
-    document.addEventListener("che-glass-change", scheduleRefraction);
-    try { new MutationObserver(scheduleRefraction).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
+    document.addEventListener("che-glass-change", rebuildRefraction);
+    var lastTheme = document.documentElement.getAttribute("data-theme");
+    try {
+        new MutationObserver(function () {
+            var t = document.documentElement.getAttribute("data-theme");
+            if (t === lastTheme) return;
+            lastTheme = t;
+            rebuildRefraction();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    } catch (e) {}
     if (window.ResizeObserver) { try { new ResizeObserver(scheduleRefraction).observe(dockNav); } catch (e) {} }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { syncPill(false); updateRefraction(); });
+    }
     window.addEventListener("load", function () { syncPill(false); updateRefraction(); });
 })();

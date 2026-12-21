@@ -17,7 +17,7 @@
         "cl.dockWrap": "Changelog platform navigation",
         "cl.dockAria": "Changelog platforms",
         "cl.tabAria": "${platform} changelog",
-        "cl.desc.macos": "Stable · Preview · Canary channels",
+        "cl.desc.macos": "Stable / Preview / Canary channels",
         "cl.desc.windows": "Native portable client for Windows 10/11",
         "cl.desc.android": "Native mobile client for Android 7.0+",
         "cl.empty": "No changelog entries for this platform yet.",
