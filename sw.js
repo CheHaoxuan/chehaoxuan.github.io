@@ -1,4 +1,4 @@
-const CACHE_NAME = "che-terminal-pwa-V.26UD21.60";
+const CACHE_NAME = "che-terminal-pwa-V.26UD21.61";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
@@ -9,17 +9,17 @@ const PRECACHE_URLS = [
     "/about/",
     "/novokitezhgrad/",
     "/novokitezhgrad/changelog/",
-    "/css/apple.css?v=V.26UD21.60",
-    "/css/appstore.css?v=V.26UD21.60",
-    "/css/tools.css?v=V.26UD21.60",
-    "/css/ai.css?v=V.26UD21.60",
-    "/css/novokitezhgrad.css?v=V.26UD21.60",
-    "/js/main.js?v=V.26UD21.60",
-    "/js/appstore.js?v=V.26UD21.60",
-    "/js/tools.js?v=V.26UD21.60",
-    "/js/ai-docs.js?v=V.26UD21.60",
-    "/js/ai.js?v=V.26UD21.60",
-    "/js/novokitezhgrad.js?v=V.26UD21.60",
+    "/css/apple.css?v=V.26UD21.61",
+    "/css/appstore.css?v=V.26UD21.61",
+    "/css/tools.css?v=V.26UD21.61",
+    "/css/ai.css?v=V.26UD21.61",
+    "/css/novokitezhgrad.css?v=V.26UD21.61",
+    "/js/main.js?v=V.26UD21.61",
+    "/js/appstore.js?v=V.26UD21.61",
+    "/js/tools.js?v=V.26UD21.61",
+    "/js/ai-docs.js?v=V.26UD21.61",
+    "/js/ai.js?v=V.26UD21.61",
+    "/js/novokitezhgrad.js?v=V.26UD21.61",
 ];
 
 self.addEventListener("install", (event) => {
@@ -51,7 +51,25 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
-    if (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/media/")) return;
+    const isBgmAudio = url.pathname === "/media/novokitezhgrad-city-bgm.m4a" || url.pathname.startsWith("/media/bgm/");
+    if (url.pathname.startsWith("/downloads/") || (url.pathname.startsWith("/media/") && !isBgmAudio)) return;
+
+    // 背景音乐：缓存优先，保证切换页面时从本地缓存瞬时开始播放
+    if (isBgmAudio) {
+        event.respondWith(
+            caches.match(req).then((cached) => {
+                if (cached) return cached;
+                return fetch(req).then((res) => {
+                    if (res && res.status === 200 && res.type === "basic") {
+                        const copy = res.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+                    }
+                    return res;
+                }).catch(() => cached);
+            })
+        );
+        return;
+    }
 
     // 页面导航：直连网络并绕过 HTTP 缓存，绝不拦截 301 重定向，也不会把其他路径错兜底成首页
     if (req.mode === "navigate" || req.destination === "document") {
