@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.57" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.57" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.58" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.58" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.57" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.58" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.57" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.58" />
 
 
 
@@ -52,7 +52,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.57" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.58" />
 
 
 
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.57" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.57" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.58" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.58" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -247,14 +247,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.57</span>
-            <span class="cl-count">共 85 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.58</span>
+            <span class="cl-count">共 86 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.58</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 258：原生 NSAlert 退出确认与底部 tok/s、缓存命中实时刷新</h2>
+                <p class="cl-summary">C.AI Novokitezhgrad 2.1.1 canary（Build 258）：退出确认改用 macOS 原生 NSAlert 系统弹窗，⌘Q / ⌘W / 红点在任务运行时都会弹出系统警告框，空闲直接退出；底部指标 tok/s 改为滚动窗口实时速度，缓存命中率流式期间实时估算（~XX%）并在完成后切换真实值。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">修复</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        C.AI Novokitezhgrad Build 258
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>NKTweaks.m 重写退出询问：移除 JS 自定义弹窗依赖，改为 NSAlert 原生警告框（应用图标、标题、说明、退出 / 取消，Esc 取消）；applicationShouldTerminate:、windowShouldClose: 与 NSWindow performClose: 统一走原生询问。</li><li>通过 __nkHasActiveWork 判断忙碌状态，通过 __nkFlushBeforeQuit 在退出前强制持久化会话；允许终止标记保持粘性，避免终止流程中二次拦截；隔离副本实测忙碌时显示系统弹窗（窗口数 2）且取消后不退出。</li><li>底部每秒 Token 使用 0.42 秒滚动窗口估算并做指数平滑，流式思考/生成阶段实时变化，不再被上一轮速度覆盖；缓存命中率流式期间按历史命中率实时估算显示「~XX%」，完成后显示真实命中率，首次对话显示 --。</li><li>底部指标行每 0.5 秒主动刷新，与流式 patch 同时更新消耗 Token 与上下文百分比。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        版本同步
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>官网下载卡片、主页横幅、独立更新日志与频道清单同步升级到 Build 258，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -295,7 +336,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -347,7 +388,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -3761,8 +3802,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.57"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.57" defer></script>
+    <script src="/js/main.js?v=V.26UD21.58"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.58" defer></script>
     
     
     
