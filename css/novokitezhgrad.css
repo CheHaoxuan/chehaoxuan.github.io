@@ -555,55 +555,59 @@ html[data-theme="dark"] .nkl-footer-social a:hover { color: #7cc4ff; box-shadow:
 }
 
 
-/* Changelog platform tabs — Books / App Store floating liquid-glass dock style */
+/* Changelog platform switcher — floating Books / App Store liquid-glass dock */
+.nkl-cl-body { padding-bottom: 122px; }
 .nkl-cl-tabs {
     align-items: center; background: rgba(248, 251, 255, 0.42);
     -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.38); border-radius: 999px; isolation: isolate;
-    box-shadow: 0 20px 46px -18px rgba(10, 18, 38, 0.38), 0 6px 16px -8px rgba(10, 18, 38, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
-    display: flex; gap: 3px; margin: 0 auto 14px; max-width: 540px; padding: 6px; position: relative; width: calc(100% - 28px);
+    border: 1px solid rgba(255, 255, 255, 0.46); border-radius: 999px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 22px 54px -16px rgba(10, 18, 38, 0.42), 0 6px 18px -8px rgba(10, 18, 38, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+    display: flex; gap: 4px; isolation: isolate; left: 50%; max-width: calc(100vw - 24px); padding: 6px; position: fixed;
+    transform: translateX(-50%); z-index: 990;
 }
 .nkl-cl-tabs::before {
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.18) 34%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.26) 100%);
-    border-radius: inherit; content: ""; inset: 0; opacity: 0.72; padding: 1px; pointer-events: none; position: absolute; z-index: 3;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.18) 34%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.3) 100%);
+    border-radius: inherit; content: ""; inset: 0; opacity: 0.78; padding: 1px; pointer-events: none; position: absolute; z-index: 3;
 }
 html[data-theme="dark"] .nkl-cl-tabs {
-    background: rgba(22, 24, 30, 0.62); border-color: rgba(255, 255, 255, 0.085);
-    box-shadow: 0 24px 58px -16px rgba(0, 0, 0, 0.78), 0 6px 18px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.42);
+    background: rgba(22, 24, 30, 0.62); border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 24px 58px -16px rgba(0, 0, 0, 0.8), 0 6px 18px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.42);
 }
 html[data-theme="dark"] .nkl-cl-tabs::before { opacity: 0.42; }
 .nkl-cl-pill {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.22) 100%);
-    border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.08), 0 3px 10px -3px rgba(15, 23, 42, 0.24);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.13) 0%, rgba(15, 23, 42, 0.23) 100%);
+    border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.08), 0 4px 12px -3px rgba(15, 23, 42, 0.26);
     height: calc(100% - 12px); left: 0; opacity: 0; pointer-events: none; position: absolute; top: 6px;
-    transform: translate3d(0, 0, 0); transition: opacity 0.18s ease, box-shadow 0.22s ease, transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: translate3d(0, 0, 0); transition: opacity 0.18s ease, box-shadow 0.22s ease, transform 0.44s cubic-bezier(0.34, 1.42, 0.58, 1), width 0.44s cubic-bezier(0.34, 1.42, 0.58, 1);
     width: 0; will-change: transform, width; z-index: 1;
 }
-.nkl-cl-pill::after { border: 1px solid rgba(255, 255, 255, 0.28); border-radius: inherit; content: ""; inset: 3px; pointer-events: none; position: absolute; }
+.nkl-cl-pill::after { border: 1px solid rgba(255, 255, 255, 0.3); border-radius: inherit; content: ""; inset: 3px; pointer-events: none; position: absolute; }
 .nkl-cl-pill.is-ready { opacity: 1; }
 html[data-theme="dark"] .nkl-cl-pill {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.32) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 4px 12px -4px rgba(0, 0, 0, 0.55);
 }
 html[data-theme="dark"] .nkl-cl-pill::after { border-color: rgba(255, 255, 255, 0.085); }
 .nkl-cl-tab {
     align-items: center; background: transparent; border: none; border-radius: 999px; color: var(--nkl-sub); cursor: pointer;
-    display: inline-flex; flex: 1; font: 600 13px inherit; gap: 8px; justify-content: center; min-height: 42px; padding: 8px 12px; position: relative;
+    display: flex; flex-direction: column; font: 600 11px inherit; gap: 3px; height: 52px; justify-content: center; letter-spacing: 0.01em;
+    min-width: 104px; padding: 8px 16px 6px; position: relative; touch-action: none;
     transition: color 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); white-space: nowrap; z-index: 2;
+    -webkit-user-select: none; user-select: none;
 }
-.nkl-cl-tab i { font-size: 14px; transition: color 0.2s ease; }
+.nkl-cl-tab i { font-size: 18px; line-height: 1; transition: color 0.2s ease; }
 .nkl-cl-tab em {
-    background: rgba(15, 23, 42, 0.07); border-radius: 999px; color: var(--nkl-muted); font: 600 10.5px var(--mono, "SFMono-Regular", Menlo, monospace);
-    font-style: normal; min-width: 20px; padding: 2px 6px; text-align: center; transition: background-color 0.2s ease, color 0.2s ease;
+    background: rgba(15, 23, 42, 0.08); border-radius: 999px; color: var(--nkl-muted); font: 600 9px var(--mono, "SFMono-Regular", Menlo, monospace);
+    font-style: normal; line-height: 1; padding: 2px 5px; position: absolute; right: 9px; text-align: center; top: 6px; transition: background-color 0.2s ease, color 0.2s ease;
 }
-html[data-theme="dark"] .nkl-cl-tab em { background: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .nkl-cl-tab em { background: rgba(255, 255, 255, 0.09); }
 .nkl-cl-tab:hover:not(.is-active) { color: var(--nkl-ink); }
-.nkl-cl-tab:active { transform: scale(0.96); }
+.nkl-cl-tab:active { transform: scale(0.95); }
 .nkl-cl-tab.is-active { color: #0f172a; font-weight: 700; }
 .nkl-cl-tab.is-active i { color: #0066cc; }
-.nkl-cl-tab.is-active em { background: rgba(0, 102, 204, 0.12); color: #0066cc; }
+.nkl-cl-tab.is-active em { background: rgba(0, 102, 204, 0.13); color: #0066cc; }
 html[data-theme="dark"] .nkl-cl-tab.is-active { color: #f5f7fb; }
 html[data-theme="dark"] .nkl-cl-tab.is-active i { color: #8ec5ff; }
 html[data-theme="dark"] .nkl-cl-tab.is-active em { background: rgba(142, 197, 255, 0.18); color: #a9d6ff; }
@@ -618,10 +622,12 @@ html[data-theme="dark"] .nkl-cl-platform-head h2 i { color: #7cc4ff; }
 .nkl-cl-platform-head p { color: var(--nkl-muted); font-size: 12.5px; margin: 0; }
 .nkl-cl-empty { color: var(--nkl-muted); font-size: 14px; padding: 24px 0; text-align: center; }
 @media (max-width: 640px) {
-    .nkl-cl-tabs { padding: 5px; width: calc(100% - 20px); }
+    .nkl-cl-body { padding-bottom: 104px; }
+    .nkl-cl-tabs { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); gap: 3px; max-width: calc(100vw - 16px); padding: 5px; }
     .nkl-cl-pill { height: calc(100% - 10px); top: 5px; }
-    .nkl-cl-tab { gap: 5px; min-height: 38px; padding: 8px 6px; font-size: 12px; }
-    .nkl-cl-tab em { min-width: 18px; padding: 2px 4px; }
+    .nkl-cl-tab { font-size: 10.5px; gap: 2px; height: 48px; min-width: 84px; padding: 6px 10px 5px; }
+    .nkl-cl-tab i { font-size: 16px; }
+    .nkl-cl-tab em { font-size: 8.5px; padding: 1px 4px; right: 5px; top: 4px; }
     .nkl-cl-platform-head { margin-top: 20px; padding: 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) {

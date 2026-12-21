@@ -199,7 +199,7 @@
         var newMain = doc.getElementById("ap-main");
         var curMain = document.getElementById("ap-main");
         if (!newMain || !curMain) throw new Error("missing #ap-main");
-        document.documentElement.classList.remove("as-gutter", "nkl-js", "st-story-open", "modal-open");
+        document.documentElement.classList.remove("as-gutter", "as-dock-refract", "ai-page", "nkl-js", "st-story-open", "modal-open");
         document.body.classList.remove("st-story-open", "modal-open");
         document.documentElement.style.overflow = "";
         document.documentElement.style.position = "";
@@ -284,6 +284,26 @@
         return chain;
     }
 
+    function ensurePageScrollable() {
+        try {
+            var type = document.body.getAttribute("data-page-type") || "";
+            var html = document.documentElement, body = document.body;
+            if (type !== "ai") {
+                html.classList.remove("ai-page");
+                if (html.style.overflow === "hidden") html.style.overflow = "";
+                if (html.style.height) html.style.height = "";
+            }
+            var overlayOpen = type === "ai" || document.documentElement.classList.contains("st-story-open") ||
+                document.querySelector(".st-ov.open, #as-detail-page:not([hidden]), #in-detail.open, .bk-reader-open, .as-modal-backdrop.open, .nk-modal:not([hidden])");
+            if (!overlayOpen) {
+                if (body.style.overflow === "hidden") body.style.overflow = "";
+                if (body.style.height === "100%" || body.style.height === "100vh") body.style.height = "";
+                if (body.style.position === "fixed") { body.style.position = ""; body.style.top = ""; }
+            }
+        } catch (e) {}
+    }
+    window.CheEnsureScrollable = ensurePageScrollable;
+
     function navigate(href, opts) {
         opts = opts || {};
         var targetUrl;
@@ -328,7 +348,10 @@
                 return prepareComments(doc, targetUrl.href);
             }).then(function () {
                 if (window.CheDownloads && window.CheDownloads.refresh) window.CheDownloads.refresh();
+                ensurePageScrollable();
                 try { window.dispatchEvent(new Event("load")); } catch (e) {}
+                ensurePageScrollable();
+                setTimeout(ensurePageScrollable, 350);
                 window.dispatchEvent(new CustomEvent("ap:pjax", { detail: { path: location.pathname, url: location.href } }));
                 if (opts.restoreScroll != null) {
                     window.scrollTo(0, opts.restoreScroll);
