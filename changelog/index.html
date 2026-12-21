@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.46" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.46" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.47" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.47" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.46" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.47" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.46" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.47" />
 
 
 
@@ -52,7 +52,7 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.46" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.47" />
 
 
 
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.46" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.46" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.47" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.47" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -247,14 +247,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.46</span>
-            <span class="cl-count">共 74 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.47</span>
+            <span class="cl-count">共 75 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.47</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 246：修复顶部标题、Toast 与侧栏按钮三处重叠</h2>
+                <p class="cl-summary">C.AI Novokitezhgrad 2.1.1 canary（Build 246）：顶部居中标题按左右控件可用空间动态缩放并省略，不再压住额度胶囊；输入框隐藏时 Toast 自动移到「展开输入框」按钮上方；侧边栏品牌行下移避免与折叠/新建按钮重叠。配合 Jarvis 代理 Worker SSE 心跳，修复长思考约 60 秒无数据导致的 Load failed 断线。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">修复</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        C.AI Novokitezhgrad Build 246
+                        <span class="cl-group-num">5</span>
+                    </h3>
+                    <ul>
+                        <li>顶部居中对话标题：实时计算左、右控件之间的可用宽度与中心点，长标题显示省略号并在右侧较宽时自动左移；侧栏折叠、检查器开关、额度文字变化与窗口缩放都会重新计算。</li><li>Toast 提示定位：当输入框整组自动隐藏且「展开输入框」按钮显示时，Toast 固定在按钮上方，不再与「外观：跟随系统」等提示叠在一起。</li><li>侧边栏品牌行顶部留白从 42px 调整为 56px，折叠与新建圆形按钮不再与 Novokitezhgrad 品牌区重叠。</li><li>Jarvis 代理 Worker（stats.chechehx.cn / chechehx.cn/api/jarvis）增加 SSE 心跳：连接建立即发送注释帧，之后每 8 秒发送一次，长思考静默期间 WKWebView 与浏览器均不会因约 60 秒无数据判为断线。</li><li>历史断线日志确认 12:33–12:39 连续 5 次 Load failed 均发生在长步骤静默约 60 秒后；加入心跳后同一长任务完成并正常输出最终结果。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        版本同步
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>官网下载卡片、主页横幅、独立更新日志与频道清单同步升级到 Build 246，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -339,7 +380,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -369,7 +410,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -3266,8 +3307,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.46"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.46" defer></script>
+    <script src="/js/main.js?v=V.26UD21.47"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.47" defer></script>
     
     
     

@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.46" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.46" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.47" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.47" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.46" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.47" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.46" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.47" />
 
 
 
@@ -53,7 +53,7 @@
 
 
 
-<link rel="stylesheet" href="/css/novokitezhgrad.css?v=V.26UD21.46" />
+<link rel="stylesheet" href="/css/novokitezhgrad.css?v=V.26UD21.47" />
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -103,7 +103,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.46" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.46" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.47" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.47" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -245,7 +245,7 @@
 <div class="nkl nkl-cl">
     <div class="nkl-top">
         <div class="nkl-top-inner">
-            <a class="nkl-crumb" href="/novokitezhgrad/"><img class="nkl-crumb-ico" src="/icons/novokitezhgrad-2.png?v=V.26UD21.46" alt="" width="20" height="20" /><span>Novokitezhgrad</span></a>
+            <a class="nkl-crumb" href="/novokitezhgrad/"><img class="nkl-crumb-ico" src="/icons/novokitezhgrad-2.png?v=V.26UD21.47" alt="" width="20" height="20" /><span>Novokitezhgrad</span></a>
             <nav class="nkl-top-links" aria-label="Agent 导航">
                 <a href="/novokitezhgrad/#start">开始使用</a>
                 <a href="/novokitezhgrad/#features">功能</a>
@@ -261,9 +261,9 @@
         <p class="nkl-cl-lead">记录 macOS 双频道与 Windows、Android 客户端的版本更新。</p>
         <div class="nkl-cl-stats">
             <span>正式版 2.0.0</span>
-            <span>Canary Build 245</span>
+            <span>Canary Build 246</span>
             <span>Preview Build 211</span>
-            <span>共 7 个版本</span>
+            <span>共 9 个版本</span>
         </div>
     </header>
 
@@ -276,6 +276,46 @@
                     <div class="nkl-cl-meta">
                         <span class="nkl-chip">Canary</span>
                         <span class="nkl-chip nkl-chip-muted">最新</span>
+                        <span>macOS 11.0+</span>
+                        <time>2026-12-21</time>
+                    </div>
+                    <h2>2.1.1 canary Build 246</h2>
+                    <p class="nkl-cl-summary">Build 246：修复三处界面重叠（顶部标题与额度胶囊、隐藏输入框时的 Toast 与展开按钮、侧边栏按钮与品牌行），并配合 Jarvis 代理 SSE 心跳修复长思考 60 秒无数据导致的 Load failed 断线。</p>
+                    
+                    <section class="nkl-cl-group is-fix">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-wrench"></i></span>
+                            修复
+                        </h3>
+                        <ul>
+                            <li>顶部居中对话标题改为动态计算左右可用空间：长标题自动省略并适度左移，不再与右侧「剩 60/60」额度胶囊、⌘K 与终端/检查器按钮重叠，侧栏折叠、检查器开关或窗口缩放时自动重算。</li><li>输入框自动隐藏时，「外观：跟随系统」等 Toast 提示改为定位在「展开输入框」按钮上方 14px，不再与按钮和聊天文字重叠。</li><li>侧边栏品牌行下移 14px，折叠/新建按钮与品牌名称、版本标签之间留出间距，不再互相叠压。</li><li>联合 Jarvis 代理 Worker 增加 SSE 心跳（每 8 秒注释帧）：长思考静默不再触发 WKWebView 的 Load failed 断线，历史对话中连续 5 次重连的情况已定位并修复。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-improve">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-bolt"></i></span>
+                            保留
+                        </h3>
+                        <ul>
+                            <li>保留 2.1.1 的 2.5px 细光标、蓝紫粉流光带、Working 实时计时、代码卡片流式展开保护、按需联网搜索与上下文追问、10 次自动重连。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-2.1.1-canary-macOS-Universal.zip" download>下载 Canary Build 246</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v-canary-1">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">Canary</span>
+                        
                         <span>macOS 11.0+</span>
                         <time>2026-12-21</time>
                     </div>
@@ -320,7 +360,57 @@
                 </div>
             </article>
             
-            <article class="nkl-cl-entry nkl-reveal" id="v-canary-1">
+            <article class="nkl-cl-entry nkl-reveal" id="v-canary-2">
+                <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
+                <div class="nkl-cl-card">
+                    <div class="nkl-cl-meta">
+                        <span class="nkl-chip">Canary</span>
+                        
+                        <span>macOS 11.0+</span>
+                        <time>2026-12-21</time>
+                    </div>
+                    <h2>2.1.1 canary Build 245</h2>
+                    <p class="nkl-cl-summary">Build 245：稳定性与动画对齐网页版——代码卡片流式中可展开不再卡住窗口，细光标与流光带持续动画，新增 Working 实时计时行；消除重复模型请求，联网搜索按需触发并支持上下文追问；保留自动重连与写网页自动预览。</p>
+                    
+                    <section class="nkl-cl-group is-fix">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-wrench"></i></span>
+                            稳定性
+                        </h3>
+                        <ul>
+                            <li>修复流式写代码时点击长代码卡片无法展开、整个聊天窗口像冻住的问题：代码卡片展开或交互期间延后内容重绘并保留展开状态，流式结束后仍可正常滚动与复制。</li><li>模型请求通道回退收紧为仅 404 / 405 / 501 时尝试 /api/chat，移除错误分支中的二次请求，避免同一消息在统计后台出现多遍重复请求。</li><li>超大流式内容重绘节流提升到 180ms，代码卡片交互时最长 420ms，明显降低长回复时的界面卡顿。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-improve">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-bolt"></i></span>
+                            动画与交互
+                        </h3>
+                        <ul>
+                            <li>流式输出底部光标改为网页版同款 2.5px 细竖线，持续闪烁不再只闪两下就消失，且紧跟最后一段文字末尾。</li><li>助手回答气泡底部新增蓝紫粉渐变流光带，流式结束后自动隐藏，与 ChengGe AI 网页一致。</li><li>新增 Working 实时状态行：显示当前工具或思考/生成阶段，并附带每秒刷新的耗时计时。</li><li>执行模式提示词改为做一步看一步：每完成一步立即更新计划并汇报进展，不再静默批量执行全部步骤。</li>
+                        </ul>
+                    </section>
+                    
+                    <section class="nkl-cl-group is-new">
+                        <h3>
+                            <span class="nkl-cl-ico"><i class="fa-solid fa-plus"></i></span>
+                            联网搜索与版本
+                        </h3>
+                        <ul>
+                            <li>联网搜索改为按需触发：打招呼、写代码、翻译润色、定义解释、计算等简单问题直接由模型回答，不再每条都搜。</li><li>搜索请求带上最近对话与上一轮搜索主题：像「补充一点 火神」「还有呢」这类追问会自动拼接上下文关键词，不再搜出无关内容。</li><li>版本号升级为 2.1.1 canary，构建号自动递增到 Build 245，安装包同步到官网与 Insider 频道清单。</li>
+                        </ul>
+                    </section>
+                    
+                    
+                    <div class="nkl-cl-foot">
+                        <a class="nkl-btn nkl-btn-outline" href="/downloads/CAI-Novokitezhgrad-2.1.1-canary-macOS-Universal.zip" download>下载 Canary Build 245</a>
+                    </div>
+                    
+                </div>
+            </article>
+            
+            <article class="nkl-cl-entry nkl-reveal" id="v-canary-3">
                 <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
                 <div class="nkl-cl-card">
                     <div class="nkl-cl-meta">
@@ -360,7 +450,7 @@
                 </div>
             </article>
             
-            <article class="nkl-cl-entry nkl-reveal" id="v-canary-2">
+            <article class="nkl-cl-entry nkl-reveal" id="v-canary-4">
                 <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
                 <div class="nkl-cl-card">
                     <div class="nkl-cl-meta">
@@ -400,7 +490,7 @@
                 </div>
             </article>
             
-            <article class="nkl-cl-entry nkl-reveal" id="v-preview-3">
+            <article class="nkl-cl-entry nkl-reveal" id="v-preview-5">
                 <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
                 <div class="nkl-cl-card">
                     <div class="nkl-cl-meta">
@@ -430,7 +520,7 @@
                 </div>
             </article>
             
-            <article class="nkl-cl-entry nkl-reveal" id="v---4">
+            <article class="nkl-cl-entry nkl-reveal" id="v---6">
                 <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
                 <div class="nkl-cl-card">
                     <div class="nkl-cl-meta">
@@ -470,7 +560,7 @@
                 </div>
             </article>
             
-            <article class="nkl-cl-entry nkl-reveal" id="v-windows-5">
+            <article class="nkl-cl-entry nkl-reveal" id="v-windows-7">
                 <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
                 <div class="nkl-cl-card">
                     <div class="nkl-cl-meta">
@@ -510,7 +600,7 @@
                 </div>
             </article>
             
-            <article class="nkl-cl-entry nkl-reveal" id="v-android-6">
+            <article class="nkl-cl-entry nkl-reveal" id="v-android-8">
                 <div class="nkl-cl-rail" aria-hidden="true"><span></span></div>
                 <div class="nkl-cl-card">
                     <div class="nkl-cl-meta">
@@ -564,14 +654,14 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.46"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.46" defer></script>
+    <script src="/js/main.js?v=V.26UD21.47"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.47" defer></script>
     
     
     
     
     
-    <script src="/js/novokitezhgrad.js?v=V.26UD21.46" defer></script>
+    <script src="/js/novokitezhgrad.js?v=V.26UD21.47" defer></script>
     
     
     
