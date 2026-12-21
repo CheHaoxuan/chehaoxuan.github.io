@@ -195,6 +195,29 @@
         });
     }
 
+    function syncNavActive(doc) {
+        var curLinks = document.querySelectorAll(".ap-nav-links a[href]");
+        if (!curLinks.length) return;
+        var nextLinks = doc ? doc.querySelectorAll(".ap-nav-links a[href]") : null;
+        if (nextLinks && nextLinks.length === curLinks.length) {
+            for (var i = 0; i < curLinks.length; i++) {
+                curLinks[i].classList.toggle("active", nextLinks[i].classList.contains("active"));
+            }
+            return;
+        }
+        var curPath = location.pathname.replace(/\/index\.html$/i, "/");
+        for (var j = 0; j < curLinks.length; j++) {
+            var a = curLinks[j];
+            try {
+                var u = new URL(a.getAttribute("href"), location.href);
+                var p = u.pathname.replace(/\/index\.html$/i, "/");
+                var on = p === "/" ? (curPath === "/") : (curPath === p || curPath.indexOf(p) === 0);
+                if (!on && p === "/categories/" && curPath.indexOf("/tags/") === 0) on = true;
+                a.classList.toggle("active", on);
+            } catch (e) {}
+        }
+    }
+
     function swapContent(doc) {
         var newMain = doc.getElementById("ap-main");
         var curMain = document.getElementById("ap-main");
@@ -328,6 +351,7 @@
                 try { history.pushState({ pjax: true, scrollY: 0 }, "", targetUrl.href); } catch (e) {}
             }
             syncMeta(doc);
+            syncNavActive(doc);
             swapContent(doc);
             if (window.CheTrackHit) { try { window.CheTrackHit(); } catch (e) {} }
             try {
