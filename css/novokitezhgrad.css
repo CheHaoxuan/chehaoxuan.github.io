@@ -411,3 +411,18 @@ html[data-theme="dark"] .nkl-cl-group.is-improve .nkl-cl-ico { color: #b7a3ff; }
     .nkl-cl-meta time { margin-left: 0; }
     .nkl-cl-group ul { padding-left: 24px; }
 }
+
+/* Mobile local nav: keep single line, never wrap awkwardly */
+@media (max-width: 640px) {
+    .nkl-top-inner { flex-wrap: nowrap; gap: 10px; padding: 11px 14px; }
+    .nkl-crumb { flex-shrink: 0; }
+    .nkl-crumb span { display: none; }
+    .nkl-top-links { flex: 1; flex-wrap: nowrap; gap: 13px; justify-content: flex-end; align-items: center; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .nkl-top-links::-webkit-scrollbar { display: none; }
+    .nkl-top-links a { flex-shrink: 0; white-space: nowrap; font-size: 12.5px; }
+    .nkl-lang-btn { flex-shrink: 0; padding: 5px 8px; }
+}
+@media (max-width: 380px) {
+    .nkl-top-links { gap: 10px; }
+    .nkl-top-links a { font-size: 12px; }
+}

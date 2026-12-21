@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.58" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD21.58" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD21.59" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD21.59" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.58" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD21.59" />
     <script>
 (function () {
     try {
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.58" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD21.59" />
 
 
 
@@ -52,13 +52,15 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.58" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD21.59" />
 
 
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body data-page-type="changelog">
     
+<audio id="ap-city-bgm" preload="none"></audio>
+<script id="ap-bgm-data" type="application/json">{"defaultSource":"snezhnaya","regions":[{"id":"snezhnaya","name":"至冬","element":"cryo","cycle":true,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD21.59","dur":120},{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD21.59","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD21.59","dur":82}]},{"id":"nodkrai","name":"挪德卡莱","element":"nodkrai","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD21.59","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD21.59","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD21.59","dur":95},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD21.59","dur":185}]},{"id":"natlan","name":"纳塔","element":"pyro","cycle":true,"tracks":[{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/natlan-soul-and-sand.m4a?v=V.26UD21.59","dur":103}]}]}</script>
 <header class="ap-nav-wrap">
     <div class="ap-nav-inner">
         <a class="ap-brand" href="/" aria-label="Che&#39;s Terminal" title="Che&#39;s Terminal">
@@ -103,7 +105,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.58" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.58" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD21.59" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD21.59" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -119,6 +121,9 @@
         <div class="ap-nav-actions">
             <button id="ap-theme-toggle" class="ap-icon-btn" type="button" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
                 <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="ap-bgm-top-btn" class="ap-icon-btn ap-bgm-top" type="button" title="播放背景音乐" aria-label="播放或暂停背景音乐" aria-pressed="true">
+                <span class="ap-vinyl" aria-hidden="true"><span class="ap-vinyl-label"><i class="fa-solid fa-music"></i></span></span>
             </button>
             <button id="ap-settings-btn" class="ap-icon-btn" type="button" title="全站设置" aria-label="全站设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="ap-settings-panel">
                 <i class="fa-solid fa-gear"></i>
@@ -228,7 +233,7 @@
         </div>
         <div id="ap-bgm-regions" class="ap-bgm-regions" role="tablist" aria-label="背景音乐地区"></div>
         <div id="ap-bgm-tracks" class="ap-bgm-tracks" role="list" aria-label="曲目列表"></div>
-        <div class="ap-bgm-foot">点击曲目可切换或暂停，当前地区会自动循环播放；主页右下角音乐按钮同步控制。</div>
+        <div class="ap-bgm-foot">点击曲目可切换或暂停，当前地区会自动循环播放；顶栏唱片按钮与主页音乐按钮同步控制，切换页面自动续播。</div>
     </div>
     </div>
 </div>
@@ -247,14 +252,66 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.58</span>
-            <span class="cl-count">共 86 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD21.59</span>
+            <span class="cl-count">共 87 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
         <article class="cl-entry ap-reveal" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD21.59</span>
+                    <span class="cl-date">2026-12-21</span>
+                    
+                </div>
+                <h2>Build 259：模型厂商/版本修正、预览修复，全站 BGM 与移动端导航优化</h2>
+                <p class="cl-summary">C.AI Novokitezhgrad 2.1.1 canary（Build 259）：Gemini / Gemma 归为 Google，DeepSeek 模型标注 1214 / 0813 / 0831 快照版本；侧边 HTML 预览改为原生响应式并修复发白与过宽；全站页面统一支持背景音乐与顶栏唱片按钮并支持跨页续播；探索展开与遮罩恢复高斯模糊、设置遮罩背景不再模糊；Novokitezhgrad 移动端本地导航保持单行不换行。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">Novokitezhgrad</span><span class="cl-tag">Agent</span><span class="cl-tag">修复</span><span class="cl-tag">优化</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-fix">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-wrench"></i></span>
+                        C.AI Novokitezhgrad Build 259
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>模型选择器修复：Gemini 3.x 系列与 Gemma 4 26B 显示「Google」标签，不再被误标为七牛 / Cloudflare；DeepSeek 模型名称附带快照版本（V4.1 Flash · 1214、V4 Pro · 0813、识图 · 0831），BYOK 预设同步为最新快照模型 ID。</li><li>侧边 HTML 预览改为原生响应式：移除 transform / zoom 缩放与自动加宽，iframe 绝对定位铺满预览卡片，修复内容发白、底部白边与过宽问题；手机视口保持 375px 居中。</li><li>官网预览与宣传图重新用番茄钟页面拍摄并更新（深浅主题、上下文面板、1600×1000 宣传图），展示最新 Build 259 界面。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        官网全站体验
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>背景音乐升级为全站生效：至冬 / 挪德卡莱 / 纳塔三个地区曲目在任意页面均可播放，切换页面通过 sessionStorage 自动续播。</li><li>顶栏设置按钮旁新增动态唱片 BGM 按钮：播放时旋转、暂停/关闭时灰化，与主页音乐按钮及设置面板中的地区/曲目/音量完全同步。</li><li>探索展开面板与遮罩恢复高斯模糊背景；设置面板遮罩恢复透明、不再把整页背景模糊。</li><li>Novokitezhgrad 页面移动端本地导航改为单行横向滚动，隐藏面包屑文字仅保留图标，修复菜单项自动换行问题。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        版本同步
+                        <span class="cl-group-num">1</span>
+                    </h3>
+                    <ul>
+                        <li>官网下载卡片、主页横幅、独立更新日志与频道清单同步升级到 Build 259，并安装到本机 Applications。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -295,7 +352,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -336,7 +393,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -3802,8 +3859,8 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/main.js?v=V.26UD21.58"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD21.58" defer></script>
+    <script src="/js/main.js?v=V.26UD21.59"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD21.59" defer></script>
     
     
     
