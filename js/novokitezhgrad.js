@@ -10,6 +10,32 @@
         "nav.start": "Get Started",
         "nav.features": "Features",
         "nav.changelog": "Changelog",
+        "nav.insider": "Insider",
+        "cl.title": "Changelog",
+        "cl.lead": "Release notes for the macOS channels and Windows and Android clients.",
+        "cl.statsTotal": "${count} version records",
+        "cl.dockWrap": "Changelog platform navigation",
+        "cl.dockAria": "Changelog platforms",
+        "cl.tabAria": "${platform} changelog",
+        "cl.desc.macos": "Stable · Preview · Canary channels",
+        "cl.desc.windows": "Native portable client for Windows 10/11",
+        "cl.desc.android": "Native mobile client for Android 7.0+",
+        "cl.empty": "No changelog entries for this platform yet.",
+        "cl.back": "Go to downloads",
+        "in.title": "Insider Preview Channel",
+        "in.lead": "Try Canary and Preview test builds still being polished — synced in real time with Che's App Store Insider and ready to download.",
+        "in.statsCount": "${count} test builds",
+        "in.statsSync": "Synced with App Store Insider",
+        "in.statsDirect": "Ready to download",
+        "in.daysLeft": "${days} days left",
+        "in.expired": "Expired",
+        "in.whatsNew": "What's New",
+        "in.expiredBuild": "This test build has expired",
+        "in.viewStore": "View on App Store",
+        "in.shaTitle": "SHA-256 checksum",
+        "in.empty": "No Insider test builds are available right now.",
+        "in.foot": "Insider builds are still in development and may be unstable; feedback is welcome. The list stays in sync with Che's App Store Insider data.",
+        "in.back": "Download the stable version",
         "hero.eyebrow": "C.AI Novokitezhgrad (C.AI Novo) Agent Workspace",
         "hero.sub": "Read and write files, run commands, build web pages, organize docs.<br />One sentence to your local Agent — done.",
         "chip.stable": "Stable",
@@ -95,9 +121,21 @@
     var i18nText = Array.prototype.slice.call(root.querySelectorAll("[data-i18n]"));
     var i18nHtml = Array.prototype.slice.call(root.querySelectorAll("[data-i18n-html]"));
     var i18nPh = Array.prototype.slice.call(root.querySelectorAll("[data-i18n-placeholder]"));
+    var i18nData = Array.prototype.slice.call(root.querySelectorAll("[data-en]"));
+    var i18nAria = Array.prototype.slice.call(root.querySelectorAll("[data-i18n-aria]"));
+    var i18nTitle = Array.prototype.slice.call(root.querySelectorAll("[data-i18n-title]"));
     i18nText.forEach(function (el) { el._zhText = el.textContent; });
+    i18nData.forEach(function (el) { el._zhText = el.textContent; });
     i18nHtml.forEach(function (el) { el._zhHtml = el.innerHTML; });
     i18nPh.forEach(function (el) { el._zhPh = el.getAttribute("placeholder") || ""; });
+    i18nAria.forEach(function (el) { el._zhAria = el.getAttribute("aria-label") || ""; });
+    i18nTitle.forEach(function (el) { el._zhTitle = el.getAttribute("title") || ""; });
+    function fillVars(tpl, el) {
+        return String(tpl).replace(/\$\{(\w+)\}/g, function (m, k) {
+            var v = el.getAttribute("data-" + k);
+            return v !== null ? v : m;
+        });
+    }
     var langBtn = document.getElementById("nkl-lang-btn");
     var langLabel = document.getElementById("nkl-lang-label");
     var metaDesc = document.querySelector('meta[name="description"]');
@@ -173,23 +211,39 @@
             if (lang === "en" && EN[key]) el.textContent = EN[key];
             else el.textContent = el._zhText;
         });
+        i18nData.forEach(function (el) {
+            el.textContent = lang === "en" ? (el.getAttribute("data-en") || el._zhText) : el._zhText;
+        });
         i18nHtml.forEach(function (el) {
             var key = el.getAttribute("data-i18n-html");
-            if (lang === "en" && EN[key]) {
-                var html = EN[key];
-                if (key === "final.btn") html = html.replace("${ver}", el.getAttribute("data-ver") || "");
-                el.innerHTML = html;
-            } else el.innerHTML = el._zhHtml;
+            if (lang === "en" && EN[key]) el.innerHTML = fillVars(EN[key], el);
+            else el.innerHTML = el._zhHtml;
         });
         i18nPh.forEach(function (el) {
             var key = el.getAttribute("data-i18n-placeholder");
             el.setAttribute("placeholder", (lang === "en" && EN[key]) ? EN[key] : el._zhPh);
         });
+        i18nAria.forEach(function (el) {
+            var key = el.getAttribute("data-i18n-aria");
+            el.setAttribute("aria-label", (lang === "en" && EN[key]) ? fillVars(EN[key], el) : el._zhAria);
+        });
+        i18nTitle.forEach(function (el) {
+            var key = el.getAttribute("data-i18n-title");
+            el.setAttribute("title", (lang === "en" && EN[key]) ? fillVars(EN[key], el) : el._zhTitle);
+        });
         if (langBtn) langBtn.setAttribute("aria-label", lang === "en" ? "切换到中文" : "Switch to English");
         if (langLabel) langLabel.textContent = lang === "en" ? "中文" : "EN";
         if (lang === "en") {
-            document.title = "C.AI Novokitezhgrad — Local AI Agent Workspace for macOS";
-            if (metaDesc) metaDesc.setAttribute("content", "C.AI Novokitezhgrad (C.AI Novo) is a free native macOS Agent workspace for local coding and file tasks. Read/write files, run commands, preview web pages, and connect to ChengGe AI models. Download for macOS, Windows and Android.");
+            if (root.classList.contains("nkl-in")) {
+                document.title = "C.AI Novokitezhgrad — Insider Preview Channel";
+                if (metaDesc) metaDesc.setAttribute("content", "Try Canary and Preview Insider builds of C.AI Novokitezhgrad for macOS — synced in real time with Che's App Store Insider and ready to download.");
+            } else if (root.classList.contains("nkl-cl")) {
+                document.title = "C.AI Novokitezhgrad — Changelog";
+                if (metaDesc) metaDesc.setAttribute("content", "Release notes and version history for C.AI Novokitezhgrad on macOS, Windows and Android.");
+            } else {
+                document.title = "C.AI Novokitezhgrad — Local AI Agent Workspace for macOS";
+                if (metaDesc) metaDesc.setAttribute("content", "C.AI Novokitezhgrad (C.AI Novo) is a free native macOS Agent workspace for local coding and file tasks. Read/write files, run commands, preview web pages, and connect to ChengGe AI models. Download for macOS, Windows and Android.");
+            }
         } else {
             document.title = zhTitle;
             if (metaDesc) metaDesc.setAttribute("content", zhDesc);
