@@ -372,6 +372,7 @@
                 return prepareComments(doc, targetUrl.href);
             }).then(function () {
                 if (window.CheDownloads && window.CheDownloads.refresh) window.CheDownloads.refresh();
+                if (window.CheVisitorStats && window.CheVisitorStats.refresh) window.CheVisitorStats.refresh();
                 ensurePageScrollable();
                 try { window.dispatchEvent(new Event("load")); } catch (e) {}
                 ensurePageScrollable();
@@ -406,6 +407,7 @@
         var u; try { u = new URL(href, location.href); } catch (err) { return; }
         if (u.origin !== location.origin) return;
         if (document.documentElement.classList.contains("st-story-open")) return;
+        if (a.matches && a.matches("a.st-card[data-story-id]") && document.getElementById("st-ov") && document.querySelector('template[data-story-template="' + a.getAttribute("data-story-id") + '"]')) return;
         if (u.pathname === location.pathname && u.search === location.search) {
             if (u.hash) return;
             e.preventDefault();
@@ -419,6 +421,8 @@
 
     window.addEventListener("popstate", function (e) {
         var st = e.state;
+        var stOv = document.getElementById("st-ov");
+        if (stOv && ((st && st.stStory && document.querySelector('template[data-story-template="' + st.stStory + '"]')) || !stOv.hidden)) return;
         navigate(location.href, { fromHistory: true, restoreScroll: st && typeof st.scrollY === "number" ? st.scrollY : null });
     });
 

@@ -248,7 +248,7 @@
         if (!ov.hidden) return;
         e.preventDefault();
         openStory(card.getAttribute("data-story-id"), card, true);
-    });
+    }, true);
 
     function requestClose() {
         if (ov.hidden || closing || navPending) return;

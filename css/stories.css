@@ -183,19 +183,20 @@ html[data-theme="light"] .st-detail { background: #ffffff; }
 body[data-page-type="index"] #ap-main,
 body[data-page-type="index"] .ap-footer {
     transform-origin: 55% 42%;
-    transition: transform 0.64s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.64s cubic-bezier(0.4, 0, 0.2, 1), filter 0.64s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1);
 }
 html.st-story-open body[data-page-type="index"] #ap-main,
 html.st-story-open body[data-page-type="index"] .ap-footer {
-    filter: blur(10px); opacity: 0.42; pointer-events: none; transform: scale(0.96);
-    transition: transform 0.88s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.88s cubic-bezier(0.32, 0.72, 0, 1), filter 0.88s cubic-bezier(0.32, 0.72, 0, 1);
+    opacity: 0.42; pointer-events: none; transform: scale(0.96);
+    transition: transform 0.72s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.56s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .st-ov-scrim {
-    background: rgba(0, 0, 0, 0.32); bottom: 0; left: 0; opacity: 0; position: fixed; right: 0;
-    top: var(--ap-nav-h, 44px); transition: opacity 0.64s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1200;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.34); bottom: 0; left: 0; opacity: 0; position: fixed; right: 0;
+    top: var(--ap-nav-h, 44px); transition: opacity 0.56s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1200;
 }
-html[data-theme="dark"] .st-ov-scrim { background: rgba(0, 0, 0, 0.52); }
-.st-ov-scrim.open { opacity: 1; transition: opacity 0.88s cubic-bezier(0.32, 0.72, 0, 1); }
+html[data-theme="dark"] .st-ov-scrim { background: rgba(0, 0, 0, 0.54); }
+.st-ov-scrim.open { opacity: 1; transition: opacity 0.72s cubic-bezier(0.32, 0.72, 0, 1); }
 .st-ov-scrim[hidden] { display: none; }
 .st-ov-scrim.st-ov-scrim-store { left: 0; }
 .st-ov {

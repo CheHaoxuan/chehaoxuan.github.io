@@ -109,7 +109,10 @@
     function urlParam(name) {
         try { var m = location.search.match(new RegExp("[?&]" + name + "=([^&]+)")); return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return ""; }
     }
-    var API_BASE = (window.CHE_STATS_API || urlParam("api") || "https://stats.chechehx.cn").replace(/\/+$/, "");
+    var isMainHost = /^(?:www\.)?chechehx\.cn$/i.test(location.hostname || "");
+    var explicitApi = (window.CHE_STATS_API || urlParam("api") || "").replace(/\/+$/, "");
+    var API_BASE = explicitApi || (isMainHost ? "" : "https://chechehx.cn");
+    var API_BASES = explicitApi ? [explicitApi] : (isMainHost ? ["", "https://stats.chechehx.cn"] : ["https://chechehx.cn", "https://stats.chechehx.cn"]);
     var books = [], bookById = {}, booksStatus = "loading";
     var autoCovers = {};
     (function loadAutoCoverCache() {
@@ -120,7 +123,19 @@
             }
         } catch (e) {}
     })();
-    var autoCoverBusy = {}, autoCoverQueue = [], autoCoverRunning = false;
+    var autoCoverBusy = {}, autoCoverQueue = [], autoCoverRunning = false, autoCoverTask = null, autoCoverTimer = null;
+    function stopAutoCovers() {
+        if (autoCoverTimer) { clearTimeout(autoCoverTimer); autoCoverTimer = null; }
+        if (autoCoverTask) {
+            try { if (autoCoverTask.destroy) autoCoverTask.destroy(); } catch (e) {}
+            autoCoverTask = null;
+        }
+        if (autoCoverRunning) autoCoverRunning = false;
+    }
+    function scheduleAutoCovers(delay) {
+        if (autoCoverTimer) clearTimeout(autoCoverTimer);
+        autoCoverTimer = setTimeout(function () { autoCoverTimer = null; pumpAutoCovers(); }, typeof delay === "number" ? delay : 350);
+    }
     function queueAutoCovers() {
         if (!window.fetch) return;
         books.forEach(function (b) {
@@ -128,14 +143,22 @@
             autoCoverBusy[b.id] = true;
             autoCoverQueue.push(b.id);
         });
-        pumpAutoCovers();
+        scheduleAutoCovers(450);
     }
     function pumpAutoCovers() {
         if (autoCoverRunning || !autoCoverQueue.length) return;
+        if (typeof readerState !== "undefined" && readerState.open) return;
         var id = autoCoverQueue.shift(); var book = bookById[id];
         if (!book || book.coverUrl || autoCovers[id]) { autoCoverBusy[id] = false; pumpAutoCovers(); return; }
         autoCoverRunning = true;
-        loadPdfJs().then(function (pdfjsLib) { return pdfjsLib.getDocument({ url: book.url }).promise; }).then(function (doc) {
+        var activeDoc = null;
+        loadPdfJs().then(function (pdfjsLib) {
+            if (typeof readerState !== "undefined" && readerState.open) return null;
+            autoCoverTask = pdfjsLib.getDocument({ url: book.url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 65536 });
+            return autoCoverTask.promise;
+        }).then(function (doc) {
+            if (!doc) return;
+            activeDoc = doc;
             return doc.getPage(1).then(function (page) {
                 var W = 360, H = 540;
                 var base = page.getViewport({ scale: 1 });
@@ -155,50 +178,63 @@
                         img.src = url; img.hidden = false;
                         requestAnimationFrame(function () { requestAnimationFrame(function () { img.style.opacity = "1"; }); });
                     });
-                    try { doc.destroy(); } catch (e) {}
                 });
             });
         }).catch(function () {
-            try { if (doc) doc.destroy(); } catch (e) {}
         }).then(function () {
-            autoCoverBusy[id] = false; autoCoverRunning = false; pumpAutoCovers();
+            try { if (activeDoc) activeDoc.destroy(); } catch (e) {}
+            try { if (autoCoverTask && autoCoverTask.destroy) autoCoverTask.destroy(); } catch (e) {}
+            autoCoverTask = null;
+            if (typeof readerState !== "undefined" && readerState.open && !autoCovers[id] && !book.coverUrl) { autoCoverQueue.unshift(id); }
+            else { autoCoverBusy[id] = false; }
+            autoCoverRunning = false;
+            if (!(typeof readerState !== "undefined" && readerState.open)) scheduleAutoCovers(120);
         });
+    }
+    function alternateBookUrl(u) {
+        if (!u) return "";
+        if (u.indexOf("https://chechehx.cn/") === 0) return "https://stats.chechehx.cn/" + u.slice("https://chechehx.cn/".length);
+        if (u.indexOf("https://stats.chechehx.cn/") === 0) return "https://chechehx.cn/" + u.slice("https://stats.chechehx.cn/".length);
+        return "";
     }
     function loadBooks() {
         booksStatus = "loading";
         renderAll();
-        var bases = [API_BASE];
-        if (!window.CHE_STATS_API && !urlParam("api") && API_BASE === "https://stats.chechehx.cn") bases.push("https://blog-stats.2562676434.workers.dev");
-        var settled = false;
-        bases.forEach(function (base) {
-            fetch(base + "/api/resources", { method: "GET", cache: "no-store" }).then(function (r) {
+        var idx = 0;
+        function applyData(d) {
+            books = d.resources.filter(function (b) { return b && b.id && b.title && b.url; }).map(function (b) {
+                return {
+                    id: String(b.id), title: String(b.title), author: String(b.author || ""), category: String(b.category || "其他"),
+                    description: String(b.description || ""), tags: Array.isArray(b.tags) ? b.tags : [],
+                    fileName: String(b.fileName || "book.pdf"), fileSize: Number(b.fileSize) || 0, size: String(b.size || ""),
+                    url: String(b.url), downloadUrl: String(b.downloadUrl || (b.url + "?download=1")), coverUrl: String(b.coverUrl || ""),
+                    createdAt: Number(b.createdAt) || 0
+                };
+            });
+            bookById = {};
+            books.forEach(function (b) { bookById[b.id] = b; });
+            booksStatus = "ready";
+            renderAll();
+            queueAutoCovers();
+        }
+        function tryNext() {
+            if (idx >= API_BASES.length) { booksStatus = "error"; renderAll(); return; }
+            var base = API_BASES[idx++];
+            var ctrl = window.AbortController ? new AbortController() : null;
+            var t = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 10000);
+            fetch(base + "/api/resources", { method: "GET", cache: "no-store", signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
                 if (!r.ok) throw new Error("bad status");
                 return r.json();
             }).then(function (d) {
-                if (settled) return;
-                if (!d || !d.ok || !Array.isArray(d.resources)) return;
-                settled = true;
-                books = d.resources.filter(function (b) { return b && b.id && b.title && b.url; }).map(function (b) {
-                    return {
-                        id: String(b.id), title: String(b.title), author: String(b.author || ""), category: String(b.category || "其他"),
-                        description: String(b.description || ""), tags: Array.isArray(b.tags) ? b.tags : [],
-                        fileName: String(b.fileName || "book.pdf"), fileSize: Number(b.fileSize) || 0, size: String(b.size || ""),
-                        url: String(b.url), downloadUrl: String(b.downloadUrl || (b.url + "?download=1")), coverUrl: String(b.coverUrl || ""),
-                        createdAt: Number(b.createdAt) || 0
-                    };
-                });
-                bookById = {};
-                books.forEach(function (b) { bookById[b.id] = b; });
-                booksStatus = "ready";
-                renderAll();
-                queueAutoCovers();
-            }).catch(function () {});
-        });
-        setTimeout(function () {
-            if (settled || booksStatus !== "loading") return;
-            // if both requests hang/fail without rejecting quickly, show error state
-            if (!books.length) { booksStatus = "error"; renderAll(); }
-        }, 12000);
+                clearTimeout(t);
+                if (!d || !d.ok || !Array.isArray(d.resources)) throw new Error("bad payload");
+                applyData(d);
+            }).catch(function () {
+                clearTimeout(t);
+                tryNext();
+            });
+        }
+        tryNext();
     }
 
     /* ---------- Covers ---------- */
@@ -1221,11 +1257,15 @@
 
     /* ---------- Book info sheet ---------- */
     var sheet = $("bk-sheet"), sheetScrim = $("bk-sheet-scrim"), sheetBody = $("bk-sheet-body");
-    var sheetBookId = "";
-    function sheetOpen() { return sheet && !sheet.hidden; }
+    var sheetBookId = "", sheetOpenAnim = null, sheetCloseAnim = null, sheetScrimAnim = null;
+    var sheetReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    function sheetOpen() { return sheet && !sheet.hidden && !sheetCloseAnim; }
     function openSheet(id) {
         var book = bookById[id]; if (!book || !sheet) return;
         closeMoreSheet();
+        if (sheetCloseAnim) { try { sheetCloseAnim.cancel(); } catch (e) {} sheetCloseAnim = null; }
+        if (sheetOpenAnim) { try { sheetOpenAnim.cancel(); } catch (e) {} sheetOpenAnim = null; }
+        if (sheetScrimAnim) { try { sheetScrimAnim.cancel(); } catch (e) {} sheetScrimAnim = null; }
         sheetBookId = id;
         var st = getBookState(id);
         var pct = Math.round((st.progress || 0) * 100);
@@ -1254,12 +1294,41 @@
         sheetScrim.hidden = false; sheet.hidden = false;
         document.body.style.overflow = "hidden";
         if (typeof scanLiquidGlass === "function") scanLiquidGlass();
+        if (!sheetReduced && sheet.animate) {
+            if (sheetScrim && sheetScrim.animate) {
+                sheetScrimAnim = sheetScrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out", fill: "both" });
+            }
+            var sa = sheet.animate(
+                [{ opacity: 0, transform: "translate(-50%, -46%) scale(0.93)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }],
+                { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+            );
+            sheetOpenAnim = sa;
+            sa.onfinish = function () { if (sheetOpenAnim === sa) { sheetOpenAnim = null; try { sa.cancel(); } catch (e) {} } };
+        }
         var closeBtn = $("bk-sheet-close"); if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
     }
     function closeSheet(keepOverflow) {
-        if (!sheetOpen()) return;
-        sheet.hidden = true; sheetScrim.hidden = true; sheetBookId = "";
-        if (!keepOverflow && !readerState.open) document.body.style.overflow = "";
+        if (!sheet || sheet.hidden || sheetCloseAnim) return;
+        if (sheetOpenAnim) { try { sheetOpenAnim.cancel(); } catch (e) {} sheetOpenAnim = null; }
+        if (sheetScrimAnim) { try { sheetScrimAnim.cancel(); } catch (e) {} sheetScrimAnim = null; }
+        function finishSheetClose() {
+            var sc = sheetCloseAnim; sheetCloseAnim = null;
+            if (sheetScrimAnim) { try { sheetScrimAnim.cancel(); } catch (e) {} sheetScrimAnim = null; }
+            sheet.hidden = true; sheetScrim.hidden = true; sheetBookId = "";
+            if (!keepOverflow && !readerState.open) document.body.style.overflow = "";
+            if (sc) { try { sc.cancel(); } catch (e) {} }
+        }
+        if (keepOverflow || sheetReduced || !sheet.animate) { finishSheetClose(); return; }
+        if (sheetScrim && sheetScrim.animate) {
+            sheetScrimAnim = sheetScrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in", fill: "both" });
+        }
+        var sc = sheet.animate(
+            [{ opacity: 1, transform: "translate(-50%, -50%) scale(1)" }, { opacity: 0, transform: "translate(-50%, -46%) scale(0.94)" }],
+            { duration: 190, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both" }
+        );
+        sheetCloseAnim = sc;
+        sc.onfinish = finishSheetClose;
+        setTimeout(function () { if (sheetCloseAnim === sc) finishSheetClose(); }, 250);
     }
     if (sheetScrim) sheetScrim.addEventListener("click", function () { closeSheet(); });
     if ($("bk-sheet-close")) $("bk-sheet-close").addEventListener("click", function () { closeSheet(); });
@@ -1320,7 +1389,7 @@
     var ZOOM_STEP = 0.15, ZOOM_MIN = 0.5, ZOOM_MAX = 2.5;
     var pdfjsPromise = null;
     var readerState = {
-        open: false, book: null, doc: null, page: 1, total: 0, mode: "", token: 0, renderToken: 0, timer: null, ticks: 0,
+        open: false, book: null, doc: null, loadingTask: null, page: 1, total: 0, mode: "", token: 0, renderToken: 0, timer: null, ticks: 0,
         zoom: 1, outline: null, outlineLoaded: false, panelOpen: false, panelTab: "thumbs", annotating: false,
         editingNoteId: "", pendingPos: null, noteColor: "#ffd60a", activeNoteId: "",
         tool: "pointer", drawColor: "#1d1d1f", drawWidth: 1, drawCssW: 0, drawCssH: 0,
@@ -1610,7 +1679,10 @@
         var book = typeof bookOrId === "string" ? bookById[bookOrId] : bookOrId;
         if (!book || readerState.open || readerClosing) return;
         closeSheet(true);
+        stopAutoCovers();
         var rs = readerState;
+        if (rs.loadingTask && rs.loadingTask.destroy) { try { rs.loadingTask.destroy(); } catch (e) {} }
+        rs.loadingTask = null;
         pinchState = null; touchSwipe = null; touchPan = null; clearReaderPinchPreview();
         if (readerOpenAnim) { var oa0 = readerOpenAnim; readerOpenAnim = null; try { oa0.cancel(); } catch (e) {} }
         if (readerCloseAnim) { var ca0 = readerCloseAnim; readerCloseAnim = null; try { ca0.cancel(); } catch (e) {} }
@@ -1730,19 +1802,59 @@
         if (readerProgress) readerProgress.textContent = "—";
         updateDrawbarUI();
     }
-    function loadBookDocument(book, token) {
+    function loadBookDocument(book, token, overrideUrl) {
         var rs = readerState;
         if (!rs.open || token !== rs.token) return;
-        var timer = setTimeout(function () {
-            if (token === rs.token && rs.open && rs.book === book && rs.mode === "") showReaderError("加载超时，请检查网络后点击「重新加载」。");
-        }, 20000);
+        var srcUrl = overrideUrl || book.url;
+        var altUrl = overrideUrl ? "" : alternateBookUrl(srcUrl);
+        if (altUrl === srcUrl) altUrl = "";
+        if (rs.loadingTask && rs.loadingTask.destroy) { try { rs.loadingTask.destroy(); } catch (e) {} }
+        rs.loadingTask = null;
+        var idleTimer = null, hardTimer = null;
+        function clearTimers() {
+            if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+            if (hardTimer) { clearTimeout(hardTimer); hardTimer = null; }
+        }
+        function armIdle() {
+            if (idleTimer) clearTimeout(idleTimer);
+            idleTimer = setTimeout(function () {
+                if (token === rs.token && rs.open && rs.book === book && rs.mode === "") {
+                    try { if (rs.loadingTask && rs.loadingTask.destroy) rs.loadingTask.destroy(); } catch (e) {}
+                    rs.loadingTask = null;
+                    if (altUrl) { clearTimers(); readerLoadingShow("正在切换线路打开 PDF…"); loadBookDocument(book, token, altUrl); }
+                    else showReaderError("加载超时，请检查网络后点击「重新加载」。");
+                }
+            }, 25000);
+        }
+        armIdle();
+        hardTimer = setTimeout(function () {
+            if (token === rs.token && rs.open && rs.book === book && rs.mode === "") {
+                clearTimers();
+                try { if (rs.loadingTask && rs.loadingTask.destroy) rs.loadingTask.destroy(); } catch (e) {}
+                rs.loadingTask = null;
+                showReaderError("加载超时，请检查网络后点击「重新加载」。");
+            }
+        }, 120000);
         loadPdfJs().then(function (pdfjsLib) {
             if (token !== rs.token || !rs.open) return null;
-            return pdfjsLib.getDocument({ url: book.url }).promise;
+            var task = pdfjsLib.getDocument({ url: srcUrl, rangeChunkSize: 262144 });
+            rs.loadingTask = task;
+            task.onProgress = function (p) {
+                if (token !== rs.token || !rs.open || rs.mode !== "") return;
+                armIdle();
+                if (p && p.total > 0) {
+                    var pct = Math.min(99, Math.max(1, Math.round(p.loaded * 100 / p.total)));
+                    readerLoadingShow("正在打开 PDF… " + pct + "%");
+                } else if (p && p.loaded > 0) {
+                    readerLoadingShow("正在打开 PDF… " + (p.loaded / 1048576).toFixed(1) + " MB");
+                }
+            };
+            return task.promise;
         }).then(function (doc) {
             if (!doc) return;
             if (token !== rs.token || !rs.open) { try { doc.destroy(); } catch (e) {} return; }
-            clearTimeout(timer);
+            clearTimers();
+            rs.loadingTask = null;
             rs.doc = doc; rs.total = doc.numPages; rs.mode = "pdfjs";
             var st = getBookState(book.id);
             rs.activePage = Math.max(1, Math.min(rs.total, Number(st.page) || 1));
@@ -1758,13 +1870,18 @@
             renderReaderPage();
         }).catch(function () {
             if (token !== rs.token || !rs.open) return;
-            clearTimeout(timer);
+            clearTimers();
+            rs.loadingTask = null;
+            if (altUrl) { readerLoadingShow("正在切换线路打开 PDF…"); loadBookDocument(book, token, altUrl); return; }
             showReaderError("无法打开这份 PDF，请确认文件有效或稍后点击「重新加载」。");
         });
     }
     function retryReader() {
         var rs = readerState; if (!rs.open || !rs.book) return;
+        stopAutoCovers();
         rs.token++; rs.renderToken++; rs.thumbToken++;
+        if (rs.loadingTask && rs.loadingTask.destroy) { try { rs.loadingTask.destroy(); } catch (e) {} }
+        rs.loadingTask = null;
         if (rs.doc) { try { rs.doc.destroy(); } catch (e) {} }
         rs.doc = null; rs.total = 0; rs.mode = ""; rs.tool = "pointer"; rs.annotating = false; rs.thumbs = {};
         if (readerError) readerError.hidden = true;
@@ -1970,8 +2087,9 @@
             if (readerScrim) { readerScrim.hidden = true; readerScrim.classList.remove("is-open"); }
             if (readerPanel) { readerPanel.hidden = true; readerPanelBody.innerHTML = ""; }
             if (readerPanelBtn) { readerPanelBtn.classList.remove("is-on"); readerPanelBtn.setAttribute("aria-pressed", "false"); }
+            try { if (rs.loadingTask && rs.loadingTask.destroy) rs.loadingTask.destroy(); } catch (e) {}
             try { if (rs.doc && rs.doc.destroy) rs.doc.destroy(); } catch (e) {}
-            rs.doc = null; rs.book = null; rs.mode = ""; rs.total = 0; rs.page = 1; rs.activePage = 1; rs.outline = null; rs.outlineLoaded = false; rs.zoom = 1;
+            rs.loadingTask = null; rs.doc = null; rs.book = null; rs.mode = ""; rs.total = 0; rs.page = 1; rs.activePage = 1; rs.outline = null; rs.outlineLoaded = false; rs.zoom = 1;
             rs.undoStack = []; rs.redoStack = []; rs.thumbs = {}; rs.drawCssW = 0; rs.drawCssH = 0; rs.spread = false; rs.pageLayout = null;
             rs.readerReturnRect = null; rs.readerTrigger = null; rs.panelOpen = false;
             drawingState = { active: false, stroke: null, before: null, erasedAny: false };
@@ -1988,6 +2106,7 @@
             readerClosing = false;
             stagePan = null;
             refreshAfterReader();
+            if (autoCoverQueue.length) scheduleAutoCovers(300);
         };
         if (reader.animate && !prefersReducedMotion()) {
             if (endRect && panelRect.width > 0 && panelRect.height > 0) {

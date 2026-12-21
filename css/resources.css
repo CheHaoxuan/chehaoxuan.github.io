@@ -328,9 +328,12 @@ html[data-theme="dark"] .bk-ring-bg { stroke: rgba(255, 255, 255, 0.14); }
 /* Scrims & Book info sheet */
 .bk-scrim, .bk-reader-scrim { background: rgba(0, 0, 0, 0.42); inset: 0; position: fixed; z-index: 1290; }
 .bk-scrim[hidden], .bk-reader-scrim[hidden] { display: none; }
-.bk-reader-scrim { opacity: 0; transition: opacity 0.64s cubic-bezier(0.4, 0, 0.2, 1); }
-.bk-reader-scrim.is-open { opacity: 1; transition: opacity 0.88s cubic-bezier(0.32, 0.72, 0, 1); }
-.bk-panel-anim { animation: bkPanelBodyIn 0.26s cubic-bezier(0.28, 0.11, 0.32, 1) both; }
+.bk-reader-scrim {
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    opacity: 0; transition: opacity 0.56s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bk-reader-scrim.is-open { opacity: 1; transition: opacity 0.72s cubic-bezier(0.32, 0.72, 0, 1); }
+.bk-panel-anim { animation: bkPanelBodyIn 0.26s cubic-bezier(0.28, 0.11, 0.32, 1) backwards; }
 @keyframes bkPanelBodyIn { from { opacity: 0; transform: translate3d(6px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .bk-sheet {
     background: var(--bk-bg); border: 1px solid var(--bk-border); border-radius: 22px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
@@ -374,12 +377,12 @@ html[data-theme="dark"] .bk-ring-bg { stroke: rgba(255, 255, 255, 0.14); }
     top: calc(var(--ap-nav-h, 44px) + 12px); transform-origin: 0 0; width: min(1320px, calc(100vw - 32px)); z-index: 1301;
 }
 .bk-reader.is-transform-anim { will-change: transform, opacity, border-radius; }
-#books-shell .bk-main, #books-shell .bk-sidebar { transition: transform 0.64s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.64s cubic-bezier(0.4, 0, 0.2, 1), filter 0.64s cubic-bezier(0.4, 0, 0.2, 1); }
+#books-shell .bk-main, #books-shell .bk-sidebar { transition: transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1); }
 #books-shell .bk-main { transform-origin: 55% 42%; }
 #books-shell .bk-sidebar { transform-origin: 0 50%; }
 #books-shell.bk-reader-open .bk-main {
-    filter: blur(10px); opacity: 0.42; pointer-events: none; transform: scale(0.96);
-    transition: transform 0.88s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.88s cubic-bezier(0.32, 0.72, 0, 1), filter 0.88s cubic-bezier(0.32, 0.72, 0, 1);
+    opacity: 0.42; pointer-events: none; transform: scale(0.96);
+    transition: transform 0.72s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.56s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .bk-reader.is-webfull {
     border: none; border-radius: 0; bottom: 0; box-shadow: none; height: 100vh; left: 0; margin: 0;
@@ -1019,8 +1022,13 @@ html[data-theme="dark"] .bk-btn-pri:hover { background: #2492ff; }
 /* ================= Floating glass bottom dock (all screens) ================= */
 #books-shell .bk-sidebar { display: none !important; }
 #books-shell .bk-main { padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+@keyframes bkDockUp {
+    from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.95); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
 .bk-mobile-dock-wrap {
-    align-items: center; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 12px;
+    align-items: center; animation: bkDockUp 0.38s 0.02s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 12px;
     justify-content: center; left: 0; padding: 0 16px; pointer-events: none; position: fixed; right: 0; z-index: 990;
     transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
 }
@@ -1263,7 +1271,7 @@ html[data-theme="dark"] .bk-orb-4 { background: radial-gradient(circle at 50% 50
 
 /* View enter + micro motion */
 @keyframes bkViewEnter { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.992); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-#books-shell .bk-view.bk-view-enter { animation: bkViewEnter 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#books-shell .bk-view.bk-view-enter { animation: bkViewEnter 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 @keyframes bkDotPulse { 0%, 100% { box-shadow: 0 0 0 3px var(--bk-blue-soft); } 50% { box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.08); } }
 .bk-status-dot.is-active { animation: bkDotPulse 2.6s ease-in-out infinite; }
 @keyframes bkGoalSheen { 0% { background-position: 0 0, 0 0, 145% 0; } 50% { background-position: 0 0, 0 0, 48% 0; } 100% { background-position: 0 0, 0 0, -35% 0; } }
@@ -1976,4 +1984,18 @@ html[data-theme="light"] .bk-lg-refract.bk-more-sheet {
 @media (max-width: 900px) {
     html[data-theme="light"] .bk-more-sheet,
     html[data-theme="light"] .bk-lg-refract.bk-more-sheet { background-color: rgba(247, 249, 255, 0.86) !important; }
+}
+/* Books entrance, shelf stagger & tactile press feedback */
+#books-shell .bk-main-head { animation: bkViewEnter 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+#books-shell .bk-view.bk-view-enter .bk-continue,
+#books-shell .bk-view.bk-view-enter .bk-shelf-block { animation: bkViewEnter 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+#books-shell .bk-view.bk-view-enter .bk-shelf-block:nth-child(2) { animation-delay: 0.04s; }
+#books-shell .bk-view.bk-view-enter .bk-shelf-block:nth-child(3) { animation-delay: 0.08s; }
+#books-shell .bk-view.bk-view-enter .bk-shelf-block:nth-child(4) { animation-delay: 0.12s; }
+#books-shell .bk-empty:not([hidden]) { animation: bkViewEnter 0.32s ease backwards; }
+.bk-book-cover-btn:active .bk-cover { transform: scale(0.97); transition-duration: 0.1s; }
+.bk-cont-card:active, .bk-pill:active, .bk-retry:active, .bk-sheet-close:active { transform: scale(0.96); }
+@media (prefers-reduced-motion: reduce) {
+    .bk-mobile-dock-wrap, #books-shell .bk-main-head, #books-shell .bk-view.bk-view-enter .bk-continue,
+    #books-shell .bk-view.bk-view-enter .bk-shelf-block, #books-shell .bk-empty:not([hidden]) { animation: none !important; }
 }

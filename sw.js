@@ -1,28 +1,33 @@
-const CACHE_NAME = "che-terminal-pwa-V.26UD21.70";
+const CACHE_NAME = "che-terminal-pwa-V.26UD21.81";
 const PRECACHE_URLS = [
     "/",
     "/archives/",
     "/categories/",
     "/software/",
+    "/resources/",
     "/tools/",
     "/ai/",
     "/about/",
     "/novokitezhgrad/",
     "/novokitezhgrad/insider/",
     "/novokitezhgrad/changelog/",
-    "/css/apple.css?v=V.26UD21.70",
-    "/css/appstore.css?v=V.26UD21.70",
-    "/css/tools.css?v=V.26UD21.70",
-    "/css/ai.css?v=V.26UD21.70",
-    "/css/novokitezhgrad.css?v=V.26UD21.70",
-    "/js/main.js?v=V.26UD21.70",
-    "/js/pjax.js?v=V.26UD21.70",
-    "/js/appstore.js?v=V.26UD21.70",
-    "/js/tools.js?v=V.26UD21.70",
-    "/js/ai-docs.js?v=V.26UD21.70",
-    "/js/ai.js?v=V.26UD21.70",
-    "/js/novokitezhgrad.js?v=V.26UD21.70",
-    "/js/nkl-dock.js?v=V.26UD21.70",
+    "/css/apple.css?v=V.26UD21.81",
+    "/css/appstore.css?v=V.26UD21.81",
+    "/css/stories.css?v=V.26UD21.81",
+    "/css/resources.css?v=V.26UD21.81",
+    "/css/tools.css?v=V.26UD21.81",
+    "/css/ai.css?v=V.26UD21.81",
+    "/css/novokitezhgrad.css?v=V.26UD21.81",
+    "/js/main.js?v=V.26UD21.81",
+    "/js/pjax.js?v=V.26UD21.81",
+    "/js/stories.js?v=V.26UD21.81",
+    "/js/appstore.js?v=V.26UD21.81",
+    "/js/resources.js?v=V.26UD21.81",
+    "/js/tools.js?v=V.26UD21.81",
+    "/js/ai-docs.js?v=V.26UD21.81",
+    "/js/ai.js?v=V.26UD21.81",
+    "/js/novokitezhgrad.js?v=V.26UD21.81",
+    "/js/nkl-dock.js?v=V.26UD21.81",
 ];
 
 self.addEventListener("install", (event) => {
@@ -54,6 +59,7 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
+    if (url.pathname.startsWith("/api/") || req.headers.has("range")) return;
     const isBgmAudio = url.pathname === "/media/novokitezhgrad-city-bgm.m4a" || url.pathname.startsWith("/media/bgm/");
     if (url.pathname.startsWith("/downloads/") || (url.pathname.startsWith("/media/") && !isBgmAudio)) return;
 
