@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="zh" data-theme="light">
+<html lang="zh" data-theme="light" data-palette="claude">
 <head>
     <meta charset="utf-8" />
     <title>Che&#39;s Lab | Che&#39;s Terminal</title>
@@ -22,13 +22,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD22.10" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD22.10" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD22.14" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD22.14" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta id="ap-theme-color" name="theme-color" content="#fbfbfd" />
+    <meta id="ap-theme-color" name="theme-color" content="#faf9f5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD22.10" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD22.14" />
     
     <link rel="preconnect" href="https://joncodeofficial.github.io" crossorigin />
     <link rel="dns-prefetch" href="https://teozeng.dev" />
@@ -38,6 +38,8 @@
     try {
         var t = localStorage.getItem("che-site-theme") || localStorage.getItem("as-store-theme") || "light";
         document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+        var p = localStorage.getItem("che-site-palette");
+        document.documentElement.setAttribute("data-palette", p === "apple" ? "apple" : "claude");
         if (localStorage.getItem("che-glass-blur") === "1") document.documentElement.classList.add("che-glass-blur");
     } catch (e) {}
 })();
@@ -54,24 +56,26 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD22.10" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD22.14" />
 
-<link rel="stylesheet" href="/css/appstore.css?v=V.26UD22.10" />
-
-
-
-<link rel="stylesheet" href="/css/tools.css?v=V.26UD22.10" />
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD22.14" />
 
 
+
+<link rel="stylesheet" href="/css/tools.css?v=V.26UD22.14" />
 
 
 
 
+
+
+<link rel="stylesheet" href="/css/claude-palette.css?v=V.26UD22.14" />
+<link rel="stylesheet" href="/css/companions.css?v=V.26UD22.14" />
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body data-page-type="tools">
     
-<script id="ap-bgm-data" type="application/json">{"defaultSource":"snezhnaya","regions":[{"id":"snezhnaya","name":"至冬","element":"cryo","cycle":true,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD22.10","dur":120},{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD22.10","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD22.10","dur":82}]},{"id":"nodkrai","name":"挪德卡莱","element":"nodkrai","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD22.10","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD22.10","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD22.10","dur":95},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD22.10","dur":185}]},{"id":"natlan","name":"纳塔","element":"pyro","cycle":true,"tracks":[{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/natlan-soul-and-sand.m4a?v=V.26UD22.10","dur":103}]}]}</script>
+<script id="ap-bgm-data" type="application/json">{"defaultSource":"snezhnaya","regions":[{"id":"snezhnaya","name":"至冬","element":"cryo","cycle":true,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD22.14","dur":120},{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD22.14","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD22.14","dur":82}]},{"id":"nodkrai","name":"挪德卡莱","element":"nodkrai","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD22.14","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD22.14","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD22.14","dur":95},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD22.14","dur":185}]},{"id":"natlan","name":"纳塔","element":"pyro","cycle":true,"tracks":[{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/natlan-soul-and-sand.m4a?v=V.26UD22.14","dur":103}]}]}</script>
 <audio id="ap-city-bgm" preload="auto"></audio>
 <script>
 (function () {
@@ -160,7 +164,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD22.10" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD22.10" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD22.14" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD22.14" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -217,6 +221,7 @@
                 <li><a href="/about/">关于本站</a></li>
                 
                 <li><a href="/changelog/">更新日志</a></li>
+                <li><button type="button" class="ap-flyout-action" data-open-companion-gallery="claude">AI 角色设定集</button></li>
             </ul>
         </div>
         <div class="ap-flyout-col">
@@ -258,6 +263,22 @@
     <div class="ap-settings-head">
         <h2 id="ap-settings-title">设置</h2>
         <button id="ap-settings-close" class="ap-settings-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ap-settings-group ap-palette-group">
+        <div class="ap-settings-row ap-palette-head">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">界面色调</span>
+                <span class="ap-settings-sub">默认 Claude 暖羊皮纸与陶土橙，可随时切回 Apple 蓝</span>
+            </div>
+        </div>
+        <div id="ap-palette-seg" class="ap-palette-seg" role="radiogroup" aria-label="界面色调">
+            <button type="button" class="ap-palette-opt is-active" data-palette-pick="claude" role="radio" aria-checked="true">
+                <span class="ap-pal-dot is-claude" aria-hidden="true"></span><span>Claude 暖陶</span>
+            </button>
+            <button type="button" class="ap-palette-opt" data-palette-pick="apple" role="radio" aria-checked="false">
+                <span class="ap-pal-dot is-apple" aria-hidden="true"></span><span>Apple 经典蓝</span>
+            </button>
+        </div>
     </div>
     <div class="ap-settings-group">
         <div class="ap-settings-row">
@@ -314,7 +335,7 @@
                     <div class="as-date-eyebrow" id="tl-eyebrow">EXPLORE / CHE'S LAB</div>
                     <h1 class="as-page-title" id="tl-title">探索</h1>
                 </div>
-                <span class="as-meta-pill" id="tl-pill">站内 6 款本地工具 / 6 款直玩 / 收录 45 个站点</span>
+                <span class="as-meta-pill" id="tl-pill">站内 6 款本地工具 / 6 款直玩 / 收录 46 个站点</span>
             </header>
 
             <div id="tl-view-discover" class="ap-reveal" data-delay="60">
@@ -411,11 +432,12 @@
                                 <h2>免费 AI 入口</h2>
                                 <p>常用大模型对话、长文档研读与 AI 搜索入口</p>
                             </div>
-                            <span class="tl-shelf-cnt">共 8 个站点</span>
+                            <span class="tl-shelf-cnt">共 9 个站点</span>
                         </div>
                         <div class="tl-lockup-grid">
                             
-                            <a class="tl-lockup tl-site-card" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" data-search="deepseek 深度思考、代码编写与中文长文推理，日常主力免费直连 国内直连 免费 免费 ai 入口">
+                            <a class="tl-lockup tl-site-card has-companion" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" data-search="deepseek 深度思考、代码编写与中文长文推理，日常主力免费直连 国内直连 免费 免费 ai 入口">
+                                <span class="tl-cmp-wm" aria-hidden="true"><img src="/images/companions/deepseek-portrait.jpg?v=V.26UD22.14" alt="" loading="lazy" style="object-position:50% 34%" /></span>
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/deepseek.png" alt="DeepSeek" loading="lazy" /></span>
                                 
@@ -429,7 +451,23 @@
                                 <span class="tl-open-pill">打开</span>
                             </a>
                             
+                            <a class="tl-lockup tl-site-card has-companion" href="https://claude.ai/" target="_blank" rel="noopener noreferrer" data-search="claude anthropic 旗舰对话助手，细腻长文写作、深度思辨与高质量代码 需代理 免费额度 免费 ai 入口">
+                                <span class="tl-cmp-wm" aria-hidden="true"><img src="/images/companions/claude-portrait.jpg?v=V.26UD22.14" alt="" loading="lazy" style="object-position:50% 18%" /></span>
+                                
+                                <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#d97757"><i class="fa-solid fa-sun"></i></span>
+                                
+                                <div class="tl-lockup-info">
+                                    <div class="tl-lockup-title-row">
+                                        <strong>Claude</strong>
+                                        <em class="tl-mini-tag">需代理</em>
+                                    </div>
+                                    <span>Anthropic 旗舰对话助手，细腻长文写作、深度思辨与高质量代码</span>
+                                </div>
+                                <span class="tl-open-pill">打开</span>
+                            </a>
+                            
                             <a class="tl-lockup tl-site-card" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer" data-search="kimi 超长上下文文档解析、论文速读与联网资料整理 国内直连 免费 免费 ai 入口">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/kimi.png" alt="Kimi" loading="lazy" /></span>
                                 
@@ -445,6 +483,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer" data-search="豆包 日常问答、文案润色、免费 ai 生图与语音对话 国内直连 免费 免费 ai 入口">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/doubao.png" alt="豆包" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -459,6 +498,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://tongyi.aliyun.com/" target="_blank" rel="noopener noreferrer" data-search="通义千问 文档总结、音视频转文字与多场景办公辅助 国内直连 免费 免费 ai 入口">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/tongyi.png" alt="通义千问" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -471,7 +511,8 @@
                                 <span class="tl-open-pill">打开</span>
                             </a>
                             
-                            <a class="tl-lockup tl-site-card" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-search="google gemini google 多模态大模型对话与长文本分析 需代理 免费额度 免费 ai 入口">
+                            <a class="tl-lockup tl-site-card has-companion" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-search="google gemini google 多模态大模型对话与长文本分析 需代理 免费额度 免费 ai 入口">
+                                <span class="tl-cmp-wm" aria-hidden="true"><img src="/images/companions/gemini-portrait.jpg?v=V.26UD22.14" alt="" loading="lazy" style="object-position:50% 22%" /></span>
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/gemini.png" alt="Google Gemini" loading="lazy" /></span>
                                 
@@ -487,6 +528,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" data-search="notebooklm 导入多篇论文或网页构建专属知识库，支持生成音频概览 需代理 免费 免费 ai 入口">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/notebooklm.png" alt="NotebookLM" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -499,7 +541,8 @@
                                 <span class="tl-open-pill">打开</span>
                             </a>
                             
-                            <a class="tl-lockup tl-site-card" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-search="chatgpt openai 综合对话、联网检索与文件分析 需代理 免费额度 免费 ai 入口">
+                            <a class="tl-lockup tl-site-card has-companion" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-search="chatgpt openai 综合对话、联网检索与文件分析 需代理 免费额度 免费 ai 入口">
+                                <span class="tl-cmp-wm" aria-hidden="true"><img src="/images/companions/gpt-portrait.jpg?v=V.26UD22.14" alt="" loading="lazy" style="object-position:50% 34%" /></span>
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/chatgpt.png" alt="ChatGPT" loading="lazy" /></span>
                                 
@@ -514,6 +557,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" data-search="perplexity 自动聚合网页并附带原始引用出处的 ai 搜索引擎 需代理 免费额度 免费 ai 入口">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/perplexity.png" alt="Perplexity" loading="lazy" /></span>
                                 
@@ -542,6 +586,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://bigjpg.com/" target="_blank" rel="noopener noreferrer" data-search="bigjpg ai 扩图 深度卷积神经网络无损放大，二次元插画与照片去噪扩图神器 国内直连 免费额度 ai 图像与扩图">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/bigjpg.png" alt="Bigjpg AI 扩图" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -555,6 +600,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://squoosh.app/" target="_blank" rel="noopener noreferrer" data-search="squoosh google 开源纯本地图片压缩，支持 webp/avif 实时画质对比 纯本地 免费 ai 图像与扩图">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/squoosh.png" alt="Squoosh" loading="lazy" /></span>
                                 
@@ -570,6 +616,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer" data-search="photopea 浏览器里的免费在线 photoshop，原生打开 psd、ai 与 sketch 免费 免安装 ai 图像与扩图">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/photopea.png" alt="Photopea" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -583,6 +630,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://tinypng.com/" target="_blank" rel="noopener noreferrer" data-search="tinypng 经典智能 png / jpeg / webp 压缩，肉眼无损大幅减体积 免费 ai 图像与扩图">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/tinypng.png" alt="TinyPNG" loading="lazy" /></span>
                                 
@@ -598,6 +646,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.remove.bg/zh" target="_blank" rel="noopener noreferrer" data-search="remove.bg 一键 ai 人像、证件照与商品图自动抠图去背景 免费额度 ai 图像与扩图">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/removebg.png" alt="Remove.bg" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -611,6 +660,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer" data-search="excalidraw 手绘风架构图、流程图与思维白板，打开即画纯本地保存 纯本地 免费 ai 图像与扩图">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/excalidraw.png" alt="Excalidraw" loading="lazy" /></span>
                                 
@@ -639,6 +689,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://tool.lu/tool/" target="_blank" rel="noopener noreferrer" data-search="tool.lu 在线工具 老牌全能程序员工具箱：代码格式化、加解密、正则、进制与转换 国内直连 免费 综合工具集合">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/toollu.png" alt="Tool.lu 在线工具" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -652,6 +703,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://www.lanren-tools.com/" target="_blank" rel="noopener noreferrer" data-search="懒人工具箱 即开即用的免费在线工具合集，涵盖文本处理、图片与日常转换 国内直连 免费 综合工具集合">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/lanren.png" alt="懒人工具箱" loading="lazy" /></span>
                                 
@@ -667,6 +719,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://it-tools.tech/" target="_blank" rel="noopener noreferrer" data-search="it-tools 界面清爽的开源极客工具集合，覆盖网络、加密、docker 与编解码 开源 免费 综合工具集合">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/ittools.png" alt="IT-Tools" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -681,6 +734,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer" data-search="cyberchef 万能数据编解码、加密解密与流水线转换“瑞士军刀” 纯本地 开源 综合工具集合">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/cyberchef.png" alt="CyberChef" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -694,6 +748,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://pairdrop.net/" target="_blank" rel="noopener noreferrer" data-search="pairdrop 跨平台浏览器版隔空投送，无需装客户端即可局域网传文件 免费 免安装 综合工具集合">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/pairdrop.png" alt="PairDrop" loading="lazy" /></span>
                                 
@@ -722,6 +777,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.ilovepdf.com/zh-cn" target="_blank" rel="noopener noreferrer" data-search="ilovepdf pdf 合并、拆分、压缩、加水印及与 word / ppt / excel 互转 国内直连 免费 文档与格式转换">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/ilovepdf.png" alt="iLovePDF" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -735,6 +791,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://tools.pdf24.org/zh/" target="_blank" rel="noopener noreferrer" data-search="pdf24 tools 免费无水印的全套 pdf 工具，支持合并、重排、ocr 与压缩 国内直连 免费 文档与格式转换">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/pdf24.png" alt="PDF24 Tools" loading="lazy" /></span>
                                 
@@ -750,6 +807,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://convertio.co/zh/" target="_blank" rel="noopener noreferrer" data-search="convertio 支持 300+ 种文档、音视频、图片、字体与电子书格式互转 免费额度 文档与格式转换">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/convertio.png" alt="Convertio" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -764,6 +822,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://cloudconvert.com/" target="_blank" rel="noopener noreferrer" data-search="cloudconvert 高质量万能格式转换，支持 200+ 格式及精细参数自定义 免费额度 文档与格式转换">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/cloudconvert.png" alt="CloudConvert" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -777,6 +836,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://mermaid.live/" target="_blank" rel="noopener noreferrer" data-search="mermaid live 用文本绘制流程图、时序图与思维导图，一键导出高清 svg/png 免费 开源 文档与格式转换">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/mermaid.png" alt="Mermaid Live" loading="lazy" /></span>
                                 
@@ -805,6 +865,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.paperpass.com/" target="_blank" rel="noopener noreferrer" data-search="paperpass 查重 老牌高校常用论文查重与 aigc 疑似度检测，适合定稿前自检 国内直连 查重/ai率 学术与论文查重">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/paperpass.png" alt="PaperPass 查重" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -818,6 +879,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://www.paperyy.com/" target="_blank" rel="noopener noreferrer" data-search="paperyy 免费查重 每日提供免费初稿查重与 aigc 检测额度，学生党初筛常用 国内直连 每日免费 学术与论文查重">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/paperyy.png" alt="PaperYY 免费查重" loading="lazy" /></span>
                                 
@@ -833,6 +895,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://cx.cnki.net/" target="_blank" rel="noopener noreferrer" data-search="知网个人查重 中国知网官方个人论文查重与 aigc 检测服务入口 国内直连 官方 学术与论文查重">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/cnki.png" alt="知网个人查重" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -846,6 +909,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://vpcs.fanyu.com/" target="_blank" rel="noopener noreferrer" data-search="维普论文检测 维普官方论文查重与 aigc 风险评估平台，高校主流定稿标准之一 国内直连 官方 学术与论文查重">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/weipu.png" alt="维普论文检测" loading="lazy" /></span>
                                 
@@ -861,6 +925,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.ncpssd.cn/" target="_blank" rel="noopener noreferrer" data-search="国家哲学社会科学文献中心 社科、哲学、政治学等国内学术期刊全文免费检索与下载 国内直连 免费 学术与论文查重">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-gloss" style="--ico-c:#0f766e"><i class="fa-solid fa-landmark"></i></span>
                                 
                                 <div class="tl-lockup-info">
@@ -874,6 +939,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://www.marxists.org/chinese/" target="_blank" rel="noopener noreferrer" data-search="中文马克思主义文库 经典马恩列毛著作、文献与历史资料全文本在线查阅 免费 学术与论文查重">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/marxists.png" alt="中文马克思主义文库" loading="lazy" /></span>
                                 
@@ -889,6 +955,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" data-search="google scholar 全球学术论文检索、被引用追踪与标准参考文献格式导出 需代理 免费 学术与论文查重">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/scholar.png" alt="Google Scholar" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -902,6 +969,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" data-search="arxiv 计算机、人工智能与数理学科前沿开放获取论文预印本库 免费 学术与论文查重">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/arxiv.png" alt="arXiv" loading="lazy" /></span>
                                 
@@ -930,6 +998,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.deepl.com/zh/translator" target="_blank" rel="noopener noreferrer" data-search="deepl 翻译 高准确度的英文学术文献阅读与论文段落润色翻译 免费额度 翻译与免费 ppt">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/deepl.png" alt="DeepL 翻译" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -943,6 +1012,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://immersivetranslate.com/zh-Hans/" target="_blank" rel="noopener noreferrer" data-search="沉浸式翻译 免费双语对照网页、pdf 文档与双语视频字幕翻译工具 国内直连 免费 翻译与免费 ppt">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/immersive.png" alt="沉浸式翻译" loading="lazy" /></span>
                                 
@@ -958,6 +1028,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://fanyi.caiyunapp.com/" target="_blank" rel="noopener noreferrer" data-search="彩云小译 支持网页、pdf 文档中英对照翻译，国内直连速度快 国内直连 免费额度 翻译与免费 ppt">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/caiyun.png" alt="彩云小译" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -971,6 +1042,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://fanyi.youdao.com/" target="_blank" rel="noopener noreferrer" data-search="有道翻译 经典中英词典、长句翻译与文档翻译，支持专业词汇释义 国内直连 免费 翻译与免费 ppt">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/youdao.png" alt="有道翻译" loading="lazy" /></span>
                                 
@@ -986,6 +1058,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" data-search="google 翻译 支持百余种语言的文本、图片与文档免费在线翻译 需代理 免费 翻译与免费 ppt">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/gtranslate.png" alt="Google 翻译" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -999,6 +1072,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://www.officeplus.cn/" target="_blank" rel="noopener noreferrer" data-search="officeplus 微软官方免费 ppt / word / excel 高质量模板库，无套路直下 国内直连 免费 翻译与免费 ppt">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/officeplus.png" alt="OfficePLUS" loading="lazy" /></span>
                                 
@@ -1014,6 +1088,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.canva.cn/" target="_blank" rel="noopener noreferrer" data-search="canva 可画 在线免费制作演示文稿、海报、简历与社媒封面的设计神器 国内直连 免费额度 翻译与免费 ppt">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/canva.png" alt="Canva 可画" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -1028,6 +1103,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://gamma.app/" target="_blank" rel="noopener noreferrer" data-search="gamma ai ppt 输入主题或大纲即可 ai 生成现代排版 ppt，支持导出 pptx/pdf 需代理 免费额度 翻译与免费 ppt">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/gamma.png" alt="Gamma AI PPT" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -1041,6 +1117,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://www.mindshow.fun/" target="_blank" rel="noopener noreferrer" data-search="mindshow 粘贴 markdown 或提纲自动排版生成 ppt，国内直连即开即用 国内直连 免费额度 翻译与免费 ppt">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/mindshow.png" alt="MindShow" loading="lazy" /></span>
                                 
@@ -1069,6 +1146,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://www.yikm.net/" target="_blank" rel="noopener noreferrer" data-search="小霸王其乐无穷 经典 fc 红白机、gba 与街机在线模拟器，支持按键映射与存档 国内直连 免费 线上游戏与摸鱼">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/yikm.png" alt="小霸王其乐无穷" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -1082,6 +1160,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://poki.com/zh" target="_blank" rel="noopener noreferrer" data-search="poki 在线小游戏 全球精品 html5 网页小游戏合集，地铁跑酷、神庙逃亡等点开即玩 免费 免安装 线上游戏与摸鱼">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/poki.png" alt="Poki 在线小游戏" loading="lazy" /></span>
                                 
@@ -1097,6 +1176,7 @@
                             
                             <a class="tl-lockup tl-site-card" href="https://slowroads.io/" target="_blank" rel="noopener noreferrer" data-search="slow roads 浏览器 3d 无限公路驾驶模拟器，画风清新的解压摸鱼神器 免费 3d 网页 线上游戏与摸鱼">
                                 
+                                
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/slowroads.png" alt="Slow Roads" loading="lazy" /></span>
                                 
                                 <div class="tl-lockup-info">
@@ -1110,6 +1190,7 @@
                             </a>
                             
                             <a class="tl-lockup tl-site-card" href="https://tetr.io/" target="_blank" rel="noopener noreferrer" data-search="tetr.io 手感极佳的现代网页版竞技俄罗斯方块，支持单人冲分与联机对战 免费 联机 线上游戏与摸鱼">
+                                
                                 
                                 <span class="tl-site-ico tl-site-ico-img"><img src="/icons/sites/tetrio.png" alt="TETR.IO" loading="lazy" /></span>
                                 
@@ -1575,13 +1656,13 @@
         <button class="as-dock-sheet-item" type="button" data-tl-nav="sites">
             <i class="fa-solid fa-layer-group as-dock-sheet-ico"></i>
             <span class="as-dock-sheet-name">全部精选站点</span>
-            <span class="as-dock-sheet-count">45</span>
+            <span class="as-dock-sheet-count">46</span>
         </button>
         
         <button class="as-dock-sheet-item" type="button" data-tl-nav="cat:ai">
             <svg class="as-dock-sheet-ico as-sf-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8l1.4 4.2 4.2 1.4-4.2 1.4L10 14l-1.4-4.2L4.4 8.4l4.2-1.4z"/><path d="M15.4 13.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>
             <span class="as-dock-sheet-name">免费 AI 入口</span>
-            <span class="as-dock-sheet-count">8</span>
+            <span class="as-dock-sheet-count">9</span>
         </button>
         
         <button class="as-dock-sheet-item" type="button" data-tl-nav="cat:image">
@@ -1635,15 +1716,53 @@
     <div id="ap-preview" class="ap-preview" aria-hidden="true">
         <img id="ap-preview-img" src="" alt="" />
     </div>
-    <script src="/js/glass-engine.js?v=V.26UD22.10"></script>
-    <script src="/js/main.js?v=V.26UD22.10"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD22.10" defer></script>
+    
+<script id="ap-companions-data" type="application/json">[{"id":"claude","name":"Claude","vendor":"anthropic","role":"陶土暖阳 文本与思辨伴侣","shortRole":"文本与思辨","tagline":"偏爱温润羊皮纸与细腻措辞，擅长长文推敲与沉静对谈。","accent":"#D97757","accentSoft":"rgba(217, 119, 87, 0.16)","swatches":[{"name":"陶土橙","hex":"#D97757"},{"name":"羊皮纸","hex":"#FAF9F5"},{"name":"暖炭墨","hex":"#141413"}],"portrait":"/images/companions/claude-portrait.jpg","sheet":"/images/companions/claude-sheet.jpg","focus":"50% 18%","cardFocus":"50% 14%","greeting":"泡杯热茶，把想推敲的想法慢慢写给我吧","portraitUrl":"/images/companions/claude-portrait.jpg?v=V.26UD22.14","sheetUrl":"/images/companions/claude-sheet.jpg?v=V.26UD22.14","chatUrl":"/ai/?companion=claude"},{"id":"deepseek","name":"DeepSeek","vendor":"deepseek","role":"鲸海女仆 深度推理伴侣","shortRole":"深度推理","tagline":"源自深海的蓝鲸少女，思路清晰敏捷，擅长硬核代码与逻辑拆解。","accent":"#2563EB","accentSoft":"rgba(37, 99, 235, 0.15)","swatches":[{"name":"鲸海蓝","hex":"#2563EB"},{"name":"晴空水","hex":"#60A5FA"},{"name":"深渊靛","hex":"#1E3A5F"}],"portrait":"/images/companions/deepseek-portrait.jpg","sheet":"/images/companions/deepseek-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"复杂的逻辑和代码难题，交给蓝鲸一步步拆开看","portraitUrl":"/images/companions/deepseek-portrait.jpg?v=V.26UD22.14","sheetUrl":"/images/companions/deepseek-sheet.jpg?v=V.26UD22.14","chatUrl":"/ai/?companion=deepseek"},{"id":"gpt","name":"GPT","vendor":"openai","role":"圣白幼龙 全能统筹伴侣","shortRole":"全能统筹","tagline":"掌心浮现金纹的银白龙娘，稳重从容，胜任日常问答与复杂统筹。","accent":"#9B87D4","accentSoft":"rgba(155, 135, 212, 0.17)","swatches":[{"name":"龙瞳紫","hex":"#9B87D4"},{"name":"圣纹金","hex":"#D6B46C"},{"name":"珍珠白","hex":"#F8F6FC"}],"portrait":"/images/companions/gpt-portrait.jpg","sheet":"/images/companions/gpt-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"任务已就绪，把需求交给我就好","portraitUrl":"/images/companions/gpt-portrait.jpg?v=V.26UD22.14","sheetUrl":"/images/companions/gpt-sheet.jpg?v=V.26UD22.14","chatUrl":"/ai/?companion=gpt"},{"id":"gemini","name":"Gemini","vendor":"google","role":"星辉双子 多模态灵感伴侣","shortRole":"多模态灵感","tagline":"异瞳狐耳的星芒少女，视野开阔，擅长多模态理解与创意发散。","accent":"#6E78FF","accentSoft":"rgba(110, 120, 255, 0.16)","swatches":[{"name":"星辉蓝","hex":"#6E78FF"},{"name":"极光紫","hex":"#C084FC"},{"name":"午夜靛","hex":"#1D2246"}],"portrait":"/images/companions/gemini-portrait.jpg","sheet":"/images/companions/gemini-sheet.jpg","focus":"50% 22%","cardFocus":"50% 16%","greeting":"丢张图片或天马行空的灵感进来，我们一起点亮星芒","portraitUrl":"/images/companions/gemini-portrait.jpg?v=V.26UD22.14","sheetUrl":"/images/companions/gemini-sheet.jpg?v=V.26UD22.14","chatUrl":"/ai/?companion=gemini"}]</script>
+<div id="ap-companion-modal" class="ap-cmp-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-cmp-title">
+    <div class="ap-cmp-sheet">
+        <div class="ap-cmp-top">
+            <div id="ap-cmp-tabs" class="ap-cmp-tabs" role="tablist" aria-label="切换 AI 角色"></div>
+            <button id="ap-cmp-close" class="ap-cmp-close" type="button" aria-label="关闭设定集"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ap-cmp-body">
+            <div class="ap-cmp-stage">
+                <div class="ap-cmp-view-seg" role="group" aria-label="切换视图">
+                    <button type="button" class="ap-cmp-view-btn is-active" data-cmp-view="sheet">原版三视图</button>
+                    <button type="button" class="ap-cmp-view-btn" data-cmp-view="portrait">定制肖像</button>
+                </div>
+                <button type="button" id="ap-cmp-img-btn" class="ap-cmp-img-wrap" title="点击放大查看高清大图" aria-label="放大查看角色立绘">
+                    <img id="ap-cmp-img" src="" alt="" decoding="async" />
+                    <span class="ap-cmp-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> 放大查看</span>
+                </button>
+            </div>
+            <div class="ap-cmp-info">
+                <span class="ap-cmp-eyebrow">AI 伴侣设定档案</span>
+                <h2 id="ap-cmp-title" class="ap-cmp-title">Claude</h2>
+                <p id="ap-cmp-role" class="ap-cmp-role"></p>
+                <p id="ap-cmp-tagline" class="ap-cmp-tagline"></p>
+                <div class="ap-cmp-swatch-block">
+                    <span class="ap-cmp-label">角色专属色卡（点击复制）</span>
+                    <div id="ap-cmp-swatches" class="ap-cmp-swatches"></div>
+                </div>
+                <div class="ap-cmp-actions">
+                    <a id="ap-cmp-chat-link" class="ap-btn ap-btn-primary ap-cmp-cta" href="/ai/">前往 Chat with 对话 <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></a>
+                </div>
+                <div id="ap-cmp-toast" class="ap-cmp-toast" role="status" aria-live="polite" hidden></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="/js/glass-engine.js?v=V.26UD22.14"></script>
+    <script src="/js/main.js?v=V.26UD22.14"></script>
+    <script src="/js/companions.js?v=V.26UD22.14"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD22.14" defer></script>
     
     
-    <script id="ap-page-scripts" type="application/json">["/js/tools.js?v=V.26UD22.10"]</script>
+    <script id="ap-page-scripts" type="application/json">["/js/tools.js?v=V.26UD22.14"]</script>
     <script>window.__AP_PAGE_SCRIPTS__ = JSON.parse(document.getElementById("ap-page-scripts").textContent || "[]");</script>
-    <script src="/js/pjax.js?v=V.26UD22.10"></script>
-    <script src="/js/spotlight.js?v=V.26UD22.10" defer></script>
+    <script src="/js/pjax.js?v=V.26UD22.14"></script>
+    <script src="/js/spotlight.js?v=V.26UD22.14" defer></script>
     
     <script>
         if ("serviceWorker" in navigator) {
