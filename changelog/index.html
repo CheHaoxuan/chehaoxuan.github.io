@@ -5,30 +5,30 @@
     <meta charset="utf-8" />
     <title>更新日志 | Che&#39;s Terminal</title>
     <meta name="author" content="CheHaoxuan" />
-    <meta name="description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
+    <meta name="description" content="CheChe Media 的个人工作空间 —— 文章、软件与 AI Agent，都在这里。" />
     <meta name="keywords" content="车浩轩, CheHaoxuan, Che&#39;s Terminal, 个人博客" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://chechehx.cn/changelog/" />
     <meta property="og:site_name" content="Che's Terminal" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="更新日志 | Che&#39;s Terminal" />
-    <meta property="og:description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
+    <meta property="og:description" content="CheChe Media 的个人工作空间 —— 文章、软件与 AI Agent，都在这里。" />
     <meta property="og:url" content="https://chechehx.cn/changelog/" />
     <meta property="og:image" content="https://chechehx.cn/icons/icon-180.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="更新日志 | Che&#39;s Terminal" />
-    <meta name="twitter:description" content="向着星辰与深渊，欢迎来到车车的个人博客网站。" />
+    <meta name="twitter:description" content="CheChe Media 的个人工作空间 —— 文章、软件与 AI Agent，都在这里。" />
     <meta name="twitter:image" content="https://chechehx.cn/icons/icon-180.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD22.17" />
-    <link rel="icon" href="/favicon.ico?v=V.26UD22.17" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD24.12" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD24.12" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta id="ap-theme-color" name="theme-color" content="#faf9f5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD22.17" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD24.12" />
     
     <script>
 (function () {
@@ -37,6 +37,10 @@
         document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
         var p = localStorage.getItem("che-site-palette");
         document.documentElement.setAttribute("data-palette", p === "apple" ? "apple" : "claude");
+        var l = localStorage.getItem("che-site-lang") || localStorage.getItem("nkl_lang") || "zh";
+        l = l === "en" ? "en" : "zh";
+        document.documentElement.setAttribute("data-lang", l);
+        document.documentElement.lang = l === "en" ? "en" : "zh-CN";
         if (localStorage.getItem("che-glass-blur") === "1") document.documentElement.classList.add("che-glass-blur");
     } catch (e) {}
 })();
@@ -52,7 +56,7 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
-<link rel="stylesheet" href="/css/apple.css?v=V.26UD22.17" />
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD24.12" />
 
 
 
@@ -60,16 +64,16 @@
 
 
 
-<link rel="stylesheet" href="/css/changelog.css?v=V.26UD22.17" />
+<link rel="stylesheet" href="/css/changelog.css?v=V.26UD24.12" />
 
 
-<link rel="stylesheet" href="/css/claude-palette.css?v=V.26UD22.17" />
-<link rel="stylesheet" href="/css/companions.css?v=V.26UD22.17" />
+<link rel="stylesheet" href="/css/claude-palette.css?v=V.26UD24.12" />
+<link rel="stylesheet" href="/css/companions.css?v=V.26UD24.12" />
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body data-page-type="changelog">
     
-<script id="ap-bgm-data" type="application/json">{"defaultSource":"snezhnaya","regions":[{"id":"snezhnaya","name":"至冬","element":"cryo","cycle":true,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD22.17","dur":120},{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD22.17","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD22.17","dur":82}]},{"id":"nodkrai","name":"挪德卡莱","element":"nodkrai","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD22.17","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD22.17","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD22.17","dur":95},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD22.17","dur":185}]},{"id":"natlan","name":"纳塔","element":"pyro","cycle":true,"tracks":[{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/natlan-soul-and-sand.m4a?v=V.26UD22.17","dur":103}]}]}</script>
+<script id="ap-bgm-data" type="application/json">{"defaultSource":"snezhnaya","regions":[{"id":"snezhnaya","name":"至冬","element":"cryo","cycle":true,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD24.12","dur":120},{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD24.12","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD24.12","dur":82}]},{"id":"nodkrai","name":"挪德卡莱","element":"nodkrai","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD24.12","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD24.12","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD24.12","dur":95},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD24.12","dur":185}]},{"id":"natlan","name":"纳塔","element":"pyro","cycle":true,"tracks":[{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/natlan-soul-and-sand.m4a?v=V.26UD24.12","dur":103}]}]}</script>
 <audio id="ap-city-bgm" preload="auto"></audio>
 <script>
 (function () {
@@ -158,7 +162,7 @@
             
             
             
-            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD22.17" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD22.17" alt="" width="17" height="17" /></a></li>
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD24.12" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD24.12" alt="" width="17" height="17" /></a></li>
             
             
             
@@ -172,6 +176,9 @@
             </li>
         </ul>
         <div class="ap-nav-actions">
+            <button id="ap-lang-toggle" class="ap-icon-btn ap-lang-btn" type="button" title="切换语言 / Switch language" aria-label="切换语言 / Switch language" data-i18n-skip>
+                <span id="ap-lang-label">EN</span>
+            </button>
             <button id="ap-search-btn" class="ap-icon-btn" type="button" title="全站搜索 (⌘K)" aria-label="全站搜索" aria-haspopup="dialog">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </button>
@@ -327,14 +334,55 @@
         <h1>更新日志</h1>
         <p class="cl-lead">记录 Che's Terminal 的功能更新、体验优化与问题修复。从原创软件到 Che's Books，这里会持续更新。</p>
         <div class="cl-hero-meta">
-            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD22.17</span>
-            <span class="cl-count">共 100 次更新记录</span>
+            <span class="cl-current"><span class="cl-current-dot"></span>当前版本 V.26UD24.12</span>
+            <span class="cl-count">共 101 次更新记录</span>
         </div>
     </header>
 
     <div class="cl-timeline">
         
-        <article class="cl-entry ap-reveal" data-delay="0">
+        <article class="cl-entry ap-reveal is-latest" data-delay="0">
+            <div class="cl-marker" aria-hidden="true"><span></span></div>
+            <div class="cl-card">
+                <div class="cl-meta">
+                    <span class="cl-ver">V.26UD24.12</span>
+                    <span class="cl-date">2026-12-24</span>
+                    <span class="cl-badge">最新</span>
+                </div>
+                <h2>CheChe Media 品牌升级与全站中 / EN 双语模式</h2>
+                <p class="cl-summary">首页标语升级为 CheChe Media 工作空间，页脚与关于页统一 CheChe Media 品牌；全站新增中 / 英文一键切换，覆盖导航、首页、App Store、Che&#39;s Books、Che&#39;s Lab、ChengGe AI、投稿页、更新日志与 Agent 页面。</p>
+                
+                <div class="cl-tags">
+                    <span class="cl-tag">CheChe Media</span><span class="cl-tag">English</span><span class="cl-tag">双语</span><span class="cl-tag">品牌升级</span>
+                </div>
+                
+                
+                <section class="cl-group cl-group-new">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-plus"></i></span>
+                        新增
+                        <span class="cl-group-num">3</span>
+                    </h3>
+                    <ul>
+                        <li>全站新增 `EN / 中文` 语言切换按钮（顶栏右侧），选择保存在本机并在刷新、PJAX 无刷新跳转后保持；与 C.AI Novokitezhgrad 页面原有语言切换按钮双向同步。</li><li>英文模式覆盖全站界面：导航与探索菜单、设置面板、首页全部板块、Che&#39;s App Store（列表、详情、评分与版本记录）、Che&#39;s Books 书库与 PDF 阅读器、Che&#39;s Lab 工具与站点目录、ChengGe AI 欢迎页 / 模型选择器 / 设置与口令窗口、投稿页、更新日志与关于页；文章正文、书籍内容、更新日志条目等原始内容保持原语言。</li><li>关于页新增中英双语正文区块，中文 / 英文模式各自显示对应正文与目录，不再生成重复目录；评论组件界面标签同步翻译。</li>
+                    </ul>
+                </section>
+                
+                <section class="cl-group cl-group-improve">
+                    <h3>
+                        <span class="cl-group-ico"><i class="fa-solid fa-bolt"></i></span>
+                        优化
+                        <span class="cl-group-num">4</span>
+                    </h3>
+                    <ul>
+                        <li>首页 Hero 文案更新：主标题保留 Che&#39;s Terminal，副标题改为 `Welcome to CheChe Media`，中文描述改为「CheChe Media 的个人工作空间 —— 文章、软件与 AI Agent，都在这里。」；英文模式对应 `A personal workspace for writing, software and AI agents.`。</li><li>品牌升级为 CheChe Media：页脚版权改为 `Copyright © 2022 - 2026 CheChe Media`，关于页标题改为「关于 CheChe Media」，C.AI Novokitezhgrad 页脚与 Web Manifest 同步更新。</li><li>App Store 产品目录、Che&#39;s Lab 精选站点与伴侣档案补齐英文描述，英文模式下界面与介绍保持一致；ChengGe AI 欢迎打字机文案随语言切换实时更新。</li><li>语言切换保持液态玻璃玻璃折射、导航指示条与页面布局稳定，切换时触发导航尺寸重排并对 360px 手机宽度完成适配。</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </article>
+        
+        <article class="cl-entry ap-reveal" data-delay="60">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -375,7 +423,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="60">
+        <article class="cl-entry ap-reveal" data-delay="120">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -427,7 +475,7 @@
             </div>
         </article>
         
-        <article class="cl-entry ap-reveal" data-delay="120">
+        <article class="cl-entry ap-reveal" data-delay="180">
             <div class="cl-marker" aria-hidden="true"><span></span></div>
             <div class="cl-card">
                 <div class="cl-meta">
@@ -4444,9 +4492,7 @@
 <footer class="ap-footer">
     <div class="ap-footer-inner">
         <div>
-            Copyright &copy; 2022 - 2026 Che&#39;s Terminal
-            <span class="ap-footer-sep">·</span>
-            &commat;CheHaoxuan
+            Copyright &copy; 2022 - 2026 CheChe Media
         </div>
         <div class="ap-social-bar" aria-label="联系方式与社交主页">
     <a href="https://space.bilibili.com/166542404" target="_blank" rel="noopener noreferrer" title="哔哩哔哩" aria-label="哔哩哔哩"><i class="fa-brands fa-bilibili" aria-hidden="true"></i></a>
@@ -4477,7 +4523,7 @@
         <img id="ap-preview-img" src="" alt="" />
     </div>
     
-<script id="ap-companions-data" type="application/json">[{"id":"claude","name":"Claude","vendor":"anthropic","role":"陶土暖阳 文本与思辨伴侣","shortRole":"文本与思辨","tagline":"偏爱温润羊皮纸与细腻措辞，擅长长文推敲与沉静对谈。","accent":"#D97757","accentSoft":"rgba(217, 119, 87, 0.16)","swatches":[{"name":"陶土橙","hex":"#D97757"},{"name":"羊皮纸","hex":"#FAF9F5"},{"name":"暖炭墨","hex":"#141413"}],"portrait":"/images/companions/claude-portrait.jpg","sheet":"/images/companions/claude-sheet.jpg","focus":"50% 18%","cardFocus":"50% 14%","greeting":"泡杯热茶，把想推敲的想法慢慢写给我吧","portraitUrl":"/images/companions/claude-portrait.jpg?v=V.26UD22.17","sheetUrl":"/images/companions/claude-sheet.jpg?v=V.26UD22.17","chatUrl":"/ai/?companion=claude"},{"id":"deepseek","name":"DeepSeek","vendor":"deepseek","role":"鲸海女仆 深度推理伴侣","shortRole":"深度推理","tagline":"源自深海的蓝鲸少女，思路清晰敏捷，擅长硬核代码与逻辑拆解。","accent":"#2563EB","accentSoft":"rgba(37, 99, 235, 0.15)","swatches":[{"name":"鲸海蓝","hex":"#2563EB"},{"name":"晴空水","hex":"#60A5FA"},{"name":"深渊靛","hex":"#1E3A5F"}],"portrait":"/images/companions/deepseek-portrait.jpg","sheet":"/images/companions/deepseek-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"复杂的逻辑和代码难题，交给蓝鲸一步步拆开看","portraitUrl":"/images/companions/deepseek-portrait.jpg?v=V.26UD22.17","sheetUrl":"/images/companions/deepseek-sheet.jpg?v=V.26UD22.17","chatUrl":"/ai/?companion=deepseek"},{"id":"gpt","name":"GPT","vendor":"openai","role":"圣白幼龙 全能统筹伴侣","shortRole":"全能统筹","tagline":"掌心浮现金纹的银白龙娘，稳重从容，胜任日常问答与复杂统筹。","accent":"#9B87D4","accentSoft":"rgba(155, 135, 212, 0.17)","swatches":[{"name":"龙瞳紫","hex":"#9B87D4"},{"name":"圣纹金","hex":"#D6B46C"},{"name":"珍珠白","hex":"#F8F6FC"}],"portrait":"/images/companions/gpt-portrait.jpg","sheet":"/images/companions/gpt-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"任务已就绪，把需求交给我就好","portraitUrl":"/images/companions/gpt-portrait.jpg?v=V.26UD22.17","sheetUrl":"/images/companions/gpt-sheet.jpg?v=V.26UD22.17","chatUrl":"/ai/?companion=gpt"},{"id":"gemini","name":"Gemini","vendor":"google","role":"星辉双子 多模态灵感伴侣","shortRole":"多模态灵感","tagline":"异瞳狐耳的星芒少女，视野开阔，擅长多模态理解与创意发散。","accent":"#6E78FF","accentSoft":"rgba(110, 120, 255, 0.16)","swatches":[{"name":"星辉蓝","hex":"#6E78FF"},{"name":"极光紫","hex":"#C084FC"},{"name":"午夜靛","hex":"#1D2246"}],"portrait":"/images/companions/gemini-portrait.jpg","sheet":"/images/companions/gemini-sheet.jpg","focus":"50% 22%","cardFocus":"50% 16%","greeting":"丢张图片或天马行空的灵感进来，我们一起点亮星芒","portraitUrl":"/images/companions/gemini-portrait.jpg?v=V.26UD22.17","sheetUrl":"/images/companions/gemini-sheet.jpg?v=V.26UD22.17","chatUrl":"/ai/?companion=gemini"}]</script>
+<script id="ap-companions-data" type="application/json">[{"id":"claude","name":"Claude","vendor":"anthropic","role":"陶土暖阳 文本与思辨伴侣","shortRole":"文本与思辨","tagline":"偏爱温润羊皮纸与细腻措辞，擅长长文推敲与沉静对谈。","accent":"#D97757","accentSoft":"rgba(217, 119, 87, 0.16)","swatches":[{"name":"陶土橙","hex":"#D97757"},{"name":"羊皮纸","hex":"#FAF9F5"},{"name":"暖炭墨","hex":"#141413"}],"portrait":"/images/companions/claude-portrait.jpg","sheet":"/images/companions/claude-sheet.jpg","focus":"50% 18%","cardFocus":"50% 14%","greeting":"泡杯热茶，把想推敲的想法慢慢写给我吧","portraitUrl":"/images/companions/claude-portrait.jpg?v=V.26UD24.12","sheetUrl":"/images/companions/claude-sheet.jpg?v=V.26UD24.12","chatUrl":"/ai/?companion=claude"},{"id":"deepseek","name":"DeepSeek","vendor":"deepseek","role":"鲸海女仆 深度推理伴侣","shortRole":"深度推理","tagline":"源自深海的蓝鲸少女，思路清晰敏捷，擅长硬核代码与逻辑拆解。","accent":"#2563EB","accentSoft":"rgba(37, 99, 235, 0.15)","swatches":[{"name":"鲸海蓝","hex":"#2563EB"},{"name":"晴空水","hex":"#60A5FA"},{"name":"深渊靛","hex":"#1E3A5F"}],"portrait":"/images/companions/deepseek-portrait.jpg","sheet":"/images/companions/deepseek-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"复杂的逻辑和代码难题，交给蓝鲸一步步拆开看","portraitUrl":"/images/companions/deepseek-portrait.jpg?v=V.26UD24.12","sheetUrl":"/images/companions/deepseek-sheet.jpg?v=V.26UD24.12","chatUrl":"/ai/?companion=deepseek"},{"id":"gpt","name":"GPT","vendor":"openai","role":"圣白幼龙 全能统筹伴侣","shortRole":"全能统筹","tagline":"掌心浮现金纹的银白龙娘，稳重从容，胜任日常问答与复杂统筹。","accent":"#9B87D4","accentSoft":"rgba(155, 135, 212, 0.17)","swatches":[{"name":"龙瞳紫","hex":"#9B87D4"},{"name":"圣纹金","hex":"#D6B46C"},{"name":"珍珠白","hex":"#F8F6FC"}],"portrait":"/images/companions/gpt-portrait.jpg","sheet":"/images/companions/gpt-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"任务已就绪，把需求交给我就好","portraitUrl":"/images/companions/gpt-portrait.jpg?v=V.26UD24.12","sheetUrl":"/images/companions/gpt-sheet.jpg?v=V.26UD24.12","chatUrl":"/ai/?companion=gpt"},{"id":"gemini","name":"Gemini","vendor":"google","role":"星辉双子 多模态灵感伴侣","shortRole":"多模态灵感","tagline":"异瞳狐耳的星芒少女，视野开阔，擅长多模态理解与创意发散。","accent":"#6E78FF","accentSoft":"rgba(110, 120, 255, 0.16)","swatches":[{"name":"星辉蓝","hex":"#6E78FF"},{"name":"极光紫","hex":"#C084FC"},{"name":"午夜靛","hex":"#1D2246"}],"portrait":"/images/companions/gemini-portrait.jpg","sheet":"/images/companions/gemini-sheet.jpg","focus":"50% 22%","cardFocus":"50% 16%","greeting":"丢张图片或天马行空的灵感进来，我们一起点亮星芒","portraitUrl":"/images/companions/gemini-portrait.jpg?v=V.26UD24.12","sheetUrl":"/images/companions/gemini-sheet.jpg?v=V.26UD24.12","chatUrl":"/ai/?companion=gemini"}]</script>
 <div id="ap-companion-modal" class="ap-cmp-dp" hidden role="dialog" aria-modal="true" aria-labelledby="ap-cmp-title">
     <div class="ap-cmp-dp-blur" aria-hidden="true"></div>
     <header class="ap-cmp-topbar" id="ap-cmp-topbar">
@@ -4533,16 +4579,17 @@
     </main>
 </div>
 
-    <script src="/js/glass-engine.js?v=V.26UD22.17"></script>
-    <script src="/js/main.js?v=V.26UD22.17"></script>
-    <script src="/js/companions.js?v=V.26UD22.17"></script>
-    <script src="/js/animated-tab-favicon.js?v=V.26UD22.17" defer></script>
+    <script src="/js/glass-engine.js?v=V.26UD24.12"></script>
+    <script src="/js/i18n.js?v=V.26UD24.12"></script>
+    <script src="/js/main.js?v=V.26UD24.12"></script>
+    <script src="/js/companions.js?v=V.26UD24.12"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD24.12" defer></script>
     
     
     <script id="ap-page-scripts" type="application/json">[]</script>
     <script>window.__AP_PAGE_SCRIPTS__ = JSON.parse(document.getElementById("ap-page-scripts").textContent || "[]");</script>
-    <script src="/js/pjax.js?v=V.26UD22.17"></script>
-    <script src="/js/spotlight.js?v=V.26UD22.17" defer></script>
+    <script src="/js/pjax.js?v=V.26UD24.12"></script>
+    <script src="/js/spotlight.js?v=V.26UD24.12" defer></script>
     
     <script>
         if ("serviceWorker" in navigator) {

@@ -1,7 +1,7 @@
 {
-  "name": "Che's Terminal",
-  "short_name": "Che's Blog",
-  "description": "向着星辰与深渊，欢迎来到车车的个人博客网站。",
+  "name": "Che's Terminal · CheChe Media",
+  "short_name": "Che's Terminal",
+  "description": "CheChe Media 的个人工作空间 —— 文章、软件与 AI Agent，都在这里。",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
