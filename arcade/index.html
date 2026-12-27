@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" data-palette="claude">
+<head>
+    <meta charset="utf-8" />
+    <title>Che&#39;s Arcade | Che&#39;s Terminal</title>
+    <meta name="author" content="CheHaoxuan" />
+    <meta name="description" content="CheChe Media 独立浏览器游戏馆，免安装站内直玩 3D 游戏、复古系统与精选网页游戏。" />
+    <meta name="keywords" content="车浩轩, CheHaoxuan, Che&#39;s Terminal, 个人博客" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://chechehx.cn/arcade/" />
+    <meta property="og:site_name" content="Che's Terminal" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Che&#39;s Arcade | Che&#39;s Terminal" />
+    <meta property="og:description" content="CheChe Media 独立浏览器游戏馆，免安装站内直玩 3D 游戏、复古系统与精选网页游戏。" />
+    <meta property="og:url" content="https://chechehx.cn/arcade/" />
+    <meta property="og:image" content="https://chechehx.cn/icons/icon-180.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Che&#39;s Arcade | Che&#39;s Terminal" />
+    <meta name="twitter:description" content="CheChe Media 独立浏览器游戏馆，免安装站内直玩 3D 游戏、复古系统与精选网页游戏。" />
+    <meta name="twitter:image" content="https://chechehx.cn/icons/icon-180.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che's Terminal","alternateName":["车车的个人博客","CheHaoxuan","C.AI Novokitezhgrad","C.AI Novo"],"url":"https://chechehx.cn/","author":{"@type":"Person","name":"CheHaoxuan","url":"https://chechehx.cn/novokitezhgrad/"}}</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=V.26UD27.9" />
+    <link rel="icon" href="/favicon.ico?v=V.26UD27.9" sizes="48x48" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta id="ap-theme-color" name="theme-color" content="#faf9f5" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Che's Terminal" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=V.26UD27.9" />
+    
+    <link rel="preconnect" href="https://joncodeofficial.github.io" crossorigin />
+    <link rel="dns-prefetch" href="https://teozeng.dev" />
+    
+    <script>
+(function () {
+    try {
+        var t = localStorage.getItem("che-site-theme") || localStorage.getItem("as-store-theme") || "light";
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+        var p = localStorage.getItem("che-site-palette");
+        document.documentElement.setAttribute("data-palette", p === "apple" ? "apple" : "claude");
+        var l = localStorage.getItem("che-site-lang") || localStorage.getItem("nkl_lang") || "zh";
+        l = l === "en" ? "en" : "zh";
+        document.documentElement.setAttribute("data-lang", l);
+        document.documentElement.lang = l === "en" ? "en" : "zh-CN";
+        if (localStorage.getItem("che-glass-blur") === "1") document.documentElement.classList.add("che-glass-blur");
+    } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://s4.zstatic.net" />
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin />
+<link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+<link rel="preconnect" href="https://twikoo.chechehx.cn" crossorigin />
+
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" /></noscript>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+
+<link rel="stylesheet" href="/css/apple.css?v=V.26UD27.9" />
+
+<link rel="stylesheet" href="/css/appstore.css?v=V.26UD27.9" />
+
+
+
+
+<link rel="stylesheet" href="/css/arcade.css?v=V.26UD27.9" />
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/claude-palette.css?v=V.26UD27.9" />
+<link rel="stylesheet" href="/css/companions.css?v=V.26UD27.9" />
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body data-page-type="arcade">
+    
+<script id="ap-bgm-data" type="application/json">{"defaultSource":"snezhnaya","regions":[{"id":"snezhnaya","name":"至冬","element":"cryo","cycle":true,"tracks":[{"title":"新基捷城","sub":"晶石之城主题 BGM","src":"/media/novokitezhgrad-city-bgm.m4a?v=V.26UD27.9","dur":120},{"title":"冰湖的凯旋礼","sub":"Triumph on the Ice","src":"/media/bgm/snezhnaya-triumph-on-ice.m4a?v=V.26UD27.9","dur":234},{"title":"我曾经爱过你","sub":"沃雅妮莎主题曲 · Woyanisha Theme","src":"/media/bgm/snezhnaya-woyanisha-theme.m4a?v=V.26UD27.9","dur":82}]},{"id":"nodkrai","name":"挪德卡莱","element":"nodkrai","cycle":true,"tracks":[{"title":"繁沸之港","sub":"The Bustling Port Market","src":"/media/bgm/nodkrai-bustling-port.m4a?v=V.26UD27.9","dur":129},{"title":"飘曳的眠梦","sub":"The Swinging Motion of the Hulls","src":"/media/bgm/nodkrai-swinging-hulls.m4a?v=V.26UD27.9","dur":133},{"title":"白夜洇润","sub":"Unfurling Night","src":"/media/bgm/nodkrai-unfurling-night.m4a?v=V.26UD27.9","dur":95},{"title":"望月者的心愿","sub":"Wish of the Moonwatcher","src":"/media/bgm/nodkrai-moonwatcher.m4a?v=V.26UD27.9","dur":185}]},{"id":"natlan","name":"纳塔","element":"pyro","cycle":true,"tracks":[{"title":"灵与沙的密谕","sub":"Soothing of Soul and Sand","src":"/media/bgm/natlan-soul-and-sand.m4a?v=V.26UD27.9","dur":103}]}]}</script>
+<audio id="ap-city-bgm" preload="auto"></audio>
+<script>
+(function () {
+    try {
+        if (localStorage.getItem("ap_city_bgm_off") === "1") return;
+        var dataEl = document.getElementById("ap-bgm-data");
+        var data = dataEl ? JSON.parse(dataEl.textContent || "{}") : null;
+        if (!data || !Array.isArray(data.regions) || !data.regions.length) return;
+        var srcId = localStorage.getItem("ap_city_bgm_src") || data.defaultSource || data.regions[0].id;
+        if (srcId === "novokitezhgrad") srcId = "snezhnaya";
+        var region = null;
+        for (var i = 0; i < data.regions.length; i++) if (data.regions[i].id === srcId) { region = data.regions[i]; break; }
+        if (!region) region = data.regions[0];
+        var idx = Number(localStorage.getItem("ap_city_bgm_track_" + region.id));
+        if (!isFinite(idx) || idx < 0 || idx >= region.tracks.length) idx = 0;
+        var tr = region.tracks[idx];
+        var audio = document.getElementById("ap-city-bgm");
+        if (!tr || !audio) return;
+        var volRaw = localStorage.getItem("ap_city_bgm_volume");
+        var vol = (volRaw !== null && volRaw !== "" && isFinite(Number(volRaw))) ? Math.max(0, Math.min(100, Number(volRaw))) / 100 : 0.85;
+        audio.preload = "auto";
+        audio.volume = vol;
+        audio.setAttribute("data-src", tr.src);
+        audio.setAttribute("data-ap-early", "1");
+        var pos = null;
+        try { pos = JSON.parse(sessionStorage.getItem("ap_bgm_pos") || "null"); } catch (e) {}
+        var target = null;
+        if (pos && pos.src === tr.src && typeof pos.t === "number" && pos.t > 0.5) {
+            var elapsed = Math.max(0, Math.min(30, (Date.now() - (Number(pos.at) || Date.now())) / 1000));
+            target = pos.t + elapsed;
+            if (typeof tr.dur === "number" && tr.dur > 0) target = Math.min(target, tr.dur - 0.5);
+            audio.setAttribute("data-ap-resumed", "1");
+        }
+        audio.src = tr.src;
+        if (target != null) {
+            var applyT = function () { try { if (audio.readyState >= 1) audio.currentTime = target; } catch (e) {} };
+            if (audio.readyState >= 1) applyT();
+            else audio.addEventListener("loadedmetadata", applyT, { once: true });
+        }
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+})();
+</script>
+<header class="ap-nav-wrap">
+    <div class="ap-nav-inner">
+        <a class="ap-brand" href="/" aria-label="Che&#39;s Terminal" title="Che&#39;s Terminal">
+            <svg class="ap-brand-wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 212" width="64" height="24" fill="none" aria-hidden="true">
+                <path class="ap-brand-glyph" d="M 84 99 C 72 84, 56 79, 40 81 C 16 85, 4 108, 6 138 C 8 168, 22 188, 50 188 C 66 188, 79 182, 88 171 C 89 169, 89 167, 88 165 L 79 149 C 78 147, 76 147, 74 149 C 68 156, 60 160, 51 160 C 37 160, 32 149, 32 135 C 32 120, 39 109, 52 109 C 61 109, 68 113, 74 120 C 75 122, 78 122, 79 120 L 86 105 C 87 103, 86 101, 84 99 Z" fill-rule="evenodd" transform="translate(14,9) rotate(-5,50,130)"/>
+                <path class="ap-brand-glyph" d="M 4 21 L 33 9 C 35 8, 37 9, 37 12 C 36 48, 36 74, 38 98 C 46 86, 58 80, 72 81 C 91 83, 102 98, 104 124 L 108 180 C 108 182, 107 184, 105 184 L 81 186 C 79 186, 78 185, 78 183 L 74 130 C 73 115, 67 109, 57 109 C 47 109, 41 116, 41 131 L 44 181 C 44 183, 43 185, 41 185 L 20 187 C 18 187, 17 186, 17 184 C 13 132, 8 75, 2 24 C 2 22, 3 21, 4 21 Z" fill-rule="evenodd" transform="translate(106,2) rotate(-2,50,130)"/>
+                <path class="ap-brand-glyph" d="M 90 142 C 93 122, 89 102, 77 90 C 67 81, 53 79, 38 82 C 16 87, 4 109, 6 138 C 8 169, 24 188, 53 188 C 69 188, 82 183, 91 173 C 92 171, 92 169, 91 167 L 83 152 C 82 150, 80 150, 78 152 C 71 159, 63 162, 53 162 C 41 162, 34 156, 32 146 L 87 146 C 89 146, 90 144, 90 142 Z M 33 125 C 36 111, 45 104, 56 105 C 63 106, 67 113, 66 123 Z" fill-rule="evenodd" transform="translate(222,10) rotate(4,50,130)"/>
+                <path class="ap-brand-glyph" d="M 3 10 L 16 7 C 17 7, 18 8, 18 9 L 21 41 C 21 42, 20 43, 19 43 L 7 45 C 6 45, 5 44, 5 43 L 2 12 C 2 11, 2 10, 3 10 Z M 24 6 L 37 5 C 38 5, 39 6, 39 7 L 41 39 C 41 40, 40 41, 39 41 L 27 42 C 26 42, 25 41, 25 40 L 23 8 C 23 7, 23 6, 24 6 Z" fill-rule="evenodd" transform="translate(314,34) rotate(8,20,25) scale(1.02)"/>
+                <path class="ap-brand-glyph" d="M 82 97 C 72 85, 57 80, 40 81 C 18 83, 6 96, 7 114 C 8 131, 20 139, 42 145 C 55 148, 60 151, 60 157 C 60 163, 53 166, 43 166 C 32 166, 22 162, 14 154 L 4 174 C 14 185, 28 190, 46 189 C 72 188, 87 174, 86 153 C 85 135, 73 126, 51 121 C 38 118, 33 115, 33 110 C 33 105, 39 102, 47 102 C 56 102, 64 105, 71 112 Z" fill-rule="evenodd" transform="translate(366,8) rotate(-3,50,130)"/>
+                <path class="ap-brand-cursor" d="M 6 160 L 86 156 C 89 156, 91 158, 91 161 L 90 183 C 90 186, 88 188, 85 188 L 6 190 C 3 190, 1 188, 1 185 L 3 163 C 3 161, 4 160, 6 160 Z" fill-rule="evenodd" transform="translate(460,8) rotate(-2,46,174)"/>
+            </svg>
+            <span class="ap-sr-only">Che&#39;s Terminal</span>
+        </a>
+        <ul class="ap-nav-links" aria-label="主导航">
+            
+            
+            <li><a href="/" class="">主页</a></li>
+            
+            
+            
+            <li><a href="/archives/" class="">所有文章</a></li>
+            
+            
+            
+            <li><a href="/tools/" class="">Che&#39;s Lab</a></li>
+            
+            
+            
+            <li><a href="/software/" class="">Che&#39;s App Store</a></li>
+            
+            
+            
+            <li><a href="/resources/" class="">Che&#39;s Books</a></li>
+            
+            
+            
+            <li><a href="/arcade/" class="active">Che&#39;s Arcade</a></li>
+            
+            
+            
+            <li><a href="/shop/" class="">Che&#39;s Shop</a></li>
+            
+            
+            
+            <li><a href="/novokitezhgrad/" class="">Agent</a></li>
+            
+            
+            
+            <li><a href="/ai/" class="ap-nav-chat" aria-label="Chat with ChengGe AI" title="Chat with ChengGe AI"><span>Chat with</span><img class="ap-chat-logo ap-chat-logo-light" src="/icons/chengge-ai.png?v=V.26UD27.9" alt="ChengGe AI" width="17" height="17" /><img class="ap-chat-logo ap-chat-logo-dark" src="/icons/chengge-ai-dark.png?v=V.26UD27.9" alt="" width="17" height="17" /></a></li>
+            
+            
+            <li>
+                <button id="ap-explore-btn" class="ap-nav-btn" type="button" aria-expanded="false" aria-controls="ap-flyout">
+                    <span>探索</span><i class="fa-solid fa-chevron-down ap-chev"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="ap-nav-actions">
+            <button id="ap-lang-toggle" class="ap-icon-btn ap-lang-btn" type="button" title="切换语言 / Switch language" aria-label="切换语言 / Switch language" data-i18n-skip>
+                <span id="ap-lang-label">EN</span>
+            </button>
+            <button id="ap-search-btn" class="ap-icon-btn" type="button" title="全站搜索 (⌘K)" aria-label="全站搜索" aria-haspopup="dialog">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button id="ap-theme-toggle" class="ap-icon-btn" type="button" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="ap-bgm-top-btn" class="ap-icon-btn ap-bgm-top" type="button" title="播放背景音乐" aria-label="播放或暂停背景音乐" aria-pressed="true">
+                <span class="ap-vinyl" aria-hidden="true"><span class="ap-vinyl-label"></span></span>
+            </button>
+            <button id="ap-settings-btn" class="ap-icon-btn" type="button" title="全站设置" aria-label="全站设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="ap-settings-panel">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+            <button id="ap-burger" class="ap-burger" type="button" aria-expanded="false" aria-controls="ap-flyout" aria-label="展开导航菜单">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<div id="ap-flyout" class="ap-flyout" aria-hidden="true">
+    <div class="ap-flyout-inner">
+        <div class="ap-flyout-col">
+            <h4>浏览站点</h4>
+            <ul class="ap-flyout-list">
+                
+                <li><a href="/">主页</a></li>
+                
+                <li><a href="/archives/">所有文章</a></li>
+                
+                <li><a href="/tools/">Che&#39;s Lab</a></li>
+                
+                <li><a href="/software/">Che&#39;s App Store</a></li>
+                
+                <li><a href="/resources/">Che&#39;s Books</a></li>
+                
+                <li><a href="/arcade/">Che&#39;s Arcade</a></li>
+                
+                <li><a href="/shop/">Che&#39;s Shop</a></li>
+                
+                <li><a href="/novokitezhgrad/">Agent</a></li>
+                
+                <li><a href="/ai/">Chat with ChengGe AI</a></li>
+                
+                <li><a href="/categories/">书签页（分类与标签）</a></li>
+                <li><a href="/about/">关于本站</a></li>
+                <li><a href="/changelog/">更新日志</a></li>
+                <li><button type="button" class="ap-flyout-action" data-open-companion-gallery="claude">AI 角色设定集</button></li>
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>原创应用与客户端</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="/software/?platform=macos"><i class="fa-brands fa-apple fa-fw"></i> macOS <span style="color:var(--ap-ink-3);font-weight:400;">6 款</span></a></li>
+                
+                <li><a href="/software/?platform=windows"><i class="fa-brands fa-windows fa-fw"></i> Windows <span style="color:var(--ap-ink-3);font-weight:400;">1 款</span></a></li>
+                
+                <li><a href="/software/?platform=android"><i class="fa-brands fa-android fa-fw"></i> Android <span style="color:var(--ap-ink-3);font-weight:400;">2 款</span></a></li>
+                
+                <li><a href="/software/"><i class="fa-solid fa-table-cells-large fa-fw"></i> 全部应用 <span style="color:var(--ap-ink-3);font-weight:400;">共 9 款</span></a></li>
+                <li><a href="/novokitezhgrad/"><i class="fa-solid fa-robot fa-fw"></i> C.AI Novokitezhgrad <span style="color:var(--ap-ink-3);font-weight:400;">Agent 官网</span></a></li>
+            </ul>
+        </div>
+        <div class="ap-flyout-col">
+            <h4>关注动态</h4>
+            <ul class="ap-flyout-list small">
+                
+                <li><a href="https://space.bilibili.com/166542404" target="_blank" rel="noopener noreferrer">我的哔哩哔哩主页 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.youtube.com/@CheHaoxuan" target="_blank" rel="noopener noreferrer">我的YouTube频道 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://www.instagram.com/chehaoxuan0328" target="_blank" rel="noopener noreferrer">Instagram <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://x.com/CheHaoxuan" target="_blank" rel="noopener noreferrer">X (@CheHaoxuan) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+                <li><a href="https://v.douyin.com/QhON5Tm0ZVA/" target="_blank" rel="noopener noreferrer">抖音（国内） <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i></a></li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+<div id="ap-scrim" class="ap-scrim" aria-hidden="true"></div>
+<div id="ap-settings-backdrop" class="ap-settings-backdrop" hidden></div>
+<div id="ap-settings-panel" class="ap-settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ap-settings-title">
+    <div class="ap-settings-inner">
+    <div class="ap-settings-head">
+        <h2 id="ap-settings-title">设置</h2>
+        <button id="ap-settings-close" class="ap-settings-close" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ap-settings-group ap-palette-group">
+        <div class="ap-settings-row ap-palette-head">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">界面色调</span>
+                <span class="ap-settings-sub">默认 Claude 暖羊皮纸与陶土橙，可随时切回 Apple 蓝</span>
+            </div>
+        </div>
+        <div id="ap-palette-seg" class="ap-palette-seg" role="radiogroup" aria-label="界面色调">
+            <button type="button" class="ap-palette-opt is-active" data-palette-pick="claude" role="radio" aria-checked="true">
+                <span class="ap-pal-dot is-claude" aria-hidden="true"></span><span>Claude 暖陶</span>
+            </button>
+            <button type="button" class="ap-palette-opt" data-palette-pick="apple" role="radio" aria-checked="false">
+                <span class="ap-pal-dot is-apple" aria-hidden="true"></span><span>Apple 经典蓝</span>
+            </button>
+        </div>
+    </div>
+    <div class="ap-settings-group">
+        <div class="ap-settings-row">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">液态玻璃折射</span>
+                <span class="ap-settings-sub">关闭后改用普通高斯模糊，更省性能</span>
+            </div>
+            <button id="ap-glass-switch" class="ap-ios-switch" type="button" role="switch" aria-checked="true" aria-label="液态玻璃折射"><span class="ap-ios-knob"></span></button>
+        </div>
+    </div>
+    <div class="ap-settings-group ap-vol-group">
+        <div class="ap-settings-row ap-vol-head">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">网页音量</span>
+                <span class="ap-settings-sub">控制背景音乐音量，点击喇叭可静音</span>
+            </div>
+            <span id="ap-volume-pct" class="ap-settings-val">85%</span>
+        </div>
+        <div class="ap-cc-volume">
+            <button id="ap-volume-mute" class="ap-cc-ico-btn" type="button" title="静音" aria-label="静音" aria-pressed="false"><i id="ap-volume-ico" class="fa-solid fa-volume-high"></i></button>
+            <div id="ap-volume-glass" class="ap-cc-glass">
+                <span id="ap-volume-fill" class="ap-cc-fill" aria-hidden="true"></span>
+                <input id="ap-volume-slider" class="ap-cc-slider" type="range" min="0" max="100" step="1" value="85" aria-label="网页音量" />
+            </div>
+        </div>
+    </div>
+    <div id="ap-bgm-settings" class="ap-settings-group ap-bgm-group">
+        <div class="ap-settings-row ap-bgm-head">
+            <div class="ap-settings-copy">
+                <span class="ap-settings-label">背景音乐</span>
+                <span class="ap-settings-sub">按地区分类，选择地区立即循环播放；也可点选单曲</span>
+            </div>
+        </div>
+        <div id="ap-bgm-regions" class="ap-bgm-regions" role="tablist" aria-label="背景音乐地区"></div>
+        <div id="ap-bgm-tracks" class="ap-bgm-tracks" role="list" aria-label="曲目列表"></div>
+        <div class="ap-bgm-foot">点击曲目可切换或暂停，当前地区会自动循环播放；顶栏唱片按钮与主页音乐按钮同步控制，切换页面自动续播。</div>
+    </div>
+    </div>
+</div>
+<svg class="ap-cc-filter-svg" width="0" height="0" aria-hidden="true" focusable="false" color-interpolation-filters="sRGB">
+    <defs>
+        <filter id="apVolSliderFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
+        <filter id="apSettingsFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
+    </defs>
+</svg>
+
+    <main id="ap-main">
+        
+<div id="arcade-shell" class="as-shell" data-theme="light">
+    <div class="as-main">
+        <div class="as-container" id="ar-stage">
+            <header class="as-page-header">
+                <div class="as-page-heading">
+                    <div class="as-date-eyebrow" id="ar-eyebrow">EXPLORE · CHE'S ARCADE</div>
+                    <h1 class="as-page-title" id="ar-title">探索</h1>
+                </div>
+                <span class="as-meta-pill" id="ar-pill">站内直玩与复古模拟</span>
+            </header>
+
+            
+            <section class="as-discover-block" id="ar-today-section">
+                <div class="ap-carousel-wrap" data-carousel="arcade-today" data-autoplay="5800">
+                    <div class="as-hero-track" data-carousel-track>
+                        
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 78% 22%, rgba(251, 146, 60, 0.45), transparent 54%), radial-gradient(circle at 22% 82%, rgba(234, 88, 12, 0.34), transparent 52%), linear-gradient(155deg, #2b1d14 0%, #1c1410 58%, #0f0b09 100%);">
+                            <div class="as-hero-left ar-play-trigger"
+                                data-game-id="gta-sa"
+                                data-embed-url="https://teozeng.dev/web-gta/"
+                                data-embed-alt=""
+                                data-embed-title="GTA: San Andreas 圣安地列斯"
+                                data-embed-note="开源 WebGL / Rapier WASM 圣安地列斯引擎（首次需加载约 9MB 场景资源，点击右上角「退出全屏 / 退出」可随时返回）。"
+                                data-external-url="https://teozeng.dev/web-gta/"
+                                data-trial-links="">
+                                <div>
+                                    <span class="as-hero-eyebrow">开放世界 WASM</span>
+                                    <h2 class="as-hero-title">GTA: San Andreas 圣安地列斯</h2>
+                                    <p class="as-hero-sub">键鼠 / 触控</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">开源 WebGL 与 WASM 实现的网页版圣安地列斯，支持桌面与移动端，站内直接开玩</p>
+                                    <div class="as-hero-actions">
+                                        <span class="as-get-btn as-get-btn-blue">开始游玩</span>
+                                        <span class="as-hero-spec">3D 开放世界</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right ar-play-trigger"
+                                data-game-id="gta-sa"
+                                data-embed-url="https://teozeng.dev/web-gta/"
+                                data-embed-alt=""
+                                data-embed-title="GTA: San Andreas 圣安地列斯"
+                                data-embed-note="开源 WebGL / Rapier WASM 圣安地列斯引擎（首次需加载约 9MB 场景资源，点击右上角「退出全屏 / 退出」可随时返回）。"
+                                data-external-url="https://teozeng.dev/web-gta/"
+                                data-trial-links="">
+                                
+                                <img class="as-hero-icon ar-hero-icon" src="/icons/sites/arcade-gta-sa.png" alt="GTA: San Andreas 圣安地列斯" />
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 78% 22%, rgba(74, 222, 128, 0.36), transparent 54%), radial-gradient(circle at 22% 82%, rgba(22, 163, 74, 0.3), transparent 52%), linear-gradient(155deg, #162a1d 0%, #101e15 58%, #0a120d 100%);">
+                            <div class="as-hero-left ar-play-trigger"
+                                data-game-id="mcjs"
+                                data-embed-url="https://playmcjscc.pages.dev/1.8.8wasm/"
+                                data-embed-alt="https://1.mcjslink.144449.xyz/1.8.8wasm/"
+                                data-embed-title="MC.JS 网页版我的世界"
+                                data-embed-note="EaglercraftX 1.8.8 WASM-GC 站内直玩版；若当前节点加载较慢可点击上方「备用线路」切换。"
+                                data-external-url="https://mc.js.cool/"
+                                data-trial-links="">
+                                <div>
+                                    <span class="as-hero-eyebrow">沙盒创造 1.8.8</span>
+                                    <h2 class="as-hero-title">MC.JS 网页版我的世界</h2>
+                                    <p class="as-hero-sub">键鼠 / 双线路</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">基于 Eaglercraft 的网页版 Minecraft 1.8.8，无需 Java 站内点击即玩</p>
+                                    <div class="as-hero-actions">
+                                        <span class="as-get-btn as-get-btn-blue">开始游玩</span>
+                                        <span class="as-hero-spec">国内直连</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right ar-play-trigger"
+                                data-game-id="mcjs"
+                                data-embed-url="https://playmcjscc.pages.dev/1.8.8wasm/"
+                                data-embed-alt="https://1.mcjslink.144449.xyz/1.8.8wasm/"
+                                data-embed-title="MC.JS 网页版我的世界"
+                                data-embed-note="EaglercraftX 1.8.8 WASM-GC 站内直玩版；若当前节点加载较慢可点击上方「备用线路」切换。"
+                                data-external-url="https://mc.js.cool/"
+                                data-trial-links="">
+                                
+                                <img class="as-hero-icon ar-hero-icon" src="/icons/sites/arcade-minecraft.jpg" alt="MC.JS 网页版我的世界" />
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="as-hero-banner" data-carousel-slide style="background: radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.42), transparent 54%), radial-gradient(circle at 22% 82%, rgba(34, 197, 94, 0.28), transparent 52%), linear-gradient(155deg, #132843 0%, #0d1d31 58%, #07111d 100%);">
+                            <div class="as-hero-left ar-play-trigger"
+                                data-game-id="winxp"
+                                data-embed-url="https://win32.run/"
+                                data-embed-alt=""
+                                data-embed-title="Windows XP 桌面模拟器"
+                                data-embed-note="纯前端 Windows XP 桌面模拟（win32.run），内置经典扫雷、画图、记事本与本地虚拟文件系统。"
+                                data-external-url="https://win32.run/"
+                                data-trial-links="">
+                                <div>
+                                    <span class="as-hero-eyebrow">经典操作系统</span>
+                                    <h2 class="as-hero-title">Windows XP 桌面模拟器</h2>
+                                    <p class="as-hero-sub">键鼠</p>
+                                </div>
+                                <div>
+                                    <p class="as-hero-desc">浏览器原生运行经典 Windows XP 桌面系统，含自带小游戏与文件管理器</p>
+                                    <div class="as-hero-actions">
+                                        <span class="as-get-btn as-get-btn-blue">开始游玩</span>
+                                        <span class="as-hero-spec">经典系统</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="as-hero-right ar-play-trigger"
+                                data-game-id="winxp"
+                                data-embed-url="https://win32.run/"
+                                data-embed-alt=""
+                                data-embed-title="Windows XP 桌面模拟器"
+                                data-embed-note="纯前端 Windows XP 桌面模拟（win32.run），内置经典扫雷、画图、记事本与本地虚拟文件系统。"
+                                data-external-url="https://win32.run/"
+                                data-trial-links="">
+                                
+                                <img class="as-hero-icon ar-hero-icon" src="/icons/sites/arcade-winxp.jpg" alt="Windows XP 桌面模拟器" />
+                                
+                            </div>
+                        </article>
+                        
+                    </div>
+                    
+                    <div class="ap-carousel-controls">
+                        <div class="ap-carousel-dots" data-carousel-dots>
+                            
+                            <button class="ap-dot active" type="button" data-carousel-dot="0" aria-label="切换到 GTA: San Andreas 圣安地列斯"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="1" aria-label="切换到 MC.JS 网页版我的世界"></button>
+                            
+                            <button class="ap-dot " type="button" data-carousel-dot="2" aria-label="切换到 Windows XP 桌面模拟器"></button>
+                            
+                        </div>
+                        <div class="ap-carousel-arrows">
+                            <button class="ap-circle-btn" type="button" data-carousel-toggle title="暂停 / 播放轮播" aria-label="暂停或播放轮播"><i class="fa-solid fa-pause"></i></button>
+                            <button class="ap-circle-btn" type="button" data-carousel-prev aria-label="上一个"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="ap-circle-btn" type="button" data-carousel-next aria-label="下一个"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                
+                <div class="as-editorial-grid">
+                    
+                    <article class="as-editorial-card ar-play-trigger"
+                        data-game-id="gta-vc"
+                        data-embed-url="https://joncodeofficial.github.io/gta-vice-city-wasm/"
+                        data-embed-alt=""
+                        data-embed-title="GTA: Vice City 罪恶都市"
+                        data-embed-note="开源 reVC WASM 站内引擎：请在画面内选择本地 PC 游戏目录或 .zip 畅玩。如需免文件在线试玩（因 Quenq / Yandex 安全策略禁止站外 iframe 嵌套，点击将新窗口打开）："
+                        data-external-url="https://joncodeofficial.github.io/gta-vice-city-wasm/"
+                        data-trial-links="[{&quot;label&quot;:&quot;Quenq 免包试玩&quot;,&quot;url&quot;:&quot;https://quenq.com/apps/vice-city/&quot;},{&quot;label&quot;:&quot;Easy Games 试玩&quot;,&quot;url&quot;:&quot;https://easy-games.io/grand-theft-auto-vice-city&quot;}]">
+                        <div class="as-editorial-copy">
+                            <span class="as-editorial-eyebrow">免包外链</span>
+                            <h3 class="as-editorial-title">GTA: Vice City 罪恶都市</h3>
+                            <p class="as-editorial-desc">键鼠 + 本地目录</p>
+                        </div>
+                        <div class="as-editorial-art" style="background: radial-gradient(circle at 75% 24%, rgba(236, 72, 153, 0.42), transparent 56%), radial-gradient(circle at 22% 82%, rgba(99, 102, 241, 0.34), transparent 54%), linear-gradient(155deg, #271526 0%, #191122 58%, #0f0b14 100%);">
+                            <img src="/icons/sites/arcade-gta-vc.png" alt="GTA: Vice City 罪恶都市" loading="lazy" />
+                        </div>
+                    </article>
+                    
+                    <article class="as-editorial-card ar-play-trigger"
+                        data-game-id="minivmac"
+                        data-embed-url="https://lrusso.github.io/MinivMac/MinivMac.htm"
+                        data-embed-alt="https://infinitemac.org/embed?machine=Macintosh%20Plus"
+                        data-embed-title="Macintosh Classic (Mini vMac)"
+                        data-embed-note="开源 Mini vMac WebAssembly 经典黑白苹果机模拟器，支持切换 Infinite Mac 线路。"
+                        data-external-url="https://lrusso.github.io/MinivMac/MinivMac.htm"
+                        data-trial-links="">
+                        <div class="as-editorial-copy">
+                            <span class="as-editorial-eyebrow">复古 Mac</span>
+                            <h3 class="as-editorial-title">Macintosh Classic (Mini vMac)</h3>
+                            <p class="as-editorial-desc">键鼠 / 双线路</p>
+                        </div>
+                        <div class="as-editorial-art" style="background: radial-gradient(circle at 74% 24%, rgba(148, 163, 184, 0.34), transparent 56%), radial-gradient(circle at 24% 82%, rgba(59, 130, 246, 0.28), transparent 54%), linear-gradient(155deg, #222938 0%, #161b26 58%, #0c0f16 100%);">
+                            <img src="/icons/sites/arcade-mac.png" alt="Macintosh Classic (Mini vMac)" loading="lazy" />
+                        </div>
+                    </article>
+                    
+                </div>
+                
+            </section>
+            
+
+            <section id="ar-recent-shelf" class="as-shelf" hidden aria-label="继续游玩">
+                <div class="as-shelf-header"><h2 class="as-shelf-title">继续游玩</h2></div>
+                <div class="ar-recent-row" id="ar-recent-row"></div>
+            </section>
+
+            <section id="ar-games-shelf" class="as-shelf">
+                <div class="as-shelf-header">
+                    <h2 class="as-shelf-title">站内直玩</h2>
+                    <span class="ar-shelf-note">点击开玩，自动暂停背景音乐</span>
+                </div>
+                <div class="as-lockup-grid">
+                    
+                    <article class="as-lockup as-lockup-row ar-card" data-cat="openworld" data-game-id="gta-sa" data-search="gta: san andreas 圣安地列斯 开源 webgl 与 wasm 实现的网页版圣安地列斯，支持桌面与移动端，站内直接开玩 键鼠 / 触控 站内直玩 3d 开放世界">
+                        <div class="as-lockup-main ar-play-trigger"
+                            data-game-id="gta-sa"
+                            data-embed-url="https://teozeng.dev/web-gta/"
+                            data-embed-alt=""
+                            data-embed-title="GTA: San Andreas 圣安地列斯"
+                            data-embed-note="开源 WebGL / Rapier WASM 圣安地列斯引擎（首次需加载约 9MB 场景资源，点击右上角「退出全屏 / 退出」可随时返回）。"
+                            data-external-url="https://teozeng.dev/web-gta/"
+                            data-trial-links="">
+                            <div class="as-app-icon ar-app-icon is-full">
+                                <img src="/icons/sites/arcade-gta-sa.png" alt="GTA: San Andreas 圣安地列斯" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">GTA: San Andreas 圣安地列斯</h3>
+                                <p class="as-lockup-sub">开源 WebGL 与 WASM 实现的网页版圣安地列斯，支持桌面与移动端，站内直接开玩</p>
+                                <p class="as-lockup-foot"><span>键鼠 / 触控</span> · <span>3D 开放世界</span></p>
+                            </div>
+                        </div>
+                        <div class="as-lockup-action">
+                            <button type="button" class="as-get-btn as-get-btn-gray ar-play-trigger"
+                                data-game-id="gta-sa"
+                                data-embed-url="https://teozeng.dev/web-gta/"
+                                data-embed-alt=""
+                                data-embed-title="GTA: San Andreas 圣安地列斯"
+                                data-embed-note="开源 WebGL / Rapier WASM 圣安地列斯引擎（首次需加载约 9MB 场景资源，点击右上角「退出全屏 / 退出」可随时返回）。"
+                                data-external-url="https://teozeng.dev/web-gta/"
+                                data-trial-links="">游玩</button>
+                            <span class="as-btn-caption">站内直玩</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-card" data-cat="openworld" data-game-id="gta-vc" data-search="gta: vice city 罪恶都市 开源 revc wasm 本地版站内畅玩，顶栏直达 quenq / easy games 免包试玩 键鼠 + 本地目录 站内直玩 免包外链">
+                        <div class="as-lockup-main ar-play-trigger"
+                            data-game-id="gta-vc"
+                            data-embed-url="https://joncodeofficial.github.io/gta-vice-city-wasm/"
+                            data-embed-alt=""
+                            data-embed-title="GTA: Vice City 罪恶都市"
+                            data-embed-note="开源 reVC WASM 站内引擎：请在画面内选择本地 PC 游戏目录或 .zip 畅玩。如需免文件在线试玩（因 Quenq / Yandex 安全策略禁止站外 iframe 嵌套，点击将新窗口打开）："
+                            data-external-url="https://joncodeofficial.github.io/gta-vice-city-wasm/"
+                            data-trial-links="[{&quot;label&quot;:&quot;Quenq 免包试玩&quot;,&quot;url&quot;:&quot;https://quenq.com/apps/vice-city/&quot;},{&quot;label&quot;:&quot;Easy Games 试玩&quot;,&quot;url&quot;:&quot;https://easy-games.io/grand-theft-auto-vice-city&quot;}]">
+                            <div class="as-app-icon ar-app-icon is-full">
+                                <img src="/icons/sites/arcade-gta-vc.png" alt="GTA: Vice City 罪恶都市" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">GTA: Vice City 罪恶都市</h3>
+                                <p class="as-lockup-sub">开源 reVC WASM 本地版站内畅玩，顶栏直达 Quenq / Easy Games 免包试玩</p>
+                                <p class="as-lockup-foot"><span>键鼠 + 本地目录</span> · <span>免包外链</span></p>
+                            </div>
+                        </div>
+                        <div class="as-lockup-action">
+                            <button type="button" class="as-get-btn as-get-btn-gray ar-play-trigger"
+                                data-game-id="gta-vc"
+                                data-embed-url="https://joncodeofficial.github.io/gta-vice-city-wasm/"
+                                data-embed-alt=""
+                                data-embed-title="GTA: Vice City 罪恶都市"
+                                data-embed-note="开源 reVC WASM 站内引擎：请在画面内选择本地 PC 游戏目录或 .zip 畅玩。如需免文件在线试玩（因 Quenq / Yandex 安全策略禁止站外 iframe 嵌套，点击将新窗口打开）："
+                                data-external-url="https://joncodeofficial.github.io/gta-vice-city-wasm/"
+                                data-trial-links="[{&quot;label&quot;:&quot;Quenq 免包试玩&quot;,&quot;url&quot;:&quot;https://quenq.com/apps/vice-city/&quot;},{&quot;label&quot;:&quot;Easy Games 试玩&quot;,&quot;url&quot;:&quot;https://easy-games.io/grand-theft-auto-vice-city&quot;}]">游玩</button>
+                            <span class="as-btn-caption">站内直玩</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-card" data-cat="openworld" data-game-id="mcjs" data-search="mc.js 网页版我的世界 基于 eaglercraft 的网页版 minecraft 1.8.8，无需 java 站内点击即玩 键鼠 / 双线路 站内直玩 国内直连">
+                        <div class="as-lockup-main ar-play-trigger"
+                            data-game-id="mcjs"
+                            data-embed-url="https://playmcjscc.pages.dev/1.8.8wasm/"
+                            data-embed-alt="https://1.mcjslink.144449.xyz/1.8.8wasm/"
+                            data-embed-title="MC.JS 网页版我的世界"
+                            data-embed-note="EaglercraftX 1.8.8 WASM-GC 站内直玩版；若当前节点加载较慢可点击上方「备用线路」切换。"
+                            data-external-url="https://mc.js.cool/"
+                            data-trial-links="">
+                            <div class="as-app-icon ar-app-icon is-full">
+                                <img src="/icons/sites/arcade-minecraft.jpg" alt="MC.JS 网页版我的世界" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">MC.JS 网页版我的世界</h3>
+                                <p class="as-lockup-sub">基于 Eaglercraft 的网页版 Minecraft 1.8.8，无需 Java 站内点击即玩</p>
+                                <p class="as-lockup-foot"><span>键鼠 / 双线路</span> · <span>国内直连</span></p>
+                            </div>
+                        </div>
+                        <div class="as-lockup-action">
+                            <button type="button" class="as-get-btn as-get-btn-gray ar-play-trigger"
+                                data-game-id="mcjs"
+                                data-embed-url="https://playmcjscc.pages.dev/1.8.8wasm/"
+                                data-embed-alt="https://1.mcjslink.144449.xyz/1.8.8wasm/"
+                                data-embed-title="MC.JS 网页版我的世界"
+                                data-embed-note="EaglercraftX 1.8.8 WASM-GC 站内直玩版；若当前节点加载较慢可点击上方「备用线路」切换。"
+                                data-external-url="https://mc.js.cool/"
+                                data-trial-links="">游玩</button>
+                            <span class="as-btn-caption">站内直玩</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-card" data-cat="retro" data-game-id="winxp" data-search="windows xp 桌面模拟器 浏览器原生运行经典 windows xp 桌面系统，含自带小游戏与文件管理器 键鼠 站内直玩 经典系统">
+                        <div class="as-lockup-main ar-play-trigger"
+                            data-game-id="winxp"
+                            data-embed-url="https://win32.run/"
+                            data-embed-alt=""
+                            data-embed-title="Windows XP 桌面模拟器"
+                            data-embed-note="纯前端 Windows XP 桌面模拟（win32.run），内置经典扫雷、画图、记事本与本地虚拟文件系统。"
+                            data-external-url="https://win32.run/"
+                            data-trial-links="">
+                            <div class="as-app-icon ar-app-icon is-tile">
+                                <img src="/icons/sites/arcade-winxp.jpg" alt="Windows XP 桌面模拟器" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">Windows XP 桌面模拟器</h3>
+                                <p class="as-lockup-sub">浏览器原生运行经典 Windows XP 桌面系统，含自带小游戏与文件管理器</p>
+                                <p class="as-lockup-foot"><span>键鼠</span> · <span>经典系统</span></p>
+                            </div>
+                        </div>
+                        <div class="as-lockup-action">
+                            <button type="button" class="as-get-btn as-get-btn-gray ar-play-trigger"
+                                data-game-id="winxp"
+                                data-embed-url="https://win32.run/"
+                                data-embed-alt=""
+                                data-embed-title="Windows XP 桌面模拟器"
+                                data-embed-note="纯前端 Windows XP 桌面模拟（win32.run），内置经典扫雷、画图、记事本与本地虚拟文件系统。"
+                                data-external-url="https://win32.run/"
+                                data-trial-links="">游玩</button>
+                            <span class="as-btn-caption">站内直玩</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-card" data-cat="retro" data-game-id="minivmac" data-search="macintosh classic (mini vmac) 基于开源 mini vmac 编译的浏览器复古苹果 macintosh system 模拟器 键鼠 / 双线路 站内直玩 复古 mac">
+                        <div class="as-lockup-main ar-play-trigger"
+                            data-game-id="minivmac"
+                            data-embed-url="https://lrusso.github.io/MinivMac/MinivMac.htm"
+                            data-embed-alt="https://infinitemac.org/embed?machine=Macintosh%20Plus"
+                            data-embed-title="Macintosh Classic (Mini vMac)"
+                            data-embed-note="开源 Mini vMac WebAssembly 经典黑白苹果机模拟器，支持切换 Infinite Mac 线路。"
+                            data-external-url="https://lrusso.github.io/MinivMac/MinivMac.htm"
+                            data-trial-links="">
+                            <div class="as-app-icon ar-app-icon is-tile">
+                                <img src="/icons/sites/arcade-mac.png" alt="Macintosh Classic (Mini vMac)" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">Macintosh Classic (Mini vMac)</h3>
+                                <p class="as-lockup-sub">基于开源 Mini vMac 编译的浏览器复古苹果 Macintosh System 模拟器</p>
+                                <p class="as-lockup-foot"><span>键鼠 / 双线路</span> · <span>复古 Mac</span></p>
+                            </div>
+                        </div>
+                        <div class="as-lockup-action">
+                            <button type="button" class="as-get-btn as-get-btn-gray ar-play-trigger"
+                                data-game-id="minivmac"
+                                data-embed-url="https://lrusso.github.io/MinivMac/MinivMac.htm"
+                                data-embed-alt="https://infinitemac.org/embed?machine=Macintosh%20Plus"
+                                data-embed-title="Macintosh Classic (Mini vMac)"
+                                data-embed-note="开源 Mini vMac WebAssembly 经典黑白苹果机模拟器，支持切换 Infinite Mac 线路。"
+                                data-external-url="https://lrusso.github.io/MinivMac/MinivMac.htm"
+                                data-trial-links="">游玩</button>
+                            <span class="as-btn-caption">站内直玩</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-card" data-cat="casual" data-game-id="minesweeper" data-search="在线扫雷 minesweeper 经典扫雷与无猜模式网页竞技站，课间随时站内来一局 鼠标 / 触控 站内直玩 国内直连">
+                        <div class="as-lockup-main ar-play-trigger"
+                            data-game-id="minesweeper"
+                            data-embed-url="https://minesweeper.online/cn/"
+                            data-embed-alt=""
+                            data-embed-title="在线扫雷 Minesweeper"
+                            data-embed-note="经典扫雷与无猜模式，站内直接开局，支持右键插旗与计时。"
+                            data-external-url="https://minesweeper.online/cn/"
+                            data-trial-links="">
+                            <div class="as-app-icon ar-app-icon">
+                                <img src="/icons/sites/minesweeper.png" alt="在线扫雷 Minesweeper" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">在线扫雷 Minesweeper</h3>
+                                <p class="as-lockup-sub">经典扫雷与无猜模式网页竞技站，课间随时站内来一局</p>
+                                <p class="as-lockup-foot"><span>鼠标 / 触控</span> · <span>国内直连</span></p>
+                            </div>
+                        </div>
+                        <div class="as-lockup-action">
+                            <button type="button" class="as-get-btn as-get-btn-gray ar-play-trigger"
+                                data-game-id="minesweeper"
+                                data-embed-url="https://minesweeper.online/cn/"
+                                data-embed-alt=""
+                                data-embed-title="在线扫雷 Minesweeper"
+                                data-embed-note="经典扫雷与无猜模式，站内直接开局，支持右键插旗与计时。"
+                                data-external-url="https://minesweeper.online/cn/"
+                                data-trial-links="">游玩</button>
+                            <span class="as-btn-caption">站内直玩</span>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+
+            
+            <section id="ar-web-shelf" class="as-shelf">
+                <div class="as-shelf-header">
+                    <h2 class="as-shelf-title">精选网页游戏</h2>
+                    <span class="ar-shelf-note">新窗口打开即玩</span>
+                </div>
+                <div class="as-lockup-grid">
+                    
+                    <article class="as-lockup as-lockup-row ar-web-card" data-search="小霸王其乐无穷 经典 fc 红白机、gba 与街机在线模拟器，支持按键映射与存档 国内直连 免费">
+                        <a class="as-lockup-main" href="https://www.yikm.net/" target="_blank" rel="noopener noreferrer">
+                            <div class="as-app-icon ar-app-icon">
+                                <img src="/icons/sites/yikm.png" alt="小霸王其乐无穷" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">小霸王其乐无穷</h3>
+                                <p class="as-lockup-sub">经典 FC 红白机、GBA 与街机在线模拟器，支持按键映射与存档</p>
+                                <p class="as-lockup-foot"><span>国内直连 · 免费</span></p>
+                            </div>
+                        </a>
+                        <div class="as-lockup-action">
+                            <a class="as-get-btn as-get-btn-gray" href="https://www.yikm.net/" target="_blank" rel="noopener noreferrer">打开</a>
+                            <span class="as-btn-caption">网页</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-web-card" data-search="poki 在线小游戏 全球精品 html5 网页小游戏合集，地铁跑酷、神庙逃亡等点开即玩 免费 免安装">
+                        <a class="as-lockup-main" href="https://poki.com/zh" target="_blank" rel="noopener noreferrer">
+                            <div class="as-app-icon ar-app-icon">
+                                <img src="/icons/sites/poki.png" alt="Poki 在线小游戏" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">Poki 在线小游戏</h3>
+                                <p class="as-lockup-sub">全球精品 HTML5 网页小游戏合集，地铁跑酷、神庙逃亡等点开即玩</p>
+                                <p class="as-lockup-foot"><span>免费 · 免安装</span></p>
+                            </div>
+                        </a>
+                        <div class="as-lockup-action">
+                            <a class="as-get-btn as-get-btn-gray" href="https://poki.com/zh" target="_blank" rel="noopener noreferrer">打开</a>
+                            <span class="as-btn-caption">网页</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-web-card" data-search="slow roads 浏览器 3d 无限公路驾驶模拟器，画风清新的解压摸鱼神器 免费 3d 网页">
+                        <a class="as-lockup-main" href="https://slowroads.io/" target="_blank" rel="noopener noreferrer">
+                            <div class="as-app-icon ar-app-icon">
+                                <img src="/icons/sites/slowroads.png" alt="Slow Roads" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">Slow Roads</h3>
+                                <p class="as-lockup-sub">浏览器 3D 无限公路驾驶模拟器，画风清新的解压摸鱼神器</p>
+                                <p class="as-lockup-foot"><span>免费 · 3D 网页</span></p>
+                            </div>
+                        </a>
+                        <div class="as-lockup-action">
+                            <a class="as-get-btn as-get-btn-gray" href="https://slowroads.io/" target="_blank" rel="noopener noreferrer">打开</a>
+                            <span class="as-btn-caption">网页</span>
+                        </div>
+                    </article>
+                    
+                    <article class="as-lockup as-lockup-row ar-web-card" data-search="tetr.io 手感极佳的现代网页版竞技俄罗斯方块，支持单人冲分与联机对战 免费 联机">
+                        <a class="as-lockup-main" href="https://tetr.io/" target="_blank" rel="noopener noreferrer">
+                            <div class="as-app-icon ar-app-icon">
+                                <img src="/icons/sites/tetrio.png" alt="TETR.IO" loading="lazy" />
+                            </div>
+                            <div class="as-lockup-meta">
+                                <h3 class="as-lockup-title">TETR.IO</h3>
+                                <p class="as-lockup-sub">手感极佳的现代网页版竞技俄罗斯方块，支持单人冲分与联机对战</p>
+                                <p class="as-lockup-foot"><span>免费 · 联机</span></p>
+                            </div>
+                        </a>
+                        <div class="as-lockup-action">
+                            <a class="as-get-btn as-get-btn-gray" href="https://tetr.io/" target="_blank" rel="noopener noreferrer">打开</a>
+                            <span class="as-btn-caption">网页</span>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            
+
+            <div id="ar-empty" class="as-empty" hidden><i class="fa-solid fa-magnifying-glass"></i><p>没有找到匹配的游戏</p></div>
+            
+            <div class="as-visitor-bar" aria-label="站点访问统计"><div class="as-visitor-pill">
+                <span id="vercount_container_site_uv"><i class="fa-solid fa-user fa-fw"></i> 访客人数 <strong id="vercount_value_site_uv">-</strong></span>
+                <span id="vercount_container_site_pv"><span class="as-visitor-sep">/</span><i class="fa-solid fa-eye fa-fw"></i> 总访问量 <strong id="vercount_value_site_pv">-</strong></span>
+            </div></div>
+            
+            <div class="ap-page-social"><div class="ap-social-bar" aria-label="联系方式与社交主页">
+    <a href="https://space.bilibili.com/166542404" target="_blank" rel="noopener noreferrer" title="哔哩哔哩" aria-label="哔哩哔哩"><i class="fa-brands fa-bilibili" aria-hidden="true"></i></a>
+    <a href="https://www.youtube.com/@CheHaoxuan" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+    <a href="https://www.instagram.com/chehaoxuan0328" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+    <a href="https://x.com/CheHaoxuan" target="_blank" rel="noopener noreferrer" title="X (@CheHaoxuan)" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+    <a href="https://v.douyin.com/QhON5Tm0ZVA/" target="_blank" rel="noopener noreferrer" title="抖音" aria-label="抖音"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+    <a href="https://github.com/CheHaoxuan" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+</div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="ar-modal" id="ar-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ar-modal-title">
+    <div class="ar-backdrop" id="ar-backdrop"></div>
+    <div class="ar-shell" id="ar-shell">
+        <header class="ar-bar">
+            <div class="ar-meta"><span class="ar-badge"><i class="fa-solid fa-gamepad"></i> 站内直玩</span><h2 class="ar-modal-title" id="ar-modal-title">Che's Arcade</h2></div>
+            <div class="ar-ops">
+                <button type="button" class="ar-btn" id="ar-alt" hidden><i class="fa-solid fa-shuffle"></i> <span>切换线路</span></button>
+                <button type="button" class="ar-btn" id="ar-reload" title="重新加载"><i class="fa-solid fa-rotate-right"></i> <span>重载</span></button>
+                <button type="button" class="ar-btn is-key" id="ar-fs" aria-pressed="false"><i class="fa-solid fa-expand"></i> <span>网页全屏</span></button>
+                <a class="ar-btn" id="ar-ext" href="#" target="_blank" rel="noopener noreferrer" title="新窗口打开原站"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <button type="button" class="ar-close" id="ar-close" aria-label="退出游玩"><i class="fa-solid fa-xmark"></i> <span>退出</span></button>
+            </div>
+        </header>
+        <div class="ar-note" id="ar-note" hidden></div>
+        <div class="ar-stage" id="ar-modal-stage">
+            <div class="ar-loading" id="ar-loading"><span class="ar-spinner" aria-hidden="true"></span><span>正在启动游戏环境，请稍候…</span></div>
+            <iframe id="ar-frame" tabindex="0" title="站内游戏窗口" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; bluetooth; clipboard-read; clipboard-write; cross-origin-isolated; encrypted-media; gamepad; gyroscope; hid; keyboard-map; microphone; pointer-lock; screen-wake-lock; usb; web-share"></iframe>
+        </div>
+    </div>
+</div>
+<div class="as-dock-wrap" id="ar-dock-wrap" aria-label="Che's Arcade 底部导航">
+    <nav class="as-dock" id="ar-dock" role="navigation" aria-label="Che's Arcade">
+        <span class="as-dock-pill" id="ar-dock-pill" aria-hidden="true"></span>
+        <button class="as-dock-item active" type="button" data-ar-dock="discover" aria-label="探索"><i class="fa-solid fa-compass as-dock-ico"></i><span class="as-dock-label">探索</span></button>
+        <button class="as-dock-item" type="button" data-ar-dock="playable" aria-label="站内直玩"><i class="fa-solid fa-gamepad as-dock-ico"></i><span class="as-dock-label">直玩</span></button>
+        <button class="as-dock-item" type="button" data-ar-dock="retro" aria-label="复古模拟"><i class="fa-solid fa-desktop as-dock-ico"></i><span class="as-dock-label">复古</span></button>
+        <button class="as-dock-item" type="button" data-ar-dock="web" aria-label="精选网页游戏"><i class="fa-solid fa-globe as-dock-ico"></i><span class="as-dock-label">精选</span></button>
+    </nav>
+    <div class="as-dock-search" id="ar-dock-search">
+        <button class="as-dock-search-btn" id="ar-dock-search-btn" type="button" aria-label="搜索游戏" aria-expanded="false" aria-controls="ar-dock-search-wrap"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <div class="as-dock-search-wrap" id="ar-dock-search-wrap" hidden>
+            <div class="as-dock-search-box" role="search">
+                <i class="fa-solid fa-magnifying-glass as-dock-search-ico"></i>
+                <input id="ar-dock-search-input" type="text" placeholder="搜索游戏或模拟器" autocomplete="off" aria-label="搜索游戏" />
+                <button id="ar-dock-search-clear" class="as-dock-search-clear" type="button" aria-label="清空搜索" hidden><i class="fa-solid fa-circle-xmark"></i></button>
+                <button id="ar-dock-search-close" class="as-dock-search-close" type="button" aria-label="关闭搜索"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<svg class="as-dock-filter-svg" width="0" height="0" aria-hidden="true" focusable="false" color-interpolation-filters="sRGB"><defs><filter id="asDockFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter><filter id="asPillFilter" x="0" y="0" width="0" height="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter></defs></svg>
+
+    </main>
+    
+
+    
+    <div id="ap-preview" class="ap-preview" aria-hidden="true">
+        <img id="ap-preview-img" src="" alt="" />
+    </div>
+    
+<script id="ap-companions-data" type="application/json">[{"id":"claude","name":"Claude","vendor":"anthropic","role":"陶土暖阳 文本与思辨伴侣","shortRole":"文本与思辨","tagline":"偏爱温润羊皮纸与细腻措辞，擅长长文推敲与沉静对谈。","accent":"#D97757","accentSoft":"rgba(217, 119, 87, 0.16)","swatches":[{"name":"陶土橙","hex":"#D97757"},{"name":"羊皮纸","hex":"#FAF9F5"},{"name":"暖炭墨","hex":"#141413"}],"portrait":"/images/companions/claude-portrait.jpg","sheet":"/images/companions/claude-sheet.jpg","focus":"50% 18%","cardFocus":"50% 14%","greeting":"泡杯热茶，把想推敲的想法慢慢写给我吧","portraitUrl":"/images/companions/claude-portrait.jpg?v=V.26UD27.9","sheetUrl":"/images/companions/claude-sheet.jpg?v=V.26UD27.9","chatUrl":"/ai/?companion=claude"},{"id":"deepseek","name":"DeepSeek","vendor":"deepseek","role":"鲸海女仆 深度推理伴侣","shortRole":"深度推理","tagline":"源自深海的蓝鲸少女，思路清晰敏捷，擅长硬核代码与逻辑拆解。","accent":"#2563EB","accentSoft":"rgba(37, 99, 235, 0.15)","swatches":[{"name":"鲸海蓝","hex":"#2563EB"},{"name":"晴空水","hex":"#60A5FA"},{"name":"深渊靛","hex":"#1E3A5F"}],"portrait":"/images/companions/deepseek-portrait.jpg","sheet":"/images/companions/deepseek-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"复杂的逻辑和代码难题，交给蓝鲸一步步拆开看","portraitUrl":"/images/companions/deepseek-portrait.jpg?v=V.26UD27.9","sheetUrl":"/images/companions/deepseek-sheet.jpg?v=V.26UD27.9","chatUrl":"/ai/?companion=deepseek"},{"id":"gpt","name":"GPT","vendor":"openai","role":"圣白幼龙 全能统筹伴侣","shortRole":"全能统筹","tagline":"掌心浮现金纹的银白龙娘，稳重从容，胜任日常问答与复杂统筹。","accent":"#9B87D4","accentSoft":"rgba(155, 135, 212, 0.17)","swatches":[{"name":"龙瞳紫","hex":"#9B87D4"},{"name":"圣纹金","hex":"#D6B46C"},{"name":"珍珠白","hex":"#F8F6FC"}],"portrait":"/images/companions/gpt-portrait.jpg","sheet":"/images/companions/gpt-sheet.jpg","focus":"50% 34%","cardFocus":"50% 24%","greeting":"任务已就绪，把需求交给我就好","portraitUrl":"/images/companions/gpt-portrait.jpg?v=V.26UD27.9","sheetUrl":"/images/companions/gpt-sheet.jpg?v=V.26UD27.9","chatUrl":"/ai/?companion=gpt"},{"id":"gemini","name":"Gemini","vendor":"google","role":"星辉双子 多模态灵感伴侣","shortRole":"多模态灵感","tagline":"异瞳狐耳的星芒少女，视野开阔，擅长多模态理解与创意发散。","accent":"#6E78FF","accentSoft":"rgba(110, 120, 255, 0.16)","swatches":[{"name":"星辉蓝","hex":"#6E78FF"},{"name":"极光紫","hex":"#C084FC"},{"name":"午夜靛","hex":"#1D2246"}],"portrait":"/images/companions/gemini-portrait.jpg","sheet":"/images/companions/gemini-sheet.jpg","focus":"50% 22%","cardFocus":"50% 16%","greeting":"丢张图片或天马行空的灵感进来，我们一起点亮星芒","portraitUrl":"/images/companions/gemini-portrait.jpg?v=V.26UD27.9","sheetUrl":"/images/companions/gemini-sheet.jpg?v=V.26UD27.9","chatUrl":"/ai/?companion=gemini"}]</script>
+<div id="ap-companion-modal" class="ap-cmp-dp" hidden role="dialog" aria-modal="true" aria-labelledby="ap-cmp-title">
+    <div class="ap-cmp-dp-blur" aria-hidden="true"></div>
+    <header class="ap-cmp-topbar" id="ap-cmp-topbar">
+        <button id="ap-cmp-close" class="ap-cmp-back" type="button" aria-label="返回"><i class="fa-solid fa-chevron-left"></i></button>
+        <div id="ap-cmp-tabs" class="ap-cmp-tabs" role="tablist" aria-label="切换 AI 角色"></div>
+        <a id="ap-cmp-top-cta" class="ap-cmp-top-cta" href="/ai/">前往对话</a>
+    </header>
+    <main class="ap-cmp-content" id="ap-cmp-content">
+        <section class="ap-cmp-hero">
+            <button type="button" id="ap-cmp-hero-art" class="ap-cmp-hero-art" title="点击放大查看动作肖像" aria-label="放大查看动作肖像">
+                <img id="ap-cmp-hero-img" src="" alt="" decoding="async" />
+            </button>
+            <div class="ap-cmp-hero-info">
+                <span class="ap-cmp-eyebrow">AI 伴侣设定档案</span>
+                <h1 id="ap-cmp-title" class="ap-cmp-title">Claude</h1>
+                <p id="ap-cmp-role" class="ap-cmp-role"></p>
+                <p id="ap-cmp-tagline" class="ap-cmp-tagline"></p>
+                <div class="ap-cmp-hero-actions">
+                    <a id="ap-cmp-chat-link" class="ap-cmp-cta" href="/ai/">前往 ChengGe AI <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></a>
+                    <button type="button" id="ap-cmp-jump-sheet" class="ap-cmp-sec-link">查看三视图原稿</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ap-cmp-stats" id="ap-cmp-stats" aria-label="角色属性"></section>
+
+        <section class="ap-cmp-section">
+            <div class="ap-cmp-sec-head">
+                <h2>专属色卡</h2>
+                <span class="ap-cmp-sec-meta" id="ap-cmp-toast">点击色值即可复制</span>
+            </div>
+            <div id="ap-cmp-swatches" class="ap-cmp-swatches"></div>
+        </section>
+
+        <section class="ap-cmp-section" id="ap-cmp-sheet-sec">
+            <div class="ap-cmp-sec-head">
+                <h2>原版三视图设定稿</h2>
+                <button type="button" id="ap-cmp-sheet-zoom" class="ap-cmp-sec-link">全屏查看大图</button>
+            </div>
+            <button type="button" id="ap-cmp-img-btn" class="ap-cmp-sheet-frame" title="点击放大查看高清三视图" aria-label="放大查看高清三视图">
+                <img id="ap-cmp-img" src="" alt="" decoding="async" />
+            </button>
+            <p class="ap-cmp-caption">包含正面、侧面与背面完整设定细节，点击画稿可全屏缩放查看。</p>
+        </section>
+
+        <section class="ap-cmp-section ap-cmp-others-sec">
+            <div class="ap-cmp-sec-head">
+                <h2>全部四位 AI 伴侣</h2>
+                <span class="ap-cmp-sec-meta">点击切换设定档案</span>
+            </div>
+            <div id="ap-cmp-others" class="ap-cmp-others"></div>
+        </section>
+    </main>
+</div>
+
+    <script src="/js/glass-engine.js?v=V.26UD27.9"></script>
+    <script>
+    (function () {
+        var src = "/js/i18n.js?v=V.26UD27.9", loading = false;
+        var initLang = "zh";
+        try { initLang = (localStorage.getItem("che-site-lang") || localStorage.getItem("nkl_lang")) === "en" ? "en" : "zh"; } catch (e) {}
+        function loadI18n(targetLang) {
+            if (targetLang) window.__CHE_I18N_PENDING_LANG__ = targetLang;
+            if (loading) return;
+            loading = true;
+            var sc = document.createElement("script");
+            sc.src = src; sc.async = true;
+            sc.onerror = function () { loading = false; };
+            document.head.appendChild(sc);
+        }
+        window.CheI18n = {
+            _stub: true,
+            getLang: function () { return initLang; },
+            setLang: function (l) {
+                initLang = l === "en" ? "en" : "zh";
+                try { localStorage.setItem("che-site-lang", initLang); localStorage.setItem("nkl_lang", initLang); } catch (e) {}
+                document.documentElement.setAttribute("data-lang", initLang);
+                document.documentElement.lang = initLang === "en" ? "en" : "zh-CN";
+                if (initLang === "en") loadI18n("en");
+            },
+            toggle: function () { window.CheI18n.setLang(initLang === "en" ? "zh" : "en"); return initLang; },
+            t: function (s) { return s; },
+            refresh: function () {}
+        };
+        document.addEventListener("click", function (e) {
+            if (!window.CheI18n || !window.CheI18n._stub) return;
+            var btn = e.target && e.target.closest ? e.target.closest("#ap-lang-toggle") : null;
+            if (!btn) return;
+            e.preventDefault();
+            window.CheI18n.toggle();
+        }, true);
+        if (initLang === "en") loadI18n("en");
+    })();
+    </script>
+    <script src="/js/main.js?v=V.26UD27.9"></script>
+    <script src="/js/companions.js?v=V.26UD27.9"></script>
+    <script src="/js/animated-tab-favicon.js?v=V.26UD27.9" defer></script>
+    
+    
+    <script id="ap-page-scripts" type="application/json">["/js/arcade.js?v=V.26UD27.9"]</script>
+    <script>window.__AP_PAGE_SCRIPTS__ = JSON.parse(document.getElementById("ap-page-scripts").textContent || "[]");</script>
+    <script src="/js/pjax.js?v=V.26UD27.9"></script>
+    <script src="/js/spotlight.js?v=V.26UD27.9" defer></script>
+    
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker
+                    .register("/sw.js", { updateViaCache: "none" })
+                    .then(function (reg) { if (reg) reg.update(); })
+                    .catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>
