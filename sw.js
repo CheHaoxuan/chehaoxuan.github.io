@@ -1,13 +1,13 @@
-const CACHE_NAME = "che-terminal-pwa-V.26VDE29.10";
+const CACHE_NAME = "che-terminal-pwa-V.26VDE29.11";
 const PRECACHE_URLS = [
     "/",
-    "/css/apple.css?v=V.26VDE29.10",
-    "/css/claude-palette.css?v=V.26VDE29.10",
-    "/css/companions.css?v=V.26VDE29.10",
-    "/js/glass-engine.js?v=V.26VDE29.10",
-    "/js/main.js?v=V.26VDE29.10",
-    "/js/companions.js?v=V.26VDE29.10",
-    "/js/pjax.js?v=V.26VDE29.10",
+    "/css/apple.css?v=V.26VDE29.11",
+    "/css/claude-palette.css?v=V.26VDE29.11",
+    "/css/companions.css?v=V.26VDE29.11",
+    "/js/glass-engine.js?v=V.26VDE29.11",
+    "/js/main.js?v=V.26VDE29.11",
+    "/js/companions.js?v=V.26VDE29.11",
+    "/js/pjax.js?v=V.26VDE29.11",
     "/fonts/source-serif-4-latin-opsz-normal.woff2",
 ];
 
@@ -61,8 +61,9 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // 页面导航：网络优先（支持 304 协商缓存），若网络超过 2.2s 未响应且有缓存则立即先用缓存出屏并后台更新
-    if (req.mode === "navigate" || req.destination === "document") {
+    // 页面导航与 PJAX HTML 请求：网络优先（支持 304 协商缓存），若网络超过 2.2s 未响应且有缓存则立即先用缓存出屏并后台更新
+    const accept = req.headers.get("accept") || "";
+    if (req.mode === "navigate" || req.destination === "document" || accept.includes("text/html") || url.pathname.endsWith("/") || /\.html?$/i.test(url.pathname)) {
         event.respondWith(
             caches.match(req).then((cached) => {
                 const netPromise = fetch(req, { cache: "no-cache" }).then((res) => {
