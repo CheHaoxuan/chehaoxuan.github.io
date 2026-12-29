@@ -1,7 +1,7 @@
 {
-  "name": "Che's Terminal · CheChe Media",
+  "name": "Che's Terminal · Chedia",
   "short_name": "Che's Terminal",
-  "description": "CheChe Media 的个人工作空间 —— 文章、软件与 AI Agent，都在这里。",
+  "description": "Chedia 的个人工作空间，文章、软件与 AI Agent 都在这里。",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
