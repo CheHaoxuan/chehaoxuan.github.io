@@ -1,13 +1,13 @@
-const CACHE_NAME = "che-terminal-pwa-V.26VDE29.7";
+const CACHE_NAME = "che-terminal-pwa-V.26VDE29.8";
 const PRECACHE_URLS = [
     "/",
-    "/css/apple.css?v=V.26VDE29.7",
-    "/css/claude-palette.css?v=V.26VDE29.7",
-    "/css/companions.css?v=V.26VDE29.7",
-    "/js/glass-engine.js?v=V.26VDE29.7",
-    "/js/main.js?v=V.26VDE29.7",
-    "/js/companions.js?v=V.26VDE29.7",
-    "/js/pjax.js?v=V.26VDE29.7",
+    "/css/apple.css?v=V.26VDE29.8",
+    "/css/claude-palette.css?v=V.26VDE29.8",
+    "/css/companions.css?v=V.26VDE29.8",
+    "/js/glass-engine.js?v=V.26VDE29.8",
+    "/js/main.js?v=V.26VDE29.8",
+    "/js/companions.js?v=V.26VDE29.8",
+    "/js/pjax.js?v=V.26VDE29.8",
     "/fonts/source-serif-4-latin-opsz-normal.woff2",
 ];
 

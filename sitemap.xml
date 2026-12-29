@@ -2,19 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://chechehx.cn/</loc>
-    <lastmod>2026-12-29T13:25:14.307Z</lastmod>
+    <lastmod>2026-12-29T14:28:27.088Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://chechehx.cn/about/</loc>
     <lastmod>2026-12-23T18:13:05.742Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://chechehx.cn/ai/</loc>
-    <lastmod>2026-12-15T05:43:41.981Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -43,14 +37,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://chechehx.cn/shop/</loc>
-    <lastmod>2026-12-29T09:43:06.899Z</lastmod>
+    <loc>https://chechehx.cn/ai/</loc>
+    <lastmod>2026-12-15T05:43:41.981Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chechehx.cn/software/</loc>
     <lastmod>2026-12-29T10:22:18.792Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chechehx.cn/shop/</loc>
+    <lastmod>2026-12-29T09:43:06.899Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
